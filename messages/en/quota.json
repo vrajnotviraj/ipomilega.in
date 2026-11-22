@@ -164,6 +164,7 @@
     },
     "listedOn": "Listed on",
     "buyingClosedNote": "The market closed at 3:30 PM IST on the last day, so buying the parent no longer qualifies. Only earlier holders can bid in the quota.",
+    "heldBy": "Bought by {date}? You can still bid in the quota till {close}.",
     "countdown": {
       "notAnnounced": "Not announced yet",
       "tooLate": "Too late to buy",

@@ -1,30 +1,35 @@
-import { DateRow, DocumentLink, Fact, Foot, QuotaFacts, stageDate, Tile, TileHead } from "@/components/shareholder-quota/tiles/parts";
+import { DateRow, DocumentLink, Fact, Foot, QuotaFacts, stageDate, TileHead } from "@/components/shareholder-quota/tiles/parts";
 import { StageTrack } from "@/components/shareholder-quota/tiles/StageTrack";
 import { figureFont } from "@/components/shareholder-quota/figureFont";
 import { t } from "@/lib/i18n/server";
-import { plural } from "@/lib/i18n/locales";
+import { fill, plural } from "@/lib/i18n/locales";
 import { formatIpoDate, isPastFivePmIst } from "@/lib/ipo/format";
 import { cn } from "@/lib/utils";
 import type { BuyBeforeIpo } from "@/lib/queries/shareholder-quota";
 
-/** An IPO whose parent share can still be bought in time: the countdown, the last day to buy, then the bidding dates and figures. */
+/** An IPO whose parent share can still be bought in time, as a full-width card: the countdown, then the dates and stage, then the figures. Stacks on phones. */
 export function BuyBeforeTile({ ipo }: { ipo: BuyBeforeIpo }) {
   const { quota: { card: d }, common } = t();
   const lastDay = formatIpoDate(ipo.lastBuyDate, true);
   const bidding = stageDate(ipo, d);
   return (
-    <Tile tone="go">
+    <li className="grid min-w-0 gap-4 rounded-xl border-2 border-primary bg-card p-4 shadow-card sm:p-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-0 lg:divide-x lg:divide-border">
       <TileHead ipo={ipo} accent link={<DocumentLink ipo={ipo} />}>
         <Countdown ipo={ipo} />
       </TileHead>
-      <DateRow date={lastDay ? { label: ipo.lastBuyClosed ? d.lastDayWas : d.lastDay, value: lastDay } : null} />
-      <StageTrack stage={ipo.stage} />
-      <Foot note={buyingNote(ipo)} adminNote={ipo.note}>
-        {bidding && <Fact label={bidding.label}>{bidding.value}</Fact>}
-        {ipo.priceBand && <Fact label={common.priceBand}>{ipo.priceBand}</Fact>}
-        <QuotaFacts ipo={ipo} />
-      </Foot>
-    </Tile>
+      <div className="grid min-w-0 content-start gap-3 lg:px-6">
+        <DateRow flush date={lastDay ? { label: ipo.lastBuyClosed ? d.lastDayWas : d.lastDay, value: lastDay } : null} />
+        <StageTrack stage={ipo.stage} />
+        <p className="text-sm text-pretty text-muted-foreground">{buyingNote(ipo)}</p>
+      </div>
+      <div className="min-w-0 lg:pl-6">
+        <Foot adminNote={ipo.note}>
+          {bidding && <Fact label={bidding.label}>{bidding.value}</Fact>}
+          {ipo.priceBand && <Fact label={common.priceBand}>{ipo.priceBand}</Fact>}
+          <QuotaFacts ipo={ipo} />
+        </Foot>
+      </div>
+    </li>
   );
 }
 
@@ -37,7 +42,7 @@ function buyingNote(ipo: BuyBeforeIpo) {
   return d.stageNote[ipo.stage];
 }
 
-/** Days left to buy the parent share, in red once it is today or past. */
+/** Days left to buy the parent share, in red once it is today or past. Past it, the step that is still open to earlier holders. */
 function Countdown({ ipo }: { ipo: BuyBeforeIpo }) {
   const { quota: { card: d }, common } = t();
   const days = ipo.daysToLastBuy;
@@ -46,9 +51,17 @@ function Countdown({ ipo }: { ipo: BuyBeforeIpo }) {
   }
   const text = ipo.lastBuyClosed ? d.countdown.tooLate : days === 0 ? common.today : days === 1 ? common.tomorrow : plural(d.countdown.daysLeft, days);
   const urgent = ipo.lastBuyClosed || days === 0;
+  const close = ipo.lastBuyClosed ? formatIpoDate(ipo.closeDate) : null;
   return (
-    <p className={cn("mt-3 text-2xl leading-tight tabular-nums sm:text-[28px]", figureFont(text), urgent ? "text-score-bad" : "text-foreground")}>
-      {text}
-    </p>
+    <>
+      <p className={cn("mt-3 text-2xl leading-tight tabular-nums sm:text-[28px]", figureFont(text), urgent ? "text-score-bad" : "text-foreground")}>
+        {text}
+      </p>
+      {close && (
+        <p className="mt-1.5 text-sm font-medium text-pretty text-foreground">
+          {fill(d.heldBy, { date: formatIpoDate(ipo.lastBuyDate) ?? "", close })}
+        </p>
+      )}
+    </>
   );
 }

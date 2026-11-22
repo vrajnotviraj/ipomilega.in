@@ -25,14 +25,13 @@ export function stageDate(ipo: QuotaIpo, d: Words): DateLine {
   return { label: ipo.stage === "approved" ? d.approvedOn : d.filedOn, value: formatIpoDate(ipo.drhpDate, true) ?? "" };
 }
 
-/** A tile on the stage grid. Its four rows are shared with the tiles beside it, so their parts line up. "go" is the Buy before tile, "quiet" a closed one. */
-export function Tile({ tone, children }: { tone?: "go" | "quiet"; children: React.ReactNode }) {
+/** A tile on the stage grid. Its four rows are shared with the tiles beside it, so their parts line up. "quiet" is a closed one. */
+export function Tile({ tone, children }: { tone?: "quiet"; children: React.ReactNode }) {
   return (
     <li
       className={cn(
         "row-span-4 grid min-w-0 grid-rows-subgrid gap-y-3 rounded-xl p-4",
-        tone === "quiet" ? "bg-secondary" : "border bg-card shadow-card",
-        tone === "go" ? "border-2 border-primary" : "border-border"
+        tone === "quiet" ? "bg-secondary" : "border border-border bg-card shadow-card"
       )}
     >
       {children}
@@ -74,10 +73,10 @@ export function TileHead({ ipo, accent, link, children }: { ipo: QuotaIpo; accen
   );
 }
 
-/** A hairline row with a label and a date, or a line of text when there is no date. */
-export function DateRow({ date, text }: { date: DateLine; text?: string }) {
+/** A hairline row with a label and a date, or a line of text when there is no date. `flush` drops the hairline from lg, where the Buy before card splits into columns. */
+export function DateRow({ date, text, flush }: { date: DateLine; text?: string; flush?: boolean }) {
   return (
-    <div className="flex min-w-0 justify-between gap-3 self-start border-t border-border pt-3 text-sm text-muted-foreground">
+    <div className={cn("flex min-w-0 justify-between gap-3 self-start border-t border-border pt-3 text-sm text-muted-foreground", flush && "lg:border-t-0 lg:pt-0")}>
       {date ? (
         <>
           <span>{date.label}</span>

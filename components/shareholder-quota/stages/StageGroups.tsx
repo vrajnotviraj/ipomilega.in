@@ -7,29 +7,45 @@ import { t } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
 import type { BuyBeforeIpo, QuotaIpo } from "@/lib/queries/shareholder-quota";
 
-export type Group = { id: "buy"; ipos: BuyBeforeIpo[] } | { id: "approved" | "filed" | "rumoured" | "closed" | "listed"; ipos: QuotaIpo[] };
+type BuyGroup = { id: "buy"; ipos: BuyBeforeIpo[] };
+export type Group = BuyGroup | { id: "approved" | "filed" | "rumoured" | "closed" | "listed"; ipos: QuotaIpo[] };
 
 // Tailwind only finds whole class names, so each span is written out.
 const MD_SPAN = ["", "md:col-span-1", "md:col-span-2"];
 const LG_SPAN = ["", "lg:col-span-1", "lg:col-span-2", "lg:col-span-3"];
 const XL_SPAN = ["", "xl:col-span-1", "xl:col-span-2", "xl:col-span-3", "xl:col-span-4"];
 
-/** All stages on one grid. A stage spans as many columns as it has tiles, so small stages share a row and their tiles line up. */
+/** Buy before first, on a row of its own since it is the one stage to act on. The rest share one grid: a stage spans as many columns as it has tiles, so small stages share a row and their tiles line up. */
 export function StageGroups({ groups }: { groups: Group[] }) {
-  const xlCols = desktopColumns(groups.map((group) => group.ipos.length));
+  const buy = groups.find((group): group is BuyGroup => group.id === "buy");
+  const rest = groups.filter((group) => group.id !== "buy");
+  const xlCols = desktopColumns(rest.map((group) => group.ipos.length));
   return (
-    <div className={cn("grid gap-x-4 gap-y-10 md:grid-cols-2 lg:grid-cols-3", xlCols === 4 && "xl:grid-cols-4")}>
-      {groups.map((group) => (
-        <StageGroup key={group.id} group={group} xlCols={xlCols} />
-      ))}
+    <div className="grid gap-y-10">
+      {buy && (
+        <section id="buy" aria-labelledby="buy-title" className="scroll-mt-24">
+          <StageHeading group={buy} />
+          <ul className="mt-3 grid gap-4">
+            {buy.ipos.map((ipo) => (
+              <BuyBeforeTile key={ipo.id} ipo={ipo} />
+            ))}
+          </ul>
+        </section>
+      )}
+      {rest.length > 0 && (
+        <div className={cn("grid gap-x-4 gap-y-10 md:grid-cols-2 lg:grid-cols-3", xlCols === 4 && "xl:grid-cols-4")}>
+          {rest.map((group) => (
+            <StageGroup key={group.id} group={group} xlCols={xlCols} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
-/** One stage: its heading, count and hint, then its tiles. */
+/** One stage on the shared grid: its heading, count and hint, then its tiles. */
 function StageGroup({ group, xlCols }: { group: Group; xlCols: number }) {
   const { id, ipos } = group;
-  const d = t().quota.sections[id];
   const span = (cols: number) => Math.min(ipos.length, cols);
   const tileRows = (cols: number) => Math.ceil(ipos.length / cols) * TILE_ROWS;
   const rows = {
@@ -47,32 +63,25 @@ function StageGroup({ group, xlCols }: { group: Group; xlCols: number }) {
       )}
     >
       <div className="col-span-full min-w-0 self-end">
-        <h2 id={`${id}-title`} className="flex items-baseline gap-2 font-display text-lg font-bold tracking-[-0.015em] text-foreground sm:text-xl">
-          {d.title}
-          <span className="font-mono text-sm font-medium tabular-nums text-muted-foreground">{ipos.length}</span>
-        </h2>
-        <OneLine text={d.hint} className="mt-1 text-sm text-muted-foreground" />
+        <StageHeading group={group} />
       </div>
       <ul className="col-span-full row-span-(--t) grid grid-cols-subgrid grid-rows-subgrid gap-y-4 md:row-span-(--t-md) lg:row-span-(--t-lg) xl:row-span-(--t-xl)">
-        <Tiles group={group} />
+        {group.ipos.map((ipo) => (group.id === "rumoured" ? <RumourTile key={ipo.id} ipo={ipo} /> : <QuotaTile key={ipo.id} ipo={ipo} />))}
       </ul>
     </section>
   );
 }
 
-/** The tile that suits each stage. */
-function Tiles({ group }: { group: Group }) {
-  if (group.id === "buy") return group.ipos.map((ipo) => <BuyBeforeTile key={ipo.id} ipo={ipo} />);
-  const Tile = group.id === "rumoured" ? RumourTile : QuotaTile;
-  return group.ipos.map((ipo) => <Tile key={ipo.id} ipo={ipo} />);
-}
-
-/** Text cut to one line on screen, in full in the tooltip and for screen readers. */
-function OneLine({ text, className }: { text: string; className: string }) {
+/** The stage name with its count, and the hint in full: it says how sure the stage is, so it is never cut. */
+function StageHeading({ group: { id, ipos } }: { group: Group }) {
+  const d = t().quota.sections[id];
   return (
-    <p title={text} className={className}>
-      <span aria-hidden className="line-clamp-1">{text}</span>
-      <span className="sr-only">{text}</span>
-    </p>
+    <>
+      <h2 id={`${id}-title`} className="flex items-baseline gap-2 font-display text-lg font-bold tracking-[-0.015em] text-foreground sm:text-xl">
+        {d.title}
+        <span className="font-mono text-sm font-medium tabular-nums text-muted-foreground">{ipos.length}</span>
+      </h2>
+      <p className="mt-1 max-w-[65ch] text-sm text-pretty text-muted-foreground">{d.hint}</p>
+    </>
   );
 }
