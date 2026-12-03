@@ -35,8 +35,8 @@ export const boardLabel = <T extends string | null | undefined>(words: { mainboa
 /** An application row's name in the reader's words: "Retail Minimum" as "रिटेल न्यूनतम". S-HNI and B-HNI stay as they are. */
 export const applicationLabel = (words: Record<'minimum' | 'maximum' | 'retail' | 'shareholder' | 'employee', string>, application: string): string =>
   application
-    .replace(/\bminimum\b/i, words.minimum)
-    .replace(/\bmaximum\b/i, words.maximum)
+    .replace(/\bmin(imum)?\b/i, words.minimum)
+    .replace(/\bmax(imum)?\b/i, words.maximum)
     .replace(/\bretail\b/i, words.retail)
     .replace(/\bshareholders?\b/i, words.shareholder)
     .replace(/\bemployees?\b/i, words.employee);
@@ -331,7 +331,8 @@ export const getMarketLotRows = (
 ): { min?: IpoMarketLot; max?: IpoMarketLot } => {
   const categoryRe = new RegExp(matchKeyword, 'i');
   const findRow = (size: RegExp) => (marketLot || []).find((r) => categoryRe.test(r.application) && size.test(r.application));
-  return { min: findRow(/minimum/i), max: findRow(/maximum/i) };
+  // Sources label rows "Retail Minimum" or "Retail (Min)".
+  return { min: findRow(/\bmin/i), max: findRow(/\bmax/i) };
 };
 
 /** Share of a B-HNI application one winning slot covers: S-HNI minimum ÷ B-HNI minimum, about ⅕. */
