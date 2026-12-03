@@ -332,7 +332,7 @@ export const getMarketLotRows = (
   const categoryRe = new RegExp(matchKeyword, 'i');
   const findRow = (size: RegExp) => (marketLot || []).find((r) => categoryRe.test(r.application) && size.test(r.application));
   // Sources label rows "Retail Minimum" or "Retail (Min)".
-  return { min: findRow(/\bmin/i), max: findRow(/\bmax/i) };
+  return { min: findRow(/\bmin(imum)?\b/i), max: findRow(/\bmax(imum)?\b/i) };
 };
 
 /** Share of a B-HNI application one winning slot covers: S-HNI minimum ÷ B-HNI minimum, about ⅕. */
