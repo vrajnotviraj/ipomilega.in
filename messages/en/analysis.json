@@ -1,6 +1,7 @@
 {
   "meta": {
-    "entityTitle": "{name} IPO: GMP, Price, Dates, Lot Size & Allotment",
+    "entityTitle": "{name} IPO GMP Today, Price, Dates, Lot Size & Allotment",
+    "quotaTitle": "{name} IPO Shareholder Quota, Record Date, GMP Today & Price",
     "description": "{name} IPO price band, issue dates, lot size, grey market premium and allotment status.",
     "imageAlt": "{name} IPO analysis on {site}",
     "section": "IPO Analysis",

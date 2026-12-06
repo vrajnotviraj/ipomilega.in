@@ -10,6 +10,8 @@ import { fill, LANG_TAG, type Locale, localePath } from '@/lib/i18n/locales';
 import { setLocale, t } from '@/lib/i18n/server';
 import { indexingFor } from '@/lib/queries/translations';
 import { adjustedScoreOf } from '@/lib/ipo/score';
+import { shortName } from '@/lib/ipo/tools/shareholder-quota-eligibility';
+import { getShareholderQuotaIpos } from '@/lib/queries/shareholder-quota';
 import { JsonLd, ORGANIZATION_ID, researchAuthor } from '@/lib/seo/json-ld';
 import { FileSearch } from 'lucide-react';
 import { ArrowLink } from '@/components/ui/ArrowLink';
@@ -42,7 +44,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     }
   }
 
-  const title = fill(d.meta.entityTitle, { name: analysis.company_name })
+  // Searchers type "bls polymers ipo gmp", not "Limited"; a quota IPO leads with the quota, which is what people search it for.
+  const quota = await getShareholderQuotaIpos()
+  const hasQuota = [...quota.buyBefore, ...quota.ipos, ...quota.closed].some((row) => row.slug === (ipo?.slug ?? id))
+  const title = fill(hasQuota ? d.meta.quotaTitle : d.meta.entityTitle, { name: shortName(analysis.company_name) })
 
   const description = buildShareDescription(
     {
