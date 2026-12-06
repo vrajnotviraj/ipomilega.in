@@ -1,10 +1,10 @@
-import { eventTimes, utcStamp, type CalendarEvent } from "@/lib/ipo/calendar/events";
+import { eventTimes, utcStamp, type CalendarEntry } from "@/lib/ipo/calendar/events";
 
 /** Escapes text for an .ics field: backslashes, semicolons, commas and line breaks. */
 const escapeText = (text: string) => text.replace(/[\\;,]/g, (char) => `\\${char}`).replace(/\n/g, "\\n");
 
 /** The lines of one event in an .ics file. */
-function eventLines(event: CalendarEvent, stamp: string): string[] {
+function eventLines(event: CalendarEntry, stamp: string): string[] {
   const { allDay, start, end } = eventTimes(event);
   const valueType = allDay ? ";VALUE=DATE" : "";
   return [
@@ -24,7 +24,7 @@ function eventLines(event: CalendarEvent, stamp: string): string[] {
  * An .ics file holding every event, which a phone calendar imports in one go.
  * shortcut: lines aren't folded at 75 octets; Apple, Google and Outlook accept long lines, fold if a strict client rejects it.
  */
-export function toIcs(events: CalendarEvent[]): string {
+export function toIcs(events: CalendarEntry[]): string {
   const stamp = utcStamp(new Date());
   const lines = [
     "BEGIN:VCALENDAR",

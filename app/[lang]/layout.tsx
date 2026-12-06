@@ -6,7 +6,7 @@ import { LocaleProvider } from "@/lib/i18n/client";
 import { notFound } from "next/navigation";
 import { isLocale, LANG_TAG } from "@/lib/i18n/locales";
 import { setLocale, t } from "@/lib/i18n/server";
-import { DICTIONARIES } from "@/messages";
+import { DICTIONARIES, type Dictionary } from "@/messages";
 import { openGraphBase, SITE_NAME, SITE_URL } from "@/lib/seo/share";
 import { JsonLd, siteJsonLd } from "@/lib/seo/json-ld";
 
@@ -19,6 +19,8 @@ const gujarati = Noto_Sans_Gujarati({ subsets: ["gujarati"], variable: "--font-g
 const FONT_CLASSES = [figtree, schibsted, dmMono, devanagari, gujarati].map((font) => font.variable).join(" ");
 
 type Params = { params: Promise<{ lang: string }> };
+
+const PREVIEWS = { "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } as const;
 
 // Builds no pages ahead, so the build needs no database; each renders on its first visit and is then cached.
 export const generateStaticParams = () => [];
@@ -34,7 +36,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     authors: [{ name: SITE_NAME }],
     creator: SITE_NAME,
     publisher: SITE_NAME,
-    robots: { googleBot: { "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 } },
+    // In the plain robots tag too, so Bing and other crawlers get large image previews, not only Googlebot.
+    robots: { ...PREVIEWS, googleBot: PREVIEWS },
     openGraph: openGraphBase(lang),
     twitter: { card: "summary_large_image", site: "@ipomilega" },
   };
@@ -44,11 +47,13 @@ export default async function RootLayout({ children, params }: Params & { childr
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   setLocale(lang);
+  // Each tool's own copy (toolLotCalculator, ...) ships only on /tools pages, through app/[lang]/tools/layout.tsx; `tools` stays for the Footer.
+  const shared = Object.fromEntries(Object.entries(DICTIONARIES[lang]).filter(([area]) => !/^tool[A-Z]/.test(area))) as Dictionary;
   return (
     <html lang={LANG_TAG[lang]} className={FONT_CLASSES}>
       <body className="min-h-screen">
         <JsonLd data={siteJsonLd} />
-        <LocaleProvider locale={lang} dictionary={DICTIONARIES[lang]}>
+        <LocaleProvider locale={lang} dictionary={shared}>
           <SiteChrome>{children}</SiteChrome>
         </LocaleProvider>
       </body>

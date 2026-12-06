@@ -31,6 +31,7 @@
     "showDetails": "अलॉटमेंट के चांस, डिटेल देखें"
   },
   "predictor": {
+    "fullCalculator": "पूरा कैलकुलेटर खोलें",
     "title": "अलॉटमेंट प्रेडिक्टर",
     "categoryLabel": "निवेशक कैटेगरी",
     "subscription": "सब्सक्रिप्शन ({category})",

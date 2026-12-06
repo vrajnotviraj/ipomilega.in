@@ -1,6 +1,14 @@
 {
   "meta": {
-    "title": "Shareholder Quota IPOs {year}: Upcoming List, How to Apply"
+    "title": "Upcoming shareholder quota IPOs {year}: list with record dates",
+    "descriptionDated": {
+      "one": "Last date to buy {parent} for the {ipo} IPO shareholder quota: {date}. {count} upcoming IPO with a quota, with its parent share, stage and record date.",
+      "other": "Last date to buy {parent} for the {ipo} IPO shareholder quota: {date}. {count} upcoming IPOs with a quota, each with its parent share, stage and record date."
+    },
+    "descriptionList": {
+      "one": "{count} upcoming IPO has a shareholder quota in {year}: {names}. The parent share to hold, the record date and the last date to buy.",
+      "other": "{count} upcoming IPOs have a shareholder quota in {year}: {names}. The parent share to hold, the record date and the last date to buy for each."
+    }
   },
   "summary": {
     "none": "No upcoming IPO has a shareholder quota right now.",
@@ -13,8 +21,8 @@
   "hero": {
     "before": "Upcoming",
     "highlight": "shareholder quota",
-    "after": "IPOs",
-    "lede": "Hold one parent share by the RHP date for a second shot at allotment.",
+    "after": "IPOs in {year}",
+    "lede": "Every upcoming IPO that reserves shares for its parent's shareholders, with the record date and the last day to buy the parent share.",
     "rulesTitle": "The rules in numbers",
     "rules": [
       {
@@ -26,8 +34,8 @@
         "value": "₹2 lakh"
       },
       {
-        "label": "Eligibility date",
-        "value": "RHP date"
+        "label": "Set in the RHP",
+        "value": "Record date"
       }
     ],
     "split": {
@@ -75,7 +83,7 @@
     "nav": "On this page",
     "buy": {
       "title": "Buy before",
-      "hint": "Dates are set, or the last day to buy the parent is known. Buy one parent share before that day to bid in the quota."
+      "hint": "The last date to buy the parent share is known. Buy one share before that day to hold it on the record date."
     },
     "approved": {
       "title": "SEBI approved",
@@ -99,6 +107,7 @@
     }
   },
   "lastChecked": "Updated daily. Last checked",
+  "latestChange": "Latest change: {ipo} {stage} on {date}.",
   "faq": {
     "title": "Questions",
     "items": [
@@ -107,7 +116,7 @@
         "a": "When a listed company takes a subsidiary or group company public, the IPO can set aside up to 10% of the issue for the listed parent's shareholders. Only people who hold the parent's shares on the eligibility date can bid in that portion."
       },
       {
-        "q": "When do I need to own the parent's shares?",
+        "q": "What is the record date (cut-off date) for the shareholder quota?",
         "a": "On the date of the red herring prospectus (RHP), or the record date the RHP names. The shares must be in your demat account by then, so a purchase on that day may be too late."
       },
       {
@@ -176,14 +185,16 @@
     "oneShare": "1 share on {date}",
     "oneShareOf": "1 share of {name} on {date}",
     "shareholderQuota": "Shareholder quota",
-    "quotaOfIssue": "{percent}% of issue"
+    "quotaOfIssue": "{percent}% of issue",
+    "checkEligible": "Am I eligible?",
+    "checkEligibleFor": "Check if you qualify for the {name} shareholder quota"
   },
   "teaser": {
     "reserves": {
       "one": "{count} upcoming IPO reserves shares for the parent's shareholders.",
       "other": "{count} upcoming IPOs reserve shares for the parent's shareholders."
     },
-    "seeWhich": "See which shares to hold."
+    "seeWhich": "See the upcoming shareholder quota IPOs."
   },
   "rumour": {
     "boardApproved": "Board approved on",
@@ -192,5 +203,16 @@
     "fromAdmin": "Added by our team from the company's news. No draft filed yet.",
     "fromCompany": "From the company's announcement. No draft filed yet.",
     "lapsedNote": "SEBI's approval lapsed before the IPO. A fresh draft is needed, so the quota could change."
+  },
+  "table": {
+    "caption": "Upcoming shareholder quota IPOs: parent share to hold and last date to buy",
+    "ipo": "IPO",
+    "parent": "Parent share to hold",
+    "stage": "Stage",
+    "lastBuy": "Last date to buy",
+    "bidding": "Bidding",
+    "notAnnounced": "Not announced",
+    "noDates": "Dates not announced yet",
+    "range": "{open} to {close}"
   }
 }

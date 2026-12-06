@@ -8,7 +8,15 @@ Data is refreshed several times a day. GMP (grey market premium) is unofficial a
 
 - [Home](https://www.ipomilega.in/): IPOs open for bidding, bidding closed (grouped by allotment day), upcoming and recently listed
 - [All IPOs](https://www.ipomilega.in/ipos): every IPO, with filters for status and board
-- [IPO analysis](https://www.ipomilega.in/analysis/{slug}): one IPO's price band, dates, GMP, subscription, fundamentals, risks, financials and score
-- [Blog](https://www.ipomilega.in/blogs): articles per IPO, an analysis before bidding, then subscription, allotment and listing updates
+- [IPO analysis](https://www.ipomilega.in/analysis/{slug}): one IPO's price band, dates, fundamentals, risks, financials and score, plus its live sections #gmp (GMP today, expected listing, trend), #subscription (by category and day-wise) and #listing (listing price, gain, last close)
+- [IPO tools](https://www.ipomilega.in/tools): free IPO calculators and trackers filled in with current IPO data
+- [Shareholder quota checker](https://www.ipomilega.in/tools/shareholder-quota-eligibility): last date to buy the parent share for each upcoming shareholder quota IPO, the record date, and whether you qualify
+- [IPO allotment chance calculator](https://www.ipomilega.in/tools/ipo-allotment-chances): odds of getting a lot in retail, sHNI, bHNI and shareholder categories from live subscription
+- [IPO allotment status finder](https://www.ipomilega.in/tools/ipo-allotment-status): where to check each IPO's allotment, the allotment date, refund, demat credit and listing dates
+- [IPO listing profit and tax calculator](https://www.ipomilega.in/tools/ipo-profit-calculator): what you keep from a listing after STT, charges and capital gains tax
+- [IPO lot calculator](https://www.ipomilega.in/tools/ipo-lot-calculator): how many lots an amount buys, with retail, sHNI and bHNI limits
+- [IPO GMP accuracy tracker](https://www.ipomilega.in/tools/gmp-accuracy): the last recorded GMP against the actual listing gain for every listed IPO, with the hit rate, typical miss and Mainboard vs SME split
+- [Anchor lock-in expiry dates](https://www.ipomilega.in/tools/anchor-lock-in-expiry): 30-day and 90-day anchor unlock dates for mainboard IPOs, counted from the allotment date, with the first day the shares can be sold
+- [Blog](https://www.ipomilega.in/blogs): articles per IPO, an analysis before bidding and an allotment guide after it; GMP, subscription and listing updates live on the IPO's analysis page
 - [About](https://www.ipomilega.in/about): where the data comes from and how scoring works
 - [Sitemap](https://www.ipomilega.in/sitemap.xml): every analysis and article URL

@@ -43,7 +43,7 @@ function Header({ pathname, onOpenMenu }: { pathname: string; onOpenMenu: () => 
         </div>
 
         <div className="flex items-center gap-5 sm:gap-7">
-          <nav className="hidden items-center gap-7 sm:flex">
+          <nav className="hidden items-center gap-5 sm:flex lg:gap-7">
             {NAV_LINKS.map((link) => (
               <ProgressLink
                 key={link.href}

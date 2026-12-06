@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "title": "IPO profit calculator: listing gain after tax and charges",
+    "description": "Work out what you keep from an IPO listing after STT, exchange charges, DP charge and capital gains tax, prefilled with live GMP and lot size."
+  },
+  "hero": {
+    "title": "IPO profit calculator: what you keep after tax and charges",
+    "lede": "Pick an IPO and your lots to see the gain, the charges and the tax, then the amount you keep."
+  },
+  "updated": "Updated",
+  "calcTitle": "What {name} leaves you after tax",
+  "calcTitleManual": "What your shares leave you after tax",
+  "form": {
+    "label": "IPO profit inputs",
+    "ipo": "IPO",
+    "manual": "Enter my own numbers",
+    "groups": { "closed": "Listing soon", "live": "Open now", "listed": "Listed" },
+    "issue": "Issue price",
+    "lotShares": "Shares in one lot",
+    "lots": "Lots allotted",
+    "oneMore": "One more lot",
+    "oneFewer": "One lot fewer",
+    "sell": "Sell price",
+    "sellGmp": "Prefilled from the grey market premium, which is unofficial. Type your own guess if you have one.",
+    "sellListing": "Prefilled with the listing price.",
+    "more": "More options",
+    "holding": "Holding period",
+    "short": "12 months or less",
+    "long": "Over 12 months",
+    "brokerage": "Brokerage per order",
+    "dp": "DP charge",
+    "dpHint": "Charged once per company on the day you sell. Check your broker's rate.",
+    "exempt": "My other income is below the basic exemption limit",
+    "exemptHint": "Residents only. Uses the new regime limit of {limit}.",
+    "otherIncome": "My other income this year",
+    "invalid": "Enter a number above 0."
+  },
+  "receipt": {
+    "gross": "Gross gain",
+    "charges": "Charges",
+    "tax": "Tax at {rate}",
+    "keep": "You keep {amount} on {lots}",
+    "lose": "You lose {amount} on {lots}",
+    "lots": { "one": "{count} lot", "other": "{count} lots" },
+    "itemise": "Every charge",
+    "stt": "STT, 0.1% of the sale",
+    "exchange": "Exchange charge",
+    "sebi": "SEBI fee",
+    "gst": "GST, 18%",
+    "dp": "DP charge",
+    "brokerage": "Brokerage",
+    "gmpNote": "Based on a grey market premium of {gmp} on {date}. Unofficial, changes daily.",
+    "listingNote": "Sold at the listing price of {price}.",
+    "lossShort": "This loss can be set off against other capital gains for {years} years.",
+    "lossLong": "This loss can be set off against long-term capital gains for {years} years.",
+    "empty": "Fill in the prices and shares to see what you keep."
+  },
+  "example": {
+    "title": "A worked example",
+    "gain": "{name} listed at {sell} against an issue price of {issue}. One application of {shares} shares made {gross} gross. After {charges} in charges and {tax} tax you keep {net}.",
+    "loss": "{name} listed at {sell} against an issue price of {issue}. On one application of {shares} shares that is {gross} before charges. After {charges} in charges and {tax} tax you lose {net}.",
+    "formula": "Gross gain is the sell price minus the issue price, times your shares. Charges are STT at 0.1% of the sale, the exchange charge, the SEBI fee, 18% GST on those and on brokerage, and one DP charge. Tax is 20.8% of the gain after charges other than STT if you sell within 12 months. What you keep is the gross gain minus charges and tax."
+  },
+  "table": {
+    "title": "This week's IPOs and recent listings",
+    "caption": "One minimum retail application each, sold at the listing price or the GMP estimate, short-term, ₹0 brokerage.",
+    "ipo": "IPO",
+    "issue": "Issue",
+    "shares": "Shares",
+    "sell": "Sell at",
+    "gross": "Gross",
+    "net": "You keep",
+    "gmpTag": "GMP",
+    "listedTag": "Listed",
+    "emptyTitle": "No IPO prices to work with today",
+    "emptyHint": "Enter your own numbers above, or see what is opening on the IPO list."
+  },
+  "rates": {
+    "title": "Tax on IPO listing gains in FY {fy}",
+    "holding": "Held",
+    "rate": "Rate",
+    "withCess": "With 4% cess",
+    "section": "Income-tax Act 2025",
+    "shortRate": "20%",
+    "longRate": "12.5% above ₹1.25 lakh a year",
+    "shortSection": "Section 196 (old 111A)",
+    "longSection": "Section 198 (old 112A)",
+    "note": "The Section 87A rebate does not apply to these gains. Surcharge on income over ₹50 lakh is left out.",
+    "chargesTitle": "Charges when you sell",
+    "charge": "Charge",
+    "amount": "How much",
+    "sttAmount": "0.1% of the sale value",
+    "exchangeAmount": "0.00297% on NSE, 0.00375% on BSE",
+    "sebiAmount": "₹10 per crore of sale",
+    "gstAmount": "18% of brokerage, exchange charge and SEBI fee",
+    "dpAmount": "About ₹16 per company per sell day",
+    "stamp": "Stamp duty",
+    "stampAmount": "None on a sale, none on allotment"
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      { "q": "When can I sell IPO shares?", "a": "On listing day, from 10 AM, once the shares are in your demat account. They usually arrive the evening before. Selling then is a delivery sale, so STT applies." },
+      { "q": "How much tax is due on an IPO listing gain?", "a": "If you sell within 12 months it is a short-term gain, taxed at 20% plus 4% cess, so 20.8%. After 12 months it is 12.5% plus cess on gains above ₹1.25 lakh a year." },
+      { "q": "What if I sell at a loss?", "a": "No tax is due. Report the loss in your return and it can be set off against other capital gains in the same year or carried forward for 8 years." },
+      { "q": "Is GMP a reliable listing price?", "a": "No. GMP is an unofficial grey market quote that moves daily and can miss the listing price by a wide margin. Treat it as a guess." },
+      { "q": "Does the ₹12 lakh tax-free limit cover listing gains?", "a": "No. The 87A rebate does not apply to these gains. Only a resident whose other income is below the basic exemption limit can use the unused part against them." }
+    ]
+  },
+  "links": {
+    "title": "Next steps",
+    "analysis": "Read the {name} analysis"
+  },
+  "note": "Estimates for FY 2026-27. Charges vary by broker and exchange. Confirm your tax with a qualified adviser."
+}

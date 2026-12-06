@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Ipo, IpoMarketLot } from '@/types/ipo';
+import { TOOL_PATH } from '@/components/layout/nav-links';
 import {
   allotmentCategoriesOf,
   AllotmentCategoryDef,
@@ -11,8 +12,11 @@ import {
   getProbabilityColor,
   allotmentOddsN,
   getAllotmentRatio,
+  isPastFivePmIst,
 } from '@/lib/ipo/format';
 import { useT } from '@/lib/i18n/client';
+import { ArrowRight } from 'lucide-react';
+import { ProgressLink } from '@/components/progress/ProgressLink';
 import { fill } from '@/lib/i18n/locales';
 import { cn } from '@/lib/utils';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
@@ -95,6 +99,16 @@ export function AllotmentPredictorModal({
 
           {usesCombinedNii && <p className="text-xs text-muted-foreground">{d.combinedNiiNote}</p>}
           <p className="border-t border-border pt-3 text-xs text-muted-foreground">{activeKey === 'bhni' ? d.bhniNote : d.lotteryNote}</p>
+          {/* After allotment the odds no longer matter, and the calculator no longer lists the IPO. */}
+          {ipo?.slug && !isPastFivePmIst(ipo.ipo_dates?.basis_of_allotment) && (
+            <ProgressLink
+              href={`${TOOL_PATH.allotmentChances}?ipo=${ipo.slug}`}
+              className="press inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+            >
+              {d.fullCalculator}
+              <ArrowRight aria-hidden className="size-4 text-primary" strokeWidth={2} />
+            </ProgressLink>
+          )}
         </div>
       </DialogContent>
     </Dialog>

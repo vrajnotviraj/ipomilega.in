@@ -1,6 +1,6 @@
 {
   "meta": {
-    "entityTitle": "{name} IPO: GMP, प्राइस, तारीखें, लॉट साइज़ और अलॉटमेंट",
+    "entityTitle": "{name} IPO GMP आज, कंपनी क्या काम करती है, तारीखें और लॉट साइज़",
     "description": "{name} IPO का प्राइस बैंड, इश्यू की तारीखें, लॉट साइज़, ग्रे मार्केट प्रीमियम और अलॉटमेंट स्टेटस।",
     "imageAlt": "{site} पर {name} IPO की एनालिसिस",
     "section": "IPO एनालिसिस",
@@ -41,10 +41,12 @@
     "applying": "अरे, मैंने {name} IPO में अप्लाई किया है।",
     "fullAnalysis": "पूरी एनालिसिस → {url}",
     "scored": "RHP से स्कोर {score}/10।",
-    "readFull": "{site} पर {name} IPO की पूरी एनालिसिस पढ़ें।"
+    "readFull": "{site} पर {name} IPO की पूरी एनालिसिस पढ़ें।",
+    "descGmp": "{name} IPO GMP आज {gmp}",
+    "descBusiness": "{name} क्या काम करती है: {blurb}"
   },
   "summary": {
-    "whatTheyDo": "कंपनी क्या करती है: ",
+    "whatTheyDo": "कंपनी क्या काम करती है: ",
     "by": "लेखक:",
     "published": "प्रकाशित",
     "updated": "अपडेट",
@@ -93,9 +95,34 @@
     "fromGmp": "GMP से अनुमानित लिस्टिंग (अनौपचारिक)"
   },
   "subscription": {
+    "updated": "अपडेट",
     "title": "कैटेगरी के हिसाब से सब्सक्रिप्शन",
     "total": "कुल",
     "totalSoFar": "अब तक कुल"
+  },
+  "signals": {
+    "gmpTitle": "{name} IPO GMP आज",
+    "gmpLatest": "{name} IPO का ताज़ा GMP {gmp} प्रति शेयर है, यानी अनुमानित लिस्टिंग {listing}।",
+    "gmpLatestNoListing": "{name} IPO का ताज़ा GMP {gmp} प्रति शेयर है।",
+    "gmpNone": "{name} का अभी कोई ग्रे मार्केट भाव नहीं है।",
+    "gmpHow": "अनुमानित लिस्टिंग प्राइस बैंड के ऊपरी भाव में GMP जोड़कर निकलती है। GMP अनौपचारिक ग्रे मार्केट भाव है और लिस्टिंग के दिन से पहले तेज़ी से बदल सकता है।",
+    "subscriptionTitle": "{name} IPO सब्सक्रिप्शन स्टेटस",
+    "subscriptionSoFar": "{name} IPO अब तक {total} गुना सब्सक्राइब हुआ है।",
+    "subscriptionFinal": "{name} IPO कुल {total} गुना सब्सक्राइब हुआ।",
+    "dayWiseCaption": "{name} IPO का दिन-वार सब्सक्रिप्शन: हर दिन की आखिरी रीडिंग पर कितने गुना",
+    "day": "दिन",
+    "dayN": "दिन {n}",
+    "final": "फाइनल",
+    "listingTitle": "{name} IPO लिस्टिंग",
+    "listed": "{name} {price} पर लिस्ट हुआ, लिस्टिंग गेन {gain}।",
+    "listedNoGain": "{name} {price} पर लिस्ट हुआ।",
+    "listingDate": "लिस्टिंग की तारीख",
+    "listingPrice": "लिस्टिंग प्राइस",
+    "listingGain": "लिस्टिंग गेन",
+    "lastClose": "आखिरी क्लोज़",
+    "sinceListing": "लिस्टिंग से {gain}",
+    "gmpEstimate": "GMP अनुमान",
+    "vsEstimate": "अनुमान के मुकाबले {diff}"
   },
   "money": {
     "title": "पैसा कहां जाता है",
@@ -223,5 +250,20 @@
     "listingOn": "कहां लिस्ट होगा",
     "keyMilestones": "अहम पड़ाव",
     "marketTimingWord": { "good": "अनुकूल", "mid": "सामान्य", "bad": "प्रतिकूल" }
+  },
+  "tools": {
+    "label": "इस IPO के लिए टूल",
+    "chance": "{name} में आपका अलॉटमेंट चांस",
+    "lots": "{name} के कितने लॉट ले सकते हैं",
+    "allotment": "{name} अलॉटमेंट स्टेटस कहां चेक करें",
+    "profit": "टैक्स के बाद {name} का एक लॉट कितने का",
+    "gmpAccuracy": "GMP कितनी बार सही निकला",
+    "anchor": "{name} एंकर लॉक-इन: {lock} {date} को खत्म",
+    "quotaHeading": "{name} IPO शेयरहोल्डर कोटा: रिकॉर्ड डेट और {parent} खरीदने की आखिरी तारीख",
+    "quotaDated": "इस कोटा के लिए {parent} खरीदने की आखिरी तारीख: {date}, दोपहर 3:30 बजे (IST) से पहले। शेयर अगले ट्रेडिंग दिन डीमैट में आते हैं, वही रिकॉर्ड डेट है।",
+    "quotaDatedRecord": "इस कोटा के लिए {parent} खरीदने की आखिरी तारीख: {date}, दोपहर 3:30 बजे (IST) से पहले। रिकॉर्ड डेट {record} है।",
+    "quotaNoDate": "अभी {parent} की रिकॉर्ड डेट या खरीदने की आखिरी तारीख तय नहीं है। यह RHP फाइल होने पर तय होगी। उससे पहले {parent} का एक शेयर रखने से आप कवर रहते हैं।",
+    "quotaCheck": "क्या मैं पात्र हूं? {parent} चेक करें",
+    "quotaList": "आने वाले शेयरहोल्डर कोटा IPO"
   }
 }

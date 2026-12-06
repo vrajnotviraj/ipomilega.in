@@ -31,6 +31,7 @@
     "showDetails": "allotment odds, show details"
   },
   "predictor": {
+    "fullCalculator": "Open the full calculator",
     "title": "Allotment predictor",
     "categoryLabel": "Investor category",
     "subscription": "Subscription ({category})",

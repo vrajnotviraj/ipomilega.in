@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "IPO lot calculator: how many lots can I apply for?",
+    "description": "How many IPO lots your money buys, with the retail, sHNI and bHNI limits, the UPI limit and SME minimums for every open and upcoming IPO."
+  },
+  "hero": {
+    "title": "How many lots can I apply for in an IPO?",
+    "lede": "Enter the amount you want to put in to see how many lots of an IPO it buys and which category that puts you in."
+  },
+  "updated": "Updated",
+  "form": {
+    "amount": "Amount you want to put in",
+    "amountHint": "Saved on this device only.",
+    "ipo": "IPO",
+    "open": "Open now",
+    "upcoming": "Upcoming"
+  },
+  "lots": { "one": "{count} lot", "other": "{count} lots" },
+  "tier": { "retail": "Retail", "shni": "sHNI", "bhni": "bHNI" },
+  "result": {
+    "label": "Your result",
+    "sentence": "With {amount} you can apply for {lots} of {name} ({cost}) as {tier}.",
+    "as": { "retail": "a retail applicant", "shni": "a small HNI (sHNI) applicant", "bhni": "a big HNI (bHNI) applicant" },
+    "short": "{amount} is {short} short of the minimum application for {name}: {lots} for {cost}.",
+    "left": "{left} of your amount stays unused.",
+    "cutOff": "You can tick cut-off: you agree to pay whatever final price is set. Until then {cost} is blocked at the top of the band.",
+    "noCutOff": "Above ₹2 lakh you cannot tick cut-off: you bid a price inside the band.",
+    "upi": "A UPI mandate covers this. Approve it by 5 pm on the closing day.",
+    "asba": "This is over the ₹5 lakh UPI limit, so apply through your bank's net banking (ASBA).",
+    "retailWins": "In an oversubscribed IPO a retail winner gets one lot however many they bid for. Extra lots only block more money.",
+    "niiWins": "In an oversubscribed IPO each NII winner is drawn by lot and gets the sHNI minimum: {lots} ({cost}).",
+    "chances": "Your allotment chances",
+    "planner": "Have ₹2 lakh and several IPOs this week? Plan them"
+  },
+  "ladder": {
+    "title": "Every category for {name}",
+    "range": "{min} to {max} lots",
+    "upTo": "to {max}",
+    "from": "{min} lots and up",
+    "limit": { "retail": "Up to ₹2 lakh", "shni": "₹2 lakh to ₹10 lakh", "bhni": "Above ₹10 lakh" },
+    "upi": "UPI works",
+    "split": "UPI up to {lots} lots, ASBA above",
+    "asba": "ASBA (net banking) only",
+    "you": "You",
+    "minimum": "Minimum",
+    "computed": "Worked out from the lot size and price band until the official table is out."
+  },
+  "table": {
+    "title": "Lot size of every open and upcoming IPO",
+    "ipo": "IPO",
+    "lot": "Lot",
+    "oneLot": "One lot",
+    "retailMax": "Retail max",
+    "shniMin": "sHNI min",
+    "bhniMin": "bHNI min",
+    "shares": "{count} shares",
+    "open": "Open",
+    "opens": "Opens {date}",
+    "sme": "SME"
+  },
+  "how": {
+    "title": "How the lots are counted",
+    "lot": "{name} sells {shares} shares a lot at up to {price} a share, so one lot costs {shares} × {price} = {cost}. Bids at cut-off are blocked at the top of the band.",
+    "retail": "Retail can apply for up to ₹2 lakh: ₹2,00,000 ÷ {cost} = {lots}, so {max} ({maxCost}).",
+    "sme": "{name} is an SME issue: the minimum application is {min} ({minCost}), worth more than ₹2 lakh.",
+    "nii": "Above ₹2 lakh you are sHNI, from {shni} ({shniCost}). Above ₹10 lakh you are bHNI, from {bhni} ({bhniCost}).",
+    "formula": "Lots you can apply for = your amount ÷ the cost of one lot, rounded down. The application rows come from the issue's offer document."
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      { "q": "How many lots can I apply for in an IPO?", "a": "As retail, from one lot up to as many as fit in ₹2 lakh, usually 13 on the mainboard. Above ₹2 lakh you apply as an HNI. In an oversubscribed IPO a retail winner still gets only one lot." },
+      { "q": "What is the cut-off price?", "a": "Ticking cut-off means you agree to pay whatever final price is set. The top of the band is blocked, and the difference comes back if the price is lower. Only bids up to ₹2 lakh can tick it." },
+      { "q": "What is the UPI limit for an IPO?", "a": "A UPI mandate covers up to ₹5 lakh per application. Above that, apply through ASBA in your bank's net banking. Approve the mandate by 5 pm on the closing day." },
+      { "q": "What is the minimum investment in an SME IPO?", "a": "Two lots, and the application must be worth more than ₹2 lakh. One lot is not a valid SME application." },
+      { "q": "What is the difference between sHNI and bHNI?", "a": "sHNI (small NII) applies above ₹2 lakh up to ₹10 lakh, bHNI (big NII) above ₹10 lakh. Each has its own pool, and every winner gets the sHNI minimum by draw of lots." }
+    ]
+  },
+  "more": "More tools",
+  "noData": {
+    "title": "No lot sizes out yet",
+    "hint": "No open or upcoming IPO has a lot size yet. The IPO list has the dates."
+  }
+}

@@ -41,7 +41,9 @@
     "applying": "Hey, I'm applying to the {name} IPO.",
     "fullAnalysis": "Full analysis → {url}",
     "scored": "Scored {score}/10 from the RHP.",
-    "readFull": "Read the full {name} IPO analysis on {site}."
+    "readFull": "Read the full {name} IPO analysis on {site}.",
+    "descGmp": "{name} IPO GMP today {gmp}",
+    "descBusiness": "What {name} does: {blurb}"
   },
   "summary": {
     "whatTheyDo": "What they do: ",
@@ -95,7 +97,32 @@
   "subscription": {
     "title": "Subscription by category",
     "total": "total",
-    "totalSoFar": "total so far"
+    "totalSoFar": "total so far",
+    "updated": "Updated"
+  },
+  "signals": {
+    "gmpTitle": "{name} IPO GMP today",
+    "gmpLatest": "The latest {name} IPO GMP is {gmp} a share, which puts the expected listing at {listing}.",
+    "gmpLatestNoListing": "The latest {name} IPO GMP is {gmp} a share.",
+    "gmpNone": "No grey market quote for {name} yet.",
+    "gmpHow": "Expected listing is the top of the price band plus the GMP. GMP is an unofficial grey market figure and can swing sharply before listing day.",
+    "subscriptionTitle": "{name} IPO subscription status",
+    "subscriptionSoFar": "The {name} IPO is subscribed {total} times so far.",
+    "subscriptionFinal": "The {name} IPO was subscribed {total} times in all.",
+    "dayWiseCaption": "{name} IPO subscription day-wise: times subscribed at each day's last reading",
+    "day": "Day",
+    "dayN": "Day {n}",
+    "final": "final",
+    "listingTitle": "{name} IPO listing",
+    "listed": "{name} listed at {price}, a listing gain of {gain}.",
+    "listedNoGain": "{name} listed at {price}.",
+    "listingDate": "Listing date",
+    "listingPrice": "Listing price",
+    "listingGain": "Listing gain",
+    "lastClose": "Last close",
+    "sinceListing": "{gain} since listing",
+    "gmpEstimate": "GMP estimate",
+    "vsEstimate": "{diff} vs the estimate"
   },
   "money": {
     "title": "Where the money goes",
@@ -223,5 +250,20 @@
     "listingOn": "Listing on",
     "keyMilestones": "Key milestones",
     "marketTimingWord": { "good": "Favourable", "mid": "Neutral", "bad": "Unfavourable" }
+  },
+  "tools": {
+    "label": "Tools for this IPO",
+    "chance": "Your allotment chance in {name}",
+    "lots": "How many lots of {name} you can buy",
+    "allotment": "Where to check {name} allotment",
+    "profit": "What one lot of {name} is worth after tax",
+    "gmpAccuracy": "How often GMP got the listing right",
+    "anchor": "{name} anchor lock-in: {lock} ends {date}",
+    "quotaHeading": "{name} IPO shareholder quota: record date and last date to buy {parent}",
+    "quotaDated": "Last date to buy {parent} for this quota: {date}, before 3:30 PM IST. Shares settle the next trading day, which is the record date.",
+    "quotaDatedRecord": "Last date to buy {parent} for this quota: {date}, before 3:30 PM IST. The record date is {record}.",
+    "quotaNoDate": "There is no record date or last date to buy {parent} yet. It is set when the RHP is filed. Holding one {parent} share before then keeps you covered.",
+    "quotaCheck": "Am I eligible? Check {parent}",
+    "quotaList": "Upcoming shareholder quota IPOs"
   }
 }

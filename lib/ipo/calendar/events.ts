@@ -13,6 +13,12 @@ export type CalendarEvent = {
   hours?: [number, number];
 };
 
+/** What a calendar link or .ics file reads from an event. */
+export type CalendarEntry = Pick<CalendarEvent, "uid" | "title" | "details" | "date" | "hours">;
+
+/** A one-off reminder outside the issue timeline, e.g. a last day to buy. `id` and `kind` make its uid. */
+export const reminderEvent = (id: string, kind: string, entry: Omit<CalendarEntry, "uid">): CalendarEntry => ({ uid: `${id}-${kind}@ipomilega.in`, ...entry });
+
 const STEPS = ["opening", "closing", "allotment", "listing"] as const;
 
 /** Bidding closes at 3 PM, so the closing day is a 10 AM to 3 PM event; the rest are all-day. */
@@ -41,7 +47,7 @@ function dayStamp(date: Date, addDays = 0): string {
 export const utcStamp = (instant: Date) => instant.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
 
 /** The event's start and end: whole days for all-day events, UTC times for timed ones. */
-export function eventTimes({ date, hours }: CalendarEvent): { allDay: boolean; start: string; end: string } {
+export function eventTimes({ date, hours }: CalendarEntry): { allDay: boolean; start: string; end: string } {
   if (!hours) return { allDay: true, start: dayStamp(date), end: dayStamp(date, 1) };
 
   // IST is UTC+5:30, so an IST hour is that hour minus 330 minutes in UTC.

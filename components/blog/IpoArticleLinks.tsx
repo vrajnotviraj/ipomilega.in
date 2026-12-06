@@ -4,9 +4,9 @@ import type { Blog } from "@/types/ipo";
 
 type Link = { href: string; label: string };
 
-/** A titled list of links about one IPO: an optional leading link, then each article by its title. Renders nothing without links. */
-export function IpoArticleLinks({ title, blogs, lead }: { title: string; blogs: Blog[]; lead?: Link }) {
-  const links = [...(lead ? [lead] : []), ...blogs.map((blog) => ({ href: `/blogs/${blog.slug}`, label: blog.title }))];
+/** A titled list of links about one IPO: any leading links, then each article by its title. Renders nothing without links. */
+export function IpoArticleLinks({ title, blogs, leads = [] }: { title: string; blogs: Blog[]; leads?: Link[] }) {
+  const links = [...leads, ...blogs.map((blog) => ({ href: `/blogs/${blog.slug}`, label: blog.title }))];
   if (!links.length) return null;
   return (
     <section className="rounded-xl border border-border bg-card p-5">

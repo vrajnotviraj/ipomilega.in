@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/seo/share';
 export const dynamic = 'force-dynamic';
 
 // Home and /ipos in every language, re-rendered after each purge.
-const WARM_PATHS = LOCALES.flatMap((lang) => ['/', '/ipos'].map((path) => localePath(lang, path)));
+const WARM_PATHS = LOCALES.flatMap((lang) => ['/', '/ipos', '/tools', '/tools/ipo-allotment-status'].map((path) => localePath(lang, path)));
 
 const digest = (value: string) => createHash('sha256').update(value).digest();
 

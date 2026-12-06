@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "title": "Is IPO GMP reliable? GMP vs listing price",
+    "description": "Every listed IPO with the last GMP we recorded next to its actual listing gain, losers included. Hit rate, typical miss, Mainboard vs SME."
+  },
+  "hero": {
+    "title": "Is IPO GMP reliable? Grey market premium vs actual listing, IPO by IPO",
+    "lede": "Every listed IPO we track, with the last GMP we recorded next to the price it actually listed at. Losers included."
+  },
+  "updated": "Updated",
+  "answer": {
+    "rateLabel": "listed in the direction GMP pointed",
+    "summary": "Of {withGmp} IPOs that listed between {from} and {to} with a GMP on record, {hits} listed in the direction GMP pointed. The typical miss was {miss} percentage points. {below} listed below the issue price, {belowWithGain} of them with a positive GMP.",
+    "missLabel": "Typical miss",
+    "missUnit": "pts",
+    "overLabel": "GMP too high",
+    "overHint": "GMP promised more than the listing gave",
+    "belowLabel": "Listed below issue",
+    "belowHint": "{count} with a positive GMP",
+    "leftOut": {
+      "one": "{count} listed IPO left out: no GMP or issue price on record.",
+      "other": "{count} listed IPOs left out: no GMP or issue price on record."
+    },
+    "copy": "Copy this stat with source",
+    "copied": "Stat copied",
+    "copiedHint": "It carries the link, so readers can check the numbers.",
+    "copyFailed": "Couldn't copy. Select the sentence and copy it instead.",
+    "source": "Source: IPO Milega, {url}"
+  },
+  "table": {
+    "title": "GMP vs listing price, IPO by IPO",
+    "caption": "The last GMP we recorded and the listing price, both as a gain on the issue price. Miss is the listing gain minus the GMP gain, in percentage points.",
+    "filters": "Filter the table",
+    "board": "Board",
+    "all": "All",
+    "sort": "Sort by",
+    "sorts": {
+      "latest": "Latest",
+      "gain": "Listing gain",
+      "miss": "Biggest miss",
+      "since": "Since listing"
+    },
+    "search": "Search by name",
+    "showing": "Showing {count} of {total}",
+    "ipo": "IPO",
+    "issue": "Issue",
+    "gmp": "Last GMP",
+    "listed": "Listing gain",
+    "miss": "Miss",
+    "since": "Since listing",
+    "subscription": "Subscribed",
+    "score": "Our score",
+    "listedOn": "Listed {date}",
+    "noGmp": "No GMP",
+    "points": "{value} pts",
+    "noMatchTitle": "No IPO matches",
+    "noMatchHint": "Try another name or pick All.",
+    "emptyTitle": "No listed IPOs to compare yet",
+    "emptyHint": "Come back after the next listing, or see what is open on the IPO list."
+  },
+  "reliable": {
+    "title": "Is GMP reliable?",
+    "body": "Partly. GMP got the direction right for {rate}% of these IPOs, but the size was off by a median of {miss} percentage points, and it was higher than the listing gain {over} times out of {withGmp}. Read GMP as a rough sign of demand in an unofficial market."
+  },
+  "below": {
+    "title": "How often do IPOs list below the issue price?",
+    "body": "{below} of {listed} listed IPOs ({share}%) listed below their issue price. {belowWithGain} of those still had a positive GMP the last time we recorded it, so a green GMP is no promise."
+  },
+  "boards": {
+    "title": "Mainboard vs SME",
+    "body": "GMP pointed the right way for {main}% of Mainboard IPOs and {sme}% of SME IPOs. The typical miss was {mainMiss} points on Mainboard and {smeMiss} points on SME.",
+    "board": "Board",
+    "ipos": "IPOs",
+    "rate": "Direction right",
+    "miss": "Typical miss",
+    "gain": "Median listing gain",
+    "below": "Below issue"
+  },
+  "subscription": {
+    "title": "Does high subscription mean a high listing gain?",
+    "body": "Often. IPOs subscribed 100 times or more had a median listing gain of {high}, against {low} for those under 10 times. {highBelow} of the {highCount} most heavily subscribed IPOs still listed below issue.",
+    "band": "Subscribed",
+    "ipos": "IPOs",
+    "gain": "Median listing gain",
+    "below": "Below issue",
+    "bands": {
+      "under10": "Under 10x",
+      "to50": "10x to 50x",
+      "to100": "50x to 100x",
+      "over100": "100x or more"
+    }
+  },
+  "method": {
+    "title": "How we work it out",
+    "formula": "For each IPO, the GMP gain is the last GMP we recorded divided by the issue price, times 100. The listing gain is the listing price minus the issue price, divided by the issue price, times 100. The miss is the listing gain minus the GMP gain. GMP pointed the right way when it showed a gain and the IPO listed above its issue price, or showed no gain and it listed at or below it. Since listing compares the latest close with the issue price. The typical miss is the median, so one wild listing does not move it.",
+    "source": "GMP comes from public grey market trackers, which report unofficial trades that no exchange or SEBI oversees. We keep only the latest GMP for each IPO, not its daily history, so the figure here is the last one we recorded. The issue price is the top of the price band.",
+    "late": "For {late} of {withGmp} IPOs that last capture is dated on or after listing day. Trackers stop quoting once a share lists, and these figures do not match the listing prices, so we read them as the final pre-listing quote. We cannot prove that for every row.",
+    "zero": "A GMP of 0 often means trackers saw no trades. We count it as a 0% GMP, so it counts as right when the IPO lists flat or lower.",
+    "score": "Our score is the IPO Milega score from each analysis, shown next to the outcome so you can see where it was right and where it was wrong."
+  },
+  "faq": {
+    "title": "Questions",
+    "topQ": "Which IPO had the highest listing gain in 2026?",
+    "topA": "Among the IPOs on this page, {name} listed highest: {gain} on its issue price of {issue}, on {date}. Its last GMP was {gmp}.",
+    "items": [
+      {
+        "q": "Is IPO GMP reliable?",
+        "a": "It is a rough guide. On our data GMP gets the direction right more often than not, but the size of the gain is often off by several percentage points, and some IPOs with a positive GMP still list below issue. The summary at the top has today's numbers."
+      },
+      {
+        "q": "What is GMP in an IPO?",
+        "a": "Grey market premium: the amount over the issue price that unofficial dealers quote for an IPO's shares before they list. It is not regulated and nothing about it is guaranteed."
+      },
+      {
+        "q": "Why is the listing price different from the GMP?",
+        "a": "GMP comes from a small, unofficial market. The listing price is set by pre-open bids on the exchange on listing morning, which reflect the whole market's mood that day. The two drift apart most for SME IPOs, where grey market trades are few."
+      },
+      {
+        "q": "Should I apply for an IPO because of its GMP?",
+        "a": "Use it as one signal among several. Look at the business, the price and the subscription by category too. Each IPO's analysis page puts these in one place."
+      },
+      {
+        "q": "Do SME IPOs list with bigger gains?",
+        "a": "Some do, but SME listings swing both ways and many open flat or lower. Compare the Mainboard and SME rows above before you treat an SME GMP as likely."
+      }
+    ]
+  },
+  "links": {
+    "title": "Next steps",
+    "analysis": "Read the {name} analysis"
+  },
+  "note": "GMP is unofficial and changes daily. Figures come from public trackers and exchange prices and may hold errors, so check before you act."
+}

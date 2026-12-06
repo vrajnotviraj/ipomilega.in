@@ -195,11 +195,22 @@ export const formatIpoDate = (raw: string | null | undefined, withYear = false):
   return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: withYear ? 'numeric' : undefined });
 };
 
-/** A scrape timestamp as "30 Sep, 15:35 IST". Timestamps without an offset are UTC. Null when it doesn't parse. */
-export const formatIstTimestamp = (raw: string | null | undefined): string | null => {
+/** A stored timestamp as ISO for <time dateTime>; one without a zone is UTC, as the engine writes it. Null when it does not parse. */
+export const isoTimestamp = (raw: string | null | undefined): string | null => {
   if (!raw) return null;
   const date = new Date(/Z|[+-]\d\d:?\d\d$/.test(raw) ? raw : `${raw}Z`);
-  if (Number.isNaN(date.getTime())) return null;
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
+};
+
+/** The newest of some stored timestamps as ISO, or null. ISO strings sort by time. */
+export const newestTimestamp = (raws: (string | null | undefined)[]): string | null =>
+  raws.map(isoTimestamp).filter((iso): iso is string => iso !== null).sort().at(-1) ?? null;
+
+/** A scrape timestamp as "30 Sep, 15:35 IST". Timestamps without an offset are UTC. Null when it doesn't parse. */
+export const formatIstTimestamp = (raw: string | null | undefined): string | null => {
+  const iso = isoTimestamp(raw);
+  if (!iso) return null;
+  const date = new Date(iso);
   const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Asia/Kolkata' });
   const time = date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
   return `${day}, ${time} IST`;
@@ -211,6 +222,12 @@ export const formatShortDate = (raw: string | undefined, withYear = false): stri
 /** "Today", "18 Aug" or "TBA" in the reader's words. */
 export const formatShortDateOrToday = (raw: string | undefined, words: { today: string; tba: string }): string =>
   daysFromToday(raw) === 0 ? words.today : formatIpoDate(raw) ?? words.tba;
+
+/** The exchanges' bid and allotment check pages. The investor types their PAN there, never on this site. */
+export const CHECK_URLS = {
+  BSE: 'https://www.bseindia.com/investors/appli_check.aspx',
+  NSE: 'https://www.nseindia.in/invest/check-trades-bids-verify-ipo-bids',
+} as const;
 
 /**
  * The exchange's allotment checker once the basis of allotment is out (5 PM IST on the day), else null.
@@ -224,9 +241,7 @@ export const getAllotmentCheckUrl = (ipo: {
 
   const listing = ipo?.ipo_details?.ipo_listing || '';
   const isNseOnly = /nse/i.test(listing) && !/bse/i.test(listing);
-  return isNseOnly
-    ? 'https://www.nseindia.in/invest/check-trades-bids-verify-ipo-bids'
-    : 'https://www.bseindia.com/investors/appli_check.aspx';
+  return isNseOnly ? CHECK_URLS.NSE : CHECK_URLS.BSE;
 };
 
 // ---------- GMP ----------
@@ -275,8 +290,17 @@ const oddsN = (r: number) => (r < 10 ? Math.round(r * 10) / 10 : Math.round(r)).
 /** A percent with its sign: "+38.2%", "-4%", "+0%". */
 export const signedPercent = (value: number) => `${value >= 0 ? '+' : ''}${value}%`;
 
+/** A listing string "360 (31.25%)" as "₹360 (+31.25%)". */
+export const signedListing = (value: string) => `₹${value.replace(/\(\s*(?=\d)/, '(+')}`;
+
 /** A rupee amount in Indian grouping: "₹1,49,760". */
 export const formatRupees = (value: number) => `₹${value.toLocaleString('en-IN')}`;
+
+/** A share price to the paisa: "₹1,234.50". */
+export const formatRupeesPaise = (value: number) => `₹${value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+/** Whole rupees with a sign: "+₹1,200", "-₹300", "₹0". */
+export const signedRupees = (value: number) => `${['-', '', '+'][Math.sign(value) + 1]}${formatRupees(Math.round(Math.abs(value)))}`;
 
 /** A subscription ratio as "101.86x", or "–" when unknown. */
 export const formatTimes = (ratio: number | null) => (ratio === null ? '–' : `${ratio}x`);
@@ -417,4 +441,23 @@ export function gmpGainPerApplication(ipo: Pick<Ipo, 'gmp_ipo_gmp' | 'ipo_market
   const lotShares = parseGainValue(getMarketLotRows(ipo?.ipo_market_lot, 'retail').min?.shares);
   if (!perShare || !lotShares) return null;
   return Math.round(perShare * lotShares);
+}
+
+// ---------- Subscription by day ----------
+
+/** One IST day's last subscription reading: times subscribed per category (qib, nii, snii, bnii, rii, shareholder, total). */
+export type SubscriptionDay = { day: string; categories: Record<string, number>; final: boolean };
+
+type SubscriptionSnapshot = { observed_at: string; captured_at?: string; categories?: Record<string, number>; is_provisional?: boolean };
+
+/** The last reading of each IST day ("YYYY-MM-DD"), oldest first, from snapshots sorted oldest first. The exchange's own time wins over when it was seen. */
+export function subscriptionByDay(rows: SubscriptionSnapshot[]): SubscriptionDay[] {
+  const byDay = new Map<string, SubscriptionDay>();
+  for (const row of rows) {
+    const iso = isoTimestamp(row.captured_at ?? row.observed_at);
+    if (!iso || !row.categories || typeof row.categories.total !== 'number') continue;
+    const day = new Date(Date.parse(iso) + IST_OFFSET_MS).toISOString().slice(0, 10);
+    byDay.set(day, { day, categories: row.categories, final: row.is_provisional === false });
+  }
+  return [...byDay.values()].sort((a, b) => a.day.localeCompare(b.day));
 }

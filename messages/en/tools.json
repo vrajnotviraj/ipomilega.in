@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "title": "Free IPO tools: shareholder quota dates, allotment chances",
+    "description": "Free IPO tools filled in with today's NSE and BSE data: allotment chances, allotment status, profit after tax and lot size."
+  },
+  "hero": {
+    "title": "Free IPO tools",
+    "lede": "Shareholder quota dates, allotment odds, lots, tax and more, filled in with today's NSE and BSE data."
+  },
+  "updated": "Updated",
+  "openNow": {
+    "title": "Open now",
+    "asOf": "Retail subscription as of",
+    "closesToday": "Closes today",
+    "closesTomorrow": "Closes tomorrow",
+    "closesOn": "Closes {date}",
+    "retail": "Retail {times}",
+    "odds": "about 1 in {n}",
+    "everyone": "everyone gets a lot",
+    "noReading": "Subscription not out yet",
+    "minBid": "Min. bid {amount}",
+    "noBid": "Bid size not out yet",
+    "gmp": "GMP {gain}",
+    "chances": "Allotment odds",
+    "lots": "Lots and cost",
+    "more": {
+      "one": "{count} more open",
+      "other": "{count} more open"
+    },
+    "emptyTitle": "Nothing is open for bidding today",
+    "emptyHint": "These open next. Check your odds and lots once bidding starts.",
+    "opensToday": "Opens today",
+    "opensOn": "Opens {date}"
+  },
+  "groups": {
+    "before": "Before you apply",
+    "during": "While bidding is open",
+    "after": "After bidding closes"
+  },
+  "cards": {
+    "shareholderQuotaEligibility": {
+      "name": "Shareholder quota checker",
+      "question": "Can I bid in the shareholder quota?",
+      "pitch": "The last day to buy the parent share for every IPO with a quota."
+    },
+    "quotaList": {
+      "name": "Shareholder quota IPO list",
+      "question": "Which IPOs have a shareholder quota?",
+      "pitch": "Every upcoming one with its parent share, from rumour to listing."
+    },
+    "planner": {
+      "name": "IPO planner",
+      "question": "Which IPOs fit my money this week?",
+      "pitch": "A day-by-day plan of bids for the amount you have."
+    },
+    "lotCalculator": {
+      "name": "Lot calculator",
+      "question": "How many lots can I buy?",
+      "pitch": "Lots and cost for any amount, with the retail, sHNI and bHNI limits."
+    },
+    "allotmentChances": {
+      "name": "Allotment chances",
+      "question": "What are my allotment chances?",
+      "pitch": "Your odds of a lot in each category, from today's subscription."
+    },
+    "allotmentStatus": {
+      "name": "Allotment status finder",
+      "question": "Where do I check allotment?",
+      "pitch": "The registrar link for each IPO and the day allotment comes out."
+    },
+    "profitCalculator": {
+      "name": "Profit and tax calculator",
+      "question": "What do I keep after tax?",
+      "pitch": "Your listing gain after tax and charges."
+    },
+    "gmpAccuracy": {
+      "name": "GMP accuracy tracker",
+      "question": "How often is GMP right?",
+      "pitch": "The last GMP against the real listing, IPO by IPO, losers included."
+    },
+    "anchorLockInExpiry": {
+      "name": "Anchor lock-in expiry dates",
+      "question": "When can anchor investors sell?",
+      "pitch": "The day each mainboard IPO's 30-day and 90-day anchor lock-in ends."
+    }
+  },
+  "preview": {
+    "hold": "Hold a share of",
+    "forIpo": "for {name}",
+    "lastBuy": "Last day to buy",
+    "noDate": "Not set yet",
+    "openIpo": "Open IPO",
+    "retailOdds": "Retail odds",
+    "everyone": "Everyone gets a lot"
+  },
+  "figures": {
+    "quotaNext": {
+      "one": "{count} IPO has a shareholder quota. Next last day to buy: {date}.",
+      "other": "{count} IPOs have a shareholder quota. Next last day to buy: {date}."
+    },
+    "quotaCount": {
+      "one": "{count} IPO has a shareholder quota.",
+      "other": "{count} IPOs have a shareholder quota."
+    },
+    "quotaList": {
+      "one": "{count} upcoming IPO on the list.",
+      "other": "{count} upcoming IPOs on the list."
+    },
+    "planner": {
+      "one": "{count} IPO open or opening soon.",
+      "other": "{count} IPOs open or opening soon."
+    },
+    "lots": "{name}: one lot costs {amount}.",
+    "chances": "{name}: about 1 in {n} for retail right now.",
+    "statusToday": {
+      "one": "{count} allotment due today.",
+      "other": "{count} allotments due today."
+    },
+    "statusNext": "Next allotment: {name} on {date}.",
+    "profit": "{name} listed at {gain} against its issue price.",
+    "gmpAccuracy": "GMP pointed the right way for {rate}% of {count} listed IPOs.",
+    "anchorNext": "Next: {name}, {lock} lock-in ends {date}."
+  },
+  "method": {
+    "title": "How these numbers are made",
+    "body": "Subscription figures come from NSE and BSE and carry the time the exchange published them. Issue dates, lot sizes and the record date for the shareholder quota come from each company's RHP. Allotment odds follow the SEBI ICDR rules: in an oversubscribed retail book every winner gets one lot, picked by draw, and sHNI and bHNI winners get the minimum NII application. Grey market premium (GMP) is unofficial, is not traded on any exchange and changes every day, so treat any figure built on it as a rough guide. Tax and charges use the rates in force for this financial year.",
+    "about": "Read how we collect and check the data",
+    "sources": {
+      "title": "Where the numbers come from",
+      "exchanges": {
+        "name": "NSE and BSE",
+        "use": "Subscription, with the time each figure was published"
+      },
+      "rhp": {
+        "name": "Company RHP",
+        "use": "Issue dates, lot sizes and the quota record date"
+      },
+      "sebi": {
+        "name": "SEBI ICDR rules",
+        "use": "How the allotment draw works in each category"
+      },
+      "gmp": {
+        "name": "Grey market",
+        "use": "GMP: unofficial, so a rough guide only"
+      }
+    }
+  },
+  "disclaimer": "Not investment advice. IPO Milega is not a SEBI-registered adviser."
+}

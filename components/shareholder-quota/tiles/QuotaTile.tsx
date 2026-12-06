@@ -12,7 +12,7 @@ export function QuotaTile({ ipo }: { ipo: QuotaIpo }) {
   const listed = closed && ipo.listingDate ? { label: d.listedOn, value: formatIpoDate(ipo.listingDate, true) ?? "" } : null;
   return (
     <Tile tone={closed ? "quiet" : undefined}>
-      <TileHead ipo={ipo} link={<DocumentLink ipo={ipo} />} />
+      <TileHead ipo={ipo} check={!closed} link={<DocumentLink ipo={ipo} />} />
       <DateRow date={listed ?? stage} />
       <StageTrack stage={ipo.stage} />
       <Foot adminNote={ipo.note}>

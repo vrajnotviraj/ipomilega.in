@@ -129,14 +129,21 @@ function Sidebar({ ipo, headings, url, title }: { ipo: IpoLink | null; headings:
   );
 }
 
-/** The IPO's entity page, or the IPO list until it has one. */
-const entityLink = (ipo: IpoLink) =>
-  ipo.slug
-    ? { href: `/analysis/${ipo.slug}`, label: fill(t().blog.post.entityLink, { name: ipo.name }) }
-    : { href: "/ipos", label: t().blog.post.allIposLink };
+/** The IPO's entity page (or the IPO list until it has one), then its analysis-page GMP, subscription and listing sections. */
+function entityLinks(ipo: IpoLink, moved: Record<string, string>) {
+  if (!ipo.slug) return [{ href: "/ipos", label: t().blog.post.allIposLink }];
+  const s = t().analysis.signals;
+  const titles: Record<string, string> = { gmp: s.gmpTitle, subscription: s.subscriptionTitle, listing: s.listingTitle };
+  const page = `/analysis/${ipo.slug}`;
+  // Two posts of one kind (subscription day 1 and day 2) point at the same section.
+  const sections = [...new Set(Object.values(moved))]
+    .filter((path) => path.startsWith(`${page}#`))
+    .map((href) => ({ href, label: fill(titles[href.slice(page.length + 1)] ?? "", { name: ipo.name }) }));
+  return [{ href: page, label: fill(t().blog.post.entityLink, { name: ipo.name }) }, ...sections];
+}
 
 /** A single blog post: the article with its byline, cover and body, a sidebar from lg, then more on the same IPO. */
-export default function BlogDisplay({ blog, ipo, articles, translated }: { blog: Blog; ipo: IpoLink | null; articles: Blog[]; translated: boolean }) {
+export default function BlogDisplay({ blog, ipo, articles, moved, translated }: { blog: Blog; ipo: IpoLink | null; articles: Blog[]; moved: Record<string, string>; translated: boolean }) {
   const { common, blog: d } = t();
   const all = headingsOf(blog.content);
   const headings = all.length >= 3 ? all : [];
@@ -187,7 +194,7 @@ export default function BlogDisplay({ blog, ipo, articles, translated }: { blog:
             <InlineAside ipo={ipo} headings={headings} />
 
             <div className="mt-10">
-              <MarkdownRenderer content={blog.content} />
+              <MarkdownRenderer content={blog.content} moved={moved} />
             </div>
 
             <footer className="mt-12 space-y-6 border-t border-border pt-6">
@@ -206,7 +213,7 @@ export default function BlogDisplay({ blog, ipo, articles, translated }: { blog:
           </article>
 
           <div className="mt-12 space-y-6">
-            {ipo && <IpoArticleLinks title={fill(d.post.moreOn, { name: ipo.name })} lead={entityLink(ipo)} blogs={articles} />}
+            {ipo && <IpoArticleLinks title={fill(d.post.moreOn, { name: ipo.name })} leads={entityLinks(ipo, moved)} blogs={articles} />}
 
             <section className="flex flex-col items-start gap-4 rounded-[18px] bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <p className="text-lg font-medium text-pretty text-foreground">{d.post.cta}</p>

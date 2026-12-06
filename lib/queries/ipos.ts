@@ -7,7 +7,7 @@ import { Ipo, IpoIssue } from '@/types/ipo';
 import { IpoComprehensiveAnalysis } from '@/types/ipo-comprehensive-analysis';
 import { HomePageIpoProps } from '@/types/ipo-with-analysis';
 import { stripCitations } from '@/lib/queries/citations';
-import { daysFromToday, getIpoType, ipoIssueSize, isPastFivePmIst, parseIpoDate } from '@/lib/ipo/format';
+import { daysFromToday, getIpoType, ipoIssueSize, isPastFivePmIst, parseIpoDate, subscriptionByDay, type SubscriptionDay } from '@/lib/ipo/format';
 import { localize, type Locale } from '@/lib/i18n/locales';
 import { getTranslation } from '@/lib/queries/translations';
 
@@ -161,17 +161,35 @@ export const getIpoNameBySlug = cache(cached(async (slug: string): Promise<strin
   return ipo ? ipo.upcoming_ipo_2025 || '' : null;
 }, 'ipo-name-by-slug'));
 
-type AnalysisSlug = { _id: string; slug: string; updated_at?: string };
+type AnalysisSlug = { _id: string; slug: string; ipo_table_id: string; updated_at?: string };
 
-/** Every analysis id and slug with its last edit, for prerendering and the sitemap. */
+/** Every analysis id, IPO id and slug with its last edit, for the sitemap and the blogs that moved onto analysis pages. */
 export const getAnalysisSlugs = cache(cached(async (): Promise<AnalysisSlug[]> => {
   const db = await getDb();
   const docs = await db
     .collection('ipo_comprehensive_analysis')
-    .find({ slug: { $nin: [null, ''] } }, { projection: { slug: 1, updated_at: 1 } })
+    .find({ slug: { $nin: [null, ''] } }, { projection: { slug: 1, ipo_table_id: 1, updated_at: 1 } })
     .toArray();
   return toPlain(docs) as unknown as AnalysisSlug[];
-}, 'analysis-slugs'));
+}, 'analysis-slugs-by-ipo'));
+
+/** The IPO's subscription by IST day, last reading each day, from the engine's snapshots: figures and times only, never the source. */
+export const getSubscriptionDays = cache(cached(async (ipoId: string): Promise<SubscriptionDay[]> => {
+  if (!ObjectId.isValid(ipoId)) return [];
+  const db = await getDb();
+  const rows = await db
+    .collection('subscription_snapshots')
+    .find({ ipo_id: new ObjectId(ipoId) }, { projection: { _id: 0, observed_at: 1, captured_at: 1, categories: 1, is_provisional: 1 } })
+    .sort({ observed_at: 1 })
+    // A bidding window is 3 to 5 days; this caps a runaway series.
+    .limit(500)
+    .toArray();
+  return subscriptionByDay(toPlain(rows) as unknown as Parameters<typeof subscriptionByDay>[0]);
+}, 'subscription-days'));
+
+/** IPO id to analysis slug, for every IPO with an analysis page. */
+export const getAnalysisSlugByIpo = async (): Promise<Record<string, string>> =>
+  Object.fromEntries((await getAnalysisSlugs()).filter((row) => row.ipo_table_id).map((row) => [row.ipo_table_id, row.slug]));
 
 /** An IPO's name, its entity-page slug (null until the IPO has an analysis page) and the facts its summary card shows. */
 export type IpoLink = { name: string; slug: string | null; logo: string | null; board: string | null; issueSize: string | null };

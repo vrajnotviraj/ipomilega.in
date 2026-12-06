@@ -8,7 +8,8 @@ export default defineRailway(() => {
     source: github("vrajnotviraj/ipomilega.in", { branch: "master" }),
     build: { buildCommand: "npm run build", buildEnvironment: "V3", builder: "RAILPACK" },
     // No npm in front, so the server gets Railway's SIGTERM. :: listens on IPv4 and IPv6.
-    start: "env HOSTNAME=:: node .next/standalone/server.js",
+    // MALLOC_ARENA_MAX=2: glibc's per-thread arenas fragment under sharp and Node, and Railway bills that RSS as memory.
+    start: "env HOSTNAME=:: MALLOC_ARENA_MAX=2 node .next/standalone/server.js",
     healthcheck: "/robots.txt",
     healthcheckTimeout: 60,
     replicas: { "asia-southeast1-eqsg3a": 1 },

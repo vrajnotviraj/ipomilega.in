@@ -119,6 +119,7 @@ interface IpoDates {
 }
 
 interface IpoDetails {
+  lot_size?: string;
   ipo_open_date: string;
   ipo_close_date: string;
   face_value: string;

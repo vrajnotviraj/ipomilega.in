@@ -52,7 +52,8 @@ for (const [lang, prefix] of Object.entries(LANGS)) {
       assert.equal(phone.h1s.length, 1);
       assert.ok(phone.h1s[0].includes(d.hero.highlight));
       assert.ok(phone.title.startsWith(d.meta.title.split("{year}")[0].trim()), phone.title);
-      assert.ok(phone.description.endsWith(d.hero.lede), phone.description);
+      // The snippet names the nearest last date to buy, or the count and three IPOs; either way it fits a search result.
+      assert.ok(phone.description.length > 0 && phone.description.length <= 200, phone.description);
       assert.ok(phone.canonical.endsWith(`${prefix}/ipos/shareholder-quota`), phone.canonical);
     });
 

@@ -1,7 +1,7 @@
 import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis";
 import type { Ipo } from "@/types/ipo";
 import { ArrowUpRight } from "lucide-react";
-import { boardLabel, formatIssueSize, formatIstTimestamp, formatPriceBand, ipoIssueSize, getAllotmentCheckUrl, getIpoType, getIssueStage, type IssueStage } from "@/lib/ipo/format";
+import { boardLabel, formatIssueSize, formatIstTimestamp, formatPriceBand, isoTimestamp, ipoIssueSize, getAllotmentCheckUrl, getIpoType, getIssueStage, type IssueStage } from "@/lib/ipo/format";
 import { applyQibAdjustment, describeQibAdjustment, getQibSignal, getRiskTextColor, scoreBand, scoreOf } from "@/lib/ipo/score";
 import { RESEARCH_AUTHOR } from "@/lib/seo/json-ld";
 import { formatBlogDate } from "@/lib/blog/format";
@@ -53,7 +53,7 @@ export function SummaryPanel({ analysis, ipo }: { analysis: IpoComprehensiveAnal
             <p className="mt-2 text-xs text-muted-foreground">
               {d.analysis.summary.gmpNote}
               {gmpUpdatedAt && (
-                <> {d.analysis.summary.gmpUpdated} <span className="font-mono tabular-nums">{gmpUpdatedAt}</span>.</>
+                <> {d.analysis.summary.gmpUpdated} <time dateTime={isoTimestamp(ipo.gmp_updated_at) ?? undefined} className="font-mono tabular-nums">{gmpUpdatedAt}</time>.</>
               )}
             </p>
           </div>
@@ -98,14 +98,14 @@ function Byline({ published, updated }: { published?: Date | string; updated?: D
   );
 }
 
-/** What the company does, under the name, in full. */
+/** What the company does, under the name, in full, with its label as an h2. */
 function AboutLine({ text }: { text: string | null }) {
   if (!text) return null;
   return (
-    <p className="mt-3 max-w-[65ch] text-pretty text-base text-muted-foreground">
-      <span className="font-medium text-foreground">{t().analysis.summary.whatTheyDo}</span>
-      {text}
-    </p>
+    <div className="mt-3 max-w-[65ch] text-pretty text-base text-muted-foreground">
+      <h2 className="inline font-sans text-base font-medium text-foreground">{t().analysis.summary.whatTheyDo}</h2>
+      <p className="inline">{text}</p>
+    </div>
   );
 }
 

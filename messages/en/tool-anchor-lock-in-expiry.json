@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "title": "Anchor lock-in expiry dates, {month}: when anchor investors can sell",
+    "description": "Every mainboard IPO's anchor lock-in end dates, 30 days and 90 days after allotment, with the day the shares can trade and the price against the issue price.",
+    "next": "Next: {name}, {lock} lock-in ends {date}."
+  },
+  "hero": {
+    "title": "Anchor lock-in expiry dates: when anchor investors can sell",
+    "lede": "Half of an IPO's anchor shares unlock 30 days after allotment and the rest after 90. Here is every date coming up for mainboard IPOs."
+  },
+  "updated": "Updated",
+  "chips": {
+    "label": "Lock-in ends by day",
+    "count": {
+      "one": "{count} IPO",
+      "other": "{count} IPOs"
+    },
+    "today": "Today"
+  },
+  "lock": {
+    "30": "30-day half",
+    "90": "90-day half"
+  },
+  "lockShort": {
+    "30": "30-day",
+    "90": "90-day"
+  },
+  "table": {
+    "caption": "Anchor lock-in expiry dates for mainboard IPOs, by the day the lock-in ends",
+    "ipo": "IPO",
+    "lock": "Shares unlocking",
+    "ends": "Lock-in ends",
+    "sell": "Can sell from",
+    "price": "Last price vs issue",
+    "remind": "Reminder",
+    "ended": "Ended",
+    "notListed": "Not listed yet",
+    "noPrice": "No price yet",
+    "issue": "Issue {price}",
+    "add": "Add to Google Calendar",
+    "addFor": "Add {name} {lock} lock-in to Google Calendar"
+  },
+  "calendar": {
+    "title": "{name}: {lock} anchor lock-in ends",
+    "details": "Anchor investors can sell this half of their shares from today. Many hold. Check the exchange notice."
+  },
+  "guard": "An expiry lets anchor investors sell. It does not mean they will, and the price can go either way.",
+  "empty": {
+    "title": "No anchor lock-in ends in the next 90 days",
+    "hint": "No mainboard IPO allotted in the last 90 days has a date we can read. See what is open on the IPO list."
+  },
+  "rule": {
+    "title": "What is the anchor lock-in?",
+    "lines": [
+      "Anchor investors are large institutions, such as mutual funds and insurers, who buy part of the QIB portion a day before the IPO opens. In return they cannot sell straight away.",
+      "SEBI's ICDR rules lock half of the shares allotted to anchor investors for 30 days from the date of allotment, and the other half for 90 days.",
+      "So the 30-day date is the allotment date plus 30 calendar days, and the 90-day date is the allotment date plus 90. The shares can be sold from the next trading day. If that falls on a weekend, it moves to Monday."
+    ],
+    "example": "From today's list: {name} finalised allotment on {allot}. Its 30-day lock-in ends {end30}, so that half can be sold from {sell30}. The 90-day lock-in ends {end90}, so the rest can be sold from {sell90}.",
+    "source": "Counted from the allotment date as the SEBI rule says. We skip weekends but not exchange holidays, so the exchange's own notice is final."
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "What is the anchor lock-in period in an IPO?",
+        "a": "The time anchor investors must hold the shares they got before the IPO opened. Half are locked for 30 days from allotment and half for 90 days."
+      },
+      {
+        "q": "What is the difference between the 30-day and 90-day lock-in?",
+        "a": "They are two halves of the same anchor allotment. On the 30-day date, 50% of the anchor shares can be sold. On the 90-day date, the remaining 50% can."
+      },
+      {
+        "q": "Does the share price fall when the lock-in ends?",
+        "a": "Not always. Some anchors sell, many hold, and the price also moves with the market and the company's news. The expiry only means more shares are allowed to trade. We do not have enough price history to show what happened on past expiry days, so we do not claim a pattern."
+      },
+      {
+        "q": "How do you work out the dates?",
+        "a": "We take the basis of allotment date from the IPO's schedule and add 30 and 90 calendar days. The day after that, or the Monday if it is a weekend, is when the shares can trade. Exchange holidays are not skipped, so check the exchange notice."
+      },
+      {
+        "q": "Why are SME IPOs not on this list?",
+        "a": "Many SME IPOs have no anchor portion, and our data does not say which ones do. The same 30-day and 90-day rule applies to SME anchors where there are any."
+      },
+      {
+        "q": "Are promoter shares unlocked on the same dates?",
+        "a": "No. Promoters and other pre-IPO holders have their own lock-ins, usually 6 months to 3 years from allotment. This page covers anchor investors only."
+      }
+    ]
+  },
+  "links": {
+    "title": "More IPO tools",
+    "ipos": "IPO list",
+    "tools": "All IPO tools"
+  }
+}

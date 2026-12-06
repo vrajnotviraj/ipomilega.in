@@ -6,6 +6,7 @@ import { getPublishedBlogs } from '@/lib/queries/blogs';
 import { getAuthors } from '@/lib/queries/authors';
 import { getTranslatedKeys, type TranslationKind } from '@/lib/queries/translations';
 import { modifiedAtOf } from '@/lib/seo/news-sitemap';
+import { TOOL_LINKS } from '@/components/layout/nav-links';
 import { languageAlternates, type Locale, localePath, LOCALES } from '@/lib/i18n/locales';
 
 // Rendered per request from the cached reads, so the build needs no database.
@@ -34,6 +35,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...entries('/ipos', LOCALES, { changeFrequency: 'hourly', priority: 0.9 }),
     ...entries('/ipos/planner', LOCALES, { changeFrequency: 'daily', priority: 0.7 }),
     ...entries('/ipos/shareholder-quota', LOCALES, { lastModified: quota.checkedAt ?? undefined, changeFrequency: 'daily', priority: 0.7 }),
+    ...entries('/tools', LOCALES, { changeFrequency: 'daily', priority: 0.7 }),
+    // The quota list and the planner are listed above under their /ipos URLs.
+    ...TOOL_LINKS.filter((tool) => tool.href.startsWith('/tools/')).flatMap((tool) => entries(tool.href, LOCALES, { changeFrequency: 'daily', priority: 0.7 })),
     ...entries('/blogs', LOCALES, { changeFrequency: 'weekly', priority: 0.5 }),
     ...entries('/about', LOCALES, { changeFrequency: 'monthly', priority: 0.3 }),
     ...analyses.flatMap(({ _id, slug, updated_at }) =>

@@ -1,4 +1,5 @@
 // Share copy for one IPO. The Share dialog and the link-preview metadata both read from here so they match.
+import type { Metadata } from "next";
 import { daysFromToday, formatIpoDate } from "@/lib/ipo/format";
 import { fill, languageAlternates, type Locale, localePath, LOCALES, OG_LOCALE } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/messages";
@@ -22,6 +23,14 @@ export const alternatesFor = (lang: Locale, path: string, locales: readonly Loca
 
 /** Keeps the layout's " | IPO Milega" suffix only while the whole title fits Google's ~60 characters; otherwise the suffix would push the page's own words off the end. */
 export const titleFor = (title: string) => (title.length + " | IPO Milega".length > 60 ? { absolute: title } : title);
+
+/** A /tools page's metadata: title, description, canonical with hreflang, and Open Graph. */
+export const toolMetadata = (lang: Locale, path: string, title: string, description: string): Metadata => ({
+  title: titleFor(title),
+  description,
+  alternates: alternatesFor(lang, path),
+  openGraph: { ...openGraphBase(lang), title, description, url: localePath(lang, path) },
+});
 
 /** The share sentences of one language: messages/<lang>/analysis.json, "share". */
 export type ShareWords = Dictionary["analysis"]["share"];
@@ -96,9 +105,9 @@ export function buildShareMessage({ companyName, slug, gmp, opening, closing }: 
 export function buildShareDescription({ companyName, score, gmp, opening, closing, businessModel }: ShareFacts, words: ShareWords): string {
   const build = (blurb: string | null) =>
     [
-      gmpLine(gmp),
+      gmpLine(gmp) && fill(words.descGmp, { name: companyName, gmp: gmpFigure(gmp) }),
       closingLine(closing, opening, words),
-      blurb,
+      blurb && fill(words.descBusiness, { name: companyName, blurb }),
       score !== undefined && score > 0 ? fill(words.scored, { score: score.toFixed(1) }) : null,
       fill(words.readFull, { name: companyName, site: SITE_NAME }),
     ]

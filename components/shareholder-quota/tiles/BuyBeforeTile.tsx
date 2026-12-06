@@ -14,7 +14,7 @@ export function BuyBeforeTile({ ipo }: { ipo: BuyBeforeIpo }) {
   const bidding = stageDate(ipo, d);
   return (
     <li className="grid min-w-0 gap-4 rounded-xl border-2 border-primary bg-card p-4 shadow-card sm:p-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-0 lg:divide-x lg:divide-border">
-      <TileHead ipo={ipo} accent link={<DocumentLink ipo={ipo} />}>
+      <TileHead ipo={ipo} accent check={!isPastFivePmIst(ipo.closeDate)} link={<DocumentLink ipo={ipo} />}>
         <Countdown ipo={ipo} />
       </TileHead>
       <div className="grid min-w-0 content-start gap-3 lg:px-6">

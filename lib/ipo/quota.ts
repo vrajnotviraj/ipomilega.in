@@ -22,6 +22,8 @@ export interface QuotaIpo {
   closeDate: string | null;
   /** Last day to buy the parent and still hold it on the record date. */
   lastBuyDate: string | null;
+  /** The day the parent must sit in the demat to count, from the RHP. */
+  recordDate: string | null;
   listingDate: string | null;
   priceBand: string;
   documentUrl: string;
@@ -55,6 +57,7 @@ export type QuotaDoc = {
   open_date: Date | null;
   close_date: Date | null;
   last_buy_date?: Date | null;
+  record_date?: Date | null;
   listing_date?: Date | null;
   price_band: string;
   drhp_url: string;
@@ -92,6 +95,7 @@ const toIpo = (scraped: QuotaDoc): QuotaIpo => {
     openDate: dayOfDate(doc.open_date),
     closeDate: dayOfDate(doc.close_date),
     lastBuyDate: dayOfDate(doc.last_buy_date),
+    recordDate: dayOfDate(doc.record_date),
     listingDate: dayOfDate(doc.listing_date),
     priceBand: doc.price_band,
     documentUrl: doc.drhp_url,

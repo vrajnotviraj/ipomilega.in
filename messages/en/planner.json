@@ -70,7 +70,7 @@
     "threePm": "3 PM",
     "moneyBack": "Money back",
     "account": "Account {n}",
-    "accounts": "Accounts {from}–{to}",
+    "accounts": "Accounts {from}-{to}",
     "bhniNote": "If you win the draw you get about {allotted} of shares, the S-HNI minimum, while {cost} stays blocked until the refund.",
     "quotaNote": "Quota for {parents} shareholders, in addition to the retail bid. Hold the shares in demat on the record date.",
     "theParentCompany": "the parent company",

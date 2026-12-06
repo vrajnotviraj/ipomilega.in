@@ -3,9 +3,9 @@ import { openGraphBase, titleFor } from "@/lib/seo/share";
 import { DEFAULT_LOCALE, localePath } from "@/lib/i18n/locales";
 import { setLocale, t } from "@/lib/i18n/server";
 import { getTranslatedLocales, indexingFor } from "@/lib/queries/translations";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import BlogDisplay from "@/components/blog/BlogDisplay";
-import { getBlogBySlug, getIpoArticles } from "@/lib/queries/blogs";
+import { getBlogBySlug, getIpoArticles, getMergedBlogPaths } from "@/lib/queries/blogs";
 import { getIpoLink } from "@/lib/queries/ipos";
 import { articleJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { modifiedAtOf, publishedAtOf } from "@/lib/seo/news-sitemap";
@@ -58,16 +58,20 @@ export default async function BlogPage({ params }: Params) {
   const lang = setLocale(langParam);
   const blog = await getBlogBySlug(id, lang);
   if (!blog) notFound();
-  const [ipo, articles, locales] = await Promise.all([
+  const [ipo, articles, locales, moved] = await Promise.all([
     blog.ipo_id ? getIpoLink(blog.ipo_id) : null,
     blog.ipo_id ? getIpoArticles(blog.ipo_id, lang) : [],
     getTranslatedLocales("blog", blog._id),
+    getMergedBlogPaths(),
   ]);
+  // A GMP, subscription or listing post redirects to its section on the IPO's analysis page, in the same language.
+  // An untranslated /hi or /gu analysis page still renders (English text, noindex), so every language redirects.
+  if (moved[blog.slug]) permanentRedirect(localePath(lang, moved[blog.slug]));
   const translated = lang !== DEFAULT_LOCALE && locales.includes(lang);
   return (
     <>
       <JsonLd data={articleJsonLd(blog, translated ? lang : DEFAULT_LOCALE)} />
-      <BlogDisplay blog={blog} ipo={ipo} articles={articles.filter((article) => article.slug !== blog.slug)} translated={translated} />
+      <BlogDisplay blog={blog} ipo={ipo} articles={articles.filter((article) => article.slug !== blog.slug)} moved={moved} translated={translated} />
     </>
   );
 }

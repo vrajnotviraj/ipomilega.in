@@ -3,9 +3,10 @@
 import { Logo } from "@/components/layout/Logo";
 import { ProgressLink } from "@/components/progress/ProgressLink";
 import { Disclaimer } from "@/components/ui/Disclaimer";
+import { TOOL_LINKS } from "@/components/layout/nav-links";
 import { useT } from "@/lib/i18n/client";
 
-// The site index: every IPO list view, then the reading pages. Keys name labels in common.footer and common.nav.
+// The site index: every IPO list view, the tools, then the reading pages. Keys name labels in common.footer, common.nav and tools.cards.
 const FOOTER_GROUPS = [
   {
     title: "ipos",
@@ -18,6 +19,7 @@ const FOOTER_GROUPS = [
       { href: "/ipos", key: "all" },
     ],
   },
+  { title: "tools", links: TOOL_LINKS },
   {
     title: "read",
     links: [
@@ -29,12 +31,13 @@ const FOOTER_GROUPS = [
 
 /** Site footer on every page: logo, tagline, the site index, the disclaimer and the copyright line. */
 export function Footer() {
-  const d = useT().common;
-  const label = { ...d.footer, ipos: d.nav.ipos, blogs: d.nav.blogs };
+  const { common: d, tools } = useT();
+  const toolNames = Object.fromEntries(Object.entries(tools.cards).map(([key, card]) => [key, card.name])) as Record<keyof typeof tools.cards, string>;
+  const label = { ...d.footer, ...toolNames, ipos: d.nav.ipos, tools: d.nav.tools, blogs: d.nav.blogs };
   return (
     <footer className="app-container mt-16">
-      <div className="grid gap-8 border-t border-border py-12 sm:grid-cols-[1fr_auto_auto] sm:gap-16">
-        <div className="space-y-2">
+      <div className="grid gap-8 border-t border-border py-12 sm:grid-cols-3 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-16">
+        <div className="space-y-2 sm:col-span-3 lg:col-span-1">
           <Logo size="lg" />
           <p className="text-sm text-muted-foreground">{d.tagline}</p>
         </div>

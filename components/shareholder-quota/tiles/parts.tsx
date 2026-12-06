@@ -1,9 +1,11 @@
 import { ArrowUpRight, FileText, type LucideIcon } from "lucide-react";
 import { ProgressLink } from "@/components/progress/ProgressLink";
+import { TOOL_PATH } from "@/components/layout/nav-links";
 import { t } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/locales";
-import { formatIpoDate, formatRupees } from "@/lib/ipo/format";
+import { formatIpoDate, formatRupees, formatRupeesPaise } from "@/lib/ipo/format";
 import { cn } from "@/lib/utils";
+import { parentSlug } from "@/lib/ipo/tools/shareholder-quota-eligibility";
 import type { QuotaIpo } from "@/lib/queries/shareholder-quota";
 import type { Dictionary } from "@/messages";
 
@@ -13,13 +15,12 @@ export type DateLine = { label: string; value: string } | null;
 /** Every tile has four rows: head, date row, stage track, foot. */
 export const TILE_ROWS = 4;
 
-const rupees = (value: number) => `₹${value.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
 /** The date for the IPO's stage: the bidding window, or when the draft was filed or approved. */
 export function stageDate(ipo: QuotaIpo, d: Words): DateLine {
   if (ipo.stage === "dates" && ipo.openDate) {
+    const open = formatIpoDate(ipo.openDate) ?? "";
     const close = formatIpoDate(ipo.closeDate);
-    return { label: d.bidding, value: `${formatIpoDate(ipo.openDate)}${close ? ` – ${close}` : ""}` };
+    return { label: d.bidding, value: close ? fill(t().quota.table.range, { open, close }) : open };
   }
   if (!ipo.drhpDate) return null;
   return { label: ipo.stage === "approved" ? d.approvedOn : d.filedOn, value: formatIpoDate(ipo.drhpDate, true) ?? "" };
@@ -39,8 +40,8 @@ export function Tile({ tone, children }: { tone?: "quiet"; children: React.React
   );
 }
 
-/** The IPO name, linked to its analysis page when there is one, a document link, and "Hold 1 share of <parent>". */
-export function TileHead({ ipo, accent, link, children }: { ipo: QuotaIpo; accent?: boolean; link?: React.ReactNode; children?: React.ReactNode }) {
+/** The IPO name, linked to its analysis page when there is one, a document link, "Hold 1 share of <parent>", and the checker link while the quota is still ahead. */
+export function TileHead({ ipo, accent, link, check, children }: { ipo: QuotaIpo; accent?: boolean; link?: React.ReactNode; check?: boolean; children?: React.ReactNode }) {
   const { quota: { card: d }, common } = t();
   const [before, after] = d.holdShareOf.split("{parents}");
   return (
@@ -68,6 +69,15 @@ export function TileHead({ ipo, accent, link, children }: { ipo: QuotaIpo; accen
         ))}
         {after}
       </p>
+      {check && ipo.parents[0] && (
+        <ProgressLink
+          href={`${TOOL_PATH.shareholderQuotaEligibility}#${parentSlug(ipo.parents[0])}`}
+          aria-label={fill(d.checkEligibleFor, { name: ipo.name })}
+          className="-my-2 inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
+        >
+          {d.checkEligible}
+        </ProgressLink>
+      )}
       {children}
     </div>
   );
@@ -125,7 +135,7 @@ export function QuotaFacts({ ipo }: { ipo: QuotaIpo }) {
           key={quote.name}
           label={fill(ipo.parentQuotes.length > 1 ? d.oneShareOf : d.oneShare, { name: quote.name, date: formatIpoDate(quote.asOf) ?? "" })}
         >
-          {rupees(quote.price)}
+          {formatRupeesPaise(quote.price)}
         </Fact>
       ))}
       {issueSizeCr !== null && <Fact label={common.issueSize}>{formatRupees(issueSizeCr)} Cr</Fact>}

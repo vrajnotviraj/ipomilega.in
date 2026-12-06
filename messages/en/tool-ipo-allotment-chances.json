@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "IPO allotment chance calculator: your odds of getting a lot",
+    "description": "Your chance of IPO allotment in the retail, sHNI, bHNI and shareholder categories, worked out from today's NSE and BSE subscription. Free, no login."
+  },
+  "hero": {
+    "title": "IPO allotment chances: what are your odds of getting a lot?",
+    "lede": "Pick an IPO and a category to see your odds from today's subscription, and how family PANs change them."
+  },
+  "updated": "Updated",
+  "form": {
+    "ipo": "IPO",
+    "manual": "No IPO, enter a closing figure",
+    "groups": { "live": "Open now", "closed": "Bidding closed", "upcoming": "Upcoming" },
+    "category": "Category",
+    "tiers": "sHNI bids ₹2 lakh to ₹10 lakh. bHNI bids above ₹10 lakh.",
+    "more": "More options",
+    "pans": "PANs applying in your family",
+    "fewer": "One PAN fewer",
+    "morePans": "One PAN more",
+    "samePan": "One application per PAN. Two applications on the same PAN are both rejected.",
+    "whatIf": "What if {category} closes at",
+    "reset": "Use the live figure"
+  },
+  "result": {
+    "label": "Your odds",
+    "one": "About {odds} for one {category} application.",
+    "full": "{category} is under 1x: every valid application gets shares if it stays there.",
+    "family": "With {pans} PANs: about {percent} that at least one gets shares.",
+    "noData": "No subscription figures for {name} yet, so this uses a closing figure you can change under More options.",
+    "manual": "No IPO picked, so this uses a closing figure you can change under More options.",
+    "proof": "{category} {times}, so roughly {odds} applicants get shares.",
+    "inputs": "Worked out from: {category} {times}, one application per PAN, the SEBI draw rule.",
+    "asOf": "Exchange figure as on {time}.",
+    "provisional": "Provisional: bidding is still open.",
+    "yours": "Your closing figure, not the live one.",
+    "perCategory": "Odds per category",
+    "expected": { "one": "Expected allotments on {pans} PAN", "other": "Expected allotments across {pans} PANs" },
+    "allIn": "Full allotment likely",
+    "blocked": "Money blocked per application",
+    "blockedTotal": "{amount} across {pans} PANs",
+    "both": "Bid in shareholder and retail too: about {percent} that at least one gets shares.",
+    "combinedNii": "The exchange reports only the combined HNI figure for this IPO, so sHNI and bHNI both use it.",
+    "lottery": "Allotment is a lottery. Listing can be below the issue price.",
+    "advice": "Not investment advice. We are not SEBI-registered advisers.",
+    "share": "Share on WhatsApp",
+    "shareTextNoTime": "{name} IPO: about {odds} for {category} at {times}. Check yours:",
+    "shareText": "{name} IPO: about {odds} for {category} at {times} ({time}). Check yours:"
+  },
+  "example": {
+    "figures": { "subscribed": "Retail subscribed", "one": "One application", "three": "Three family PANs" },
+    "title": "Worked example",
+    "live": "{name} is subscribed {times} in retail as of {time}. One application has about a {percent} chance. Three family PANs: about {family}.",
+    "sample": "Say retail closes at {times}. One application has about a {percent} chance. Three family PANs: about {family}.",
+    "formula": "Chance for one application = 1 ÷ times subscribed, capped at 100%. Chance that at least one of n PANs gets shares = 1 - (1 - chance)ⁿ. Expected allotments = n × chance.",
+    "floor": "The exchange multiple counts shares. Some people bid more than one lot, so the real odds are equal or a little better."
+  },
+  "table": {
+    "title": "Odds for every open and upcoming IPO",
+    "caption": "1 in N per category from the latest exchange subscription. Upcoming IPOs show odds once bidding opens.",
+    "ipo": "IPO",
+    "opens": "Opens {date}",
+    "closes": "Closes {date}",
+    "check": "Your odds",
+    "empty": "No IPO is open or upcoming right now",
+    "emptyHint": "New issues show here when they are announced. Try a closing figure in the calculator meanwhile."
+  },
+  "rules": {
+    "title": "How allotment works",
+    "items": [
+      { "h": "How retail allotment works", "p": "Under SEBI ICDR rules, when retail is oversubscribed every valid applicant can get at most one lot, and winners are picked by a computerised draw. So your chance is about 1 ÷ the retail multiple." },
+      { "h": "sHNI vs bHNI", "p": "sHNI is one third of the HNI portion, for bids of ₹2 lakh to ₹10 lakh. bHNI is two thirds, for bids above ₹10 lakh. Both run the same draw, and each winner gets the minimum HNI application, just over ₹2 lakh." },
+      { "h": "SME IPOs", "p": "On SME issues the minimum application is two lots and above ₹2 lakh, so one retail win is worth more money and blocks more. The draw works the same way." },
+      { "h": "Does applying for more lots help?", "p": "No. In retail, sHNI and bHNI a winner gets one slot whatever the bid size. A bigger bid only blocks more money." },
+      { "h": "Does applying early help?", "p": "No. Every valid application made before the close goes into the same draw. Applying early only avoids last-day UPI delays." }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      { "q": "Does a bigger bid improve my chances?", "a": "No. Retail, sHNI and bHNI winners are drawn per application, and each winner gets one slot. Bid the minimum." },
+      { "q": "Can I apply from two demat accounts?", "a": "Only with different PANs. Two applications on one PAN are both rejected. Family members can each apply on their own PAN." },
+      { "q": "Is HNI better than retail?", "a": "Only when the HNI multiple is lower than retail's. Compare the 1 in N figures above, and remember HNI blocks at least ₹2 lakh." },
+      { "q": "What does 50 times subscribed mean?", "a": "Bids came for 50 times the shares on offer in that category. For one application that is about 1 in 50, or 2%." },
+      { "q": "Can a shareholder apply in two categories?", "a": "Yes. A holder of the parent company can bid once in the shareholder quota and once in retail, on the same PAN. That is not a multiple bid." }
+    ]
+  },
+  "next": {
+    "title": "Plan your bids across this week's IPOs",
+    "body": "The planner picks which IPOs to bid on with the money you have, day by day.",
+    "cta": "Open the planner",
+    "others": "Other tools"
+  }
+}

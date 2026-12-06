@@ -7,7 +7,7 @@ import { LOCALES } from '@/lib/i18n/locales';
 // Rendered per request from the cached reads, so the build needs no database.
 export const dynamic = 'force-dynamic';
 
-/** Google News sitemap: engine news articles (subscription, allotment, listing) published in the last 48 hours, in each language they are translated into. */
+/** Google News sitemap: engine news articles published in the last 48 hours that keep their own page, in each language they are translated into. */
 export async function GET() {
   const now = Date.now();
   const [keys, ...blogsByLang] = await Promise.all([getTranslatedKeys(), ...LOCALES.map((lang) => getPublishedBlogs(lang))]);

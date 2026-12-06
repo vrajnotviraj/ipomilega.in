@@ -1,5 +1,6 @@
 import type { Ipo } from "@/types/ipo";
 import { parseGainValue } from "@/lib/ipo/format";
+import { UpdatedAt } from "@/components/ui/UpdatedAt";
 import { Eyebrow } from "@/components/analysis/primitives";
 import { t } from "@/lib/i18n/server";
 
@@ -40,6 +41,7 @@ export function SubscriptionByCategory({ ipo }: { ipo: Ipo }) {
           </div>
         ))}
       </dl>
+      <UpdatedAt raw={ipo.subscription_captured_at} label={d.subscription.updated} className="mt-3" />
     </div>
   );
 }

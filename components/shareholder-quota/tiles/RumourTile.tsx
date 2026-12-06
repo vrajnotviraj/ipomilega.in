@@ -16,7 +16,7 @@ export function RumourTile({ ipo }: { ipo: QuotaIpo }) {
   );
   return (
     <Tile>
-      <TileHead ipo={ipo} link={announcement} />
+      <TileHead ipo={ipo} check link={announcement} />
       <DateRow date={announced ? { label: r.boardApproved, value: announced } : null} text={source} />
       <StageTrack stage={ipo.stage} lapsed={ipo.lapsed} />
       <Foot adminNote={ipo.note}>

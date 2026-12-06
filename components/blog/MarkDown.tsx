@@ -6,6 +6,7 @@ import type { Element, ElementContent } from "hast";
 import { headingIds } from "@/components/blog/headings";
 import { bareSitePath, localePath, type Locale } from "@/lib/i18n/locales";
 import { locale } from "@/lib/i18n/server";
+import { movedHref } from "@/lib/blog/merge";
 
 const textOf = (node: Element | ElementContent): string =>
   node.type === "text" ? node.value : "children" in node ? node.children.map(textOf).join("") : "";
@@ -22,8 +23,8 @@ const siteHref = (lang: Locale, href?: string) =>
 
 type HeadingProps = { children?: React.ReactNode; node?: Element };
 
-/** Renders a blog post's markdown with the site's type styles, at a readable line length. */
-export default function MarkdownRenderer({ content }: { content: string }) {
+/** Renders a blog post's markdown with the site's type styles, at a readable line length. A link to a post in `moved` (slug to new path) goes to the new path. */
+export default function MarkdownRenderer({ content, moved = {} }: { content: string; moved?: Record<string, string> }) {
   // One id counter per render, in document order, so the ids match `headingsOf` in headings.ts.
   const idFor = headingIds();
   const lang = locale();
@@ -53,15 +54,18 @@ export default function MarkdownRenderer({ content }: { content: string }) {
           blockquote: ({ children }) => (
             <blockquote className="my-6 rounded-lg bg-secondary px-5 py-3 text-muted-foreground">{children}</blockquote>
           ),
-          a: ({ children, href }) => (
-            <a
-              href={siteHref(lang, href)}
-              {...(isInternal(href) ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-              className="text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
-            >
-              {children}
-            </a>
-          ),
+          a: ({ children, href: raw }) => {
+            const href = movedHref(raw, moved);
+            return (
+              <a
+                href={siteHref(lang, href)}
+                {...(isInternal(href) ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                className="text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+              >
+                {children}
+              </a>
+            );
+          },
           code: ({ children, className }) => (
             <code className={className ?? "rounded-lg bg-secondary px-1.5 py-0.5 font-mono text-[0.9em]"}>{children}</code>
           ),

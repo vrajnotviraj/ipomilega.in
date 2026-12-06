@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "title": "IPO allotment status: where to check and allotment date today",
+    "titleToday": "IPO allotment status today ({date}): {names}",
+    "description": "Allotment, refund, demat credit and listing dates for every IPO that just closed, with the BSE and NSE links to check. We never ask for your PAN.",
+    "summaryToday": "Allotment today: {names}.",
+    "summaryTomorrow": "Tomorrow: {names}.",
+    "summaryNext": "Next: {name} on {date}."
+  },
+  "hero": {
+    "title": "IPO allotment status: where to check, and when it comes out",
+    "lede": "Find your IPO to see its allotment day, when your money unblocks, and the exchange link where you check with your PAN."
+  },
+  "updated": "Updated",
+  "trust": "We never ask for your PAN. Each check link opens the exchange's own site, and you type it there.",
+  "search": {
+    "label": "Find your IPO",
+    "placeholder": "Company name",
+    "none": "No IPO here matches \"{q}\". It may still be open, or it listed more than 14 days ago."
+  },
+  "groups": {
+    "today": { "title": "Allotment today", "hint": "Usually out by evening. Check from about 5 PM." },
+    "soon": { "title": "Allotment in the next few days", "hint": "Set a reminder. The check links work from allotment day." },
+    "recent": { "title": "Recently allotted", "hint": "Allotment is out. Rows stay for 14 days after listing." }
+  },
+  "cols": { "ipo": "IPO", "allotment": "Allotment", "refund": "Refund and demat", "listing": "Listing", "check": "Check" },
+  "state": {
+    "today": "Expected today, usually by evening",
+    "tomorrow": "Tomorrow",
+    "inDays": "In {count} days",
+    "tba": "Date not announced",
+    "out": "Out"
+  },
+  "check": {
+    "on": "Check on {exchange}",
+    "hint": "Opens the exchange site. Keep your PAN or application number ready.",
+    "remind": "Remind me on allotment day",
+    "share": "Share on WhatsApp",
+    "shareText": "{name} IPO allotment: date and where to check {url}"
+  },
+  "next": {
+    "gotShares": "Got shares? See what you keep after tax",
+    "notAllotted": "Not allotted? Your money unblocks by {date}"
+  },
+  "empty": {
+    "title": "No allotments in the next two weeks",
+    "hint": "No IPO is between closing and listing right now. See what opens next on the IPO list."
+  },
+  "how": {
+    "title": "How the dates work",
+    "body": "Mainboard and SME IPOs list three working days after bidding closes. Call the closing day T: allotment comes on T+1, refunds and demat credit on T+2, and listing on T+3.",
+    "example": "From today's list: {name} closed on {close}, allotment {allot}, refunds {refund}, listing {listing}."
+  },
+  "steps": {
+    "title": "How to check allotment status with your PAN",
+    "items": [
+      "Note the allotment day in the table above.",
+      "That evening, open the BSE or NSE link, or the registrar named in the IPO's offer document.",
+      "Pick the IPO from the list.",
+      "Enter your PAN, application number or DP ID.",
+      "Read the result: shares allotted, or not allotted and your money unblocks."
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Which registrar handles which IPO?",
+        "a": "The offer document (RHP) names it. Most issues use KFin Technologies, MUFG Intime (formerly Link Intime) or Bigshare Services, and each lists only its own IPOs. The BSE and NSE links work for every IPO on that exchange."
+      },
+      {
+        "q": "What do \"not allotted\" and \"no record found\" mean?",
+        "a": "Not allotted: your bid was valid but did not win the draw, so the blocked money is released. No record found: no bid was found under that PAN. Check the PAN and the IPO, try again later that evening, and confirm in your UPI app that the mandate was approved."
+      },
+      {
+        "q": "When does the refund or mandate release come?",
+        "a": "On T+2, the working day after allotment. With UPI or ASBA nothing was debited: your bank releases the block. If it is still blocked after listing day, ask your bank."
+      },
+      {
+        "q": "How do I check on NSE and BSE?",
+        "a": "Open the exchange's check page, pick the issue, enter your PAN or application number and submit. It shows your shares once the basis of allotment is final. Your broker app shows the same."
+      },
+      {
+        "q": "Why does a row say \"expected\" on allotment day?",
+        "a": "The registrar publishes some time on that day, often in the evening, and we cannot see the moment. So a row says out only once the day has passed."
+      }
+    ]
+  },
+  "more": "More IPO tools"
+}

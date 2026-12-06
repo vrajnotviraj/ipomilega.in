@@ -31,6 +31,7 @@
     "showDetails": "એલોટમેન્ટના ચાન્સ, વિગતો જુઓ"
   },
   "predictor": {
+    "fullCalculator": "પૂરું કેલ્ક્યુલેટર ખોલો",
     "title": "એલોટમેન્ટ પ્રિડિક્ટર",
     "categoryLabel": "રોકાણકાર કેટેગરી",
     "subscription": "સબ્સ્ક્રિપ્શન ({category})",

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "title": "Shareholder quota: last date to buy the parent share",
+    "description": "Last date to buy the parent share for every shareholder quota IPO, the record date, and a quick check of whether you qualify. Updated daily."
+  },
+  "hero": {
+    "title": "Shareholder quota: last date to buy the parent share, and am I eligible?",
+    "lede": "Pick the parent company you hold to see the last day to buy, the record date and whether you can bid in the shareholder quota."
+  },
+  "updated": "Updated",
+  "chips": {
+    "label": "Jump to a parent company",
+    "buyBy": "buy by {date}",
+    "tooLate": "date passed",
+    "noDate": "no date yet",
+    "over": "quota over"
+  },
+  "rule": {
+    "title": "How the last date is worked out",
+    "lines": [
+      "You must hold the parent share in your demat on the record date, also called the cut-off date. It is the RHP date.",
+      "Trades settle one trading day later (T+1), so the last date to buy is the trading day before the record date, by 3:30 PM IST.",
+      "One share is enough. SEBI ICDR caps the quota at 10% of the issue, and you can bid up to ₹2 lakh in it and in retail as well."
+    ],
+    "steps": ["Hold one parent share by the last date", "Apply in the shareholder category", "Apply in retail too"]
+  },
+  "table": {
+    "caption": "Parent shares to hold for the shareholder quota, soonest deadline first",
+    "parent": "Parent share to hold",
+    "ipo": "IPO",
+    "stage": "Stage",
+    "lastBuy": "Last date to buy",
+    "record": "Record date",
+    "cost": "Cost of one share",
+    "recordAfter": "Trading day after the last date",
+    "notSet": "Not set yet"
+  },
+  "section": {
+    "heading": "{parent} shareholder quota: {ipos} IPO, last date to buy",
+    "and": "and"
+  },
+  "verdict": {
+    "buy": "Last date to buy {parent} for the {ipo} IPO shareholder quota: {date}, before 3:30 PM. The record date is the trading day after it.",
+    "buyRecord": "Last date to buy {parent} for the {ipo} IPO shareholder quota: {date}, before 3:30 PM. The record date is {record}.",
+    "today": "Today is the last day, because shares take one working day to reach your demat.",
+    "daysLeft": {
+      "one": "{count} day left, because shares take one working day to reach your demat.",
+      "other": "{count} days left, because shares take one working day to reach your demat."
+    },
+    "after": "After {date} you can bid in this IPO only as a retail applicant.",
+    "tooLate": "The last date to buy {parent} for the {ipo} IPO shareholder quota was {date}. If you held it by then, you can bid in the quota until {close}.",
+    "noDate": "The {ipo} IPO has no RHP yet, so there is no record date or last date to buy {parent}. Holding {parent} now keeps you covered.",
+    "rumour": "The {ipo} IPO is only announced, with no draft filed, so there is no date yet and the quota could still be dropped.",
+    "closed": "Bidding in the {ipo} IPO has closed, so its quota is over.",
+    "listed": "The {ipo} IPO listed on {date}, so its quota is over.",
+    "lastWas": "The last date to buy was {date}."
+  },
+  "cost": "One {parent} share costs about {price} (closing price on {date}).",
+  "costNote": "That is what it costs to qualify. The parent share can fall by more than an allotment is worth.",
+  "facts": {
+    "quota": "Shareholder quota",
+    "quotaOf": "{percent}% of issue",
+    "oddsShareholder": "Odds as a shareholder",
+    "oddsBoth": "Shareholder and retail together"
+  },
+  "actions": {
+    "document": "Offer document",
+    "google": "Add the last day to Google Calendar",
+    "ics": "Download calendar file",
+    "whatsapp": "Share on WhatsApp"
+  },
+  "calendar": {
+    "title": "Last day to buy {parent} for the {ipo} IPO quota",
+    "details": "Buy before 3:30 PM IST. Shares settle the next trading day, in time for the record date."
+  },
+  "share": {
+    "buy": "{parent} shareholders: last date to buy is {date} for the {ipo} IPO shareholder quota. {url}",
+    "noDate": "{parent} shareholders: the {ipo} IPO has a shareholder quota. No record date yet, follow it here: {url}"
+  },
+  "check": {
+    "question": "Do you hold {parent} shares?",
+    "yes": "Yes",
+    "no": "Not yet",
+    "unsure": "Not sure",
+    "bought": "When did you buy it?",
+    "boughtHint": "The trade date in your broker's order history. Leave it blank if you don't know.",
+    "picker": {"pick": "Pick a date", "prev": "Previous month", "next": "Next month", "lastBuy": "last day to buy", "record": "record date", "today": "today", "late": "too late for the quota", "future": "not yet", "clear": "Clear", "keyLastBuy": "Last day to buy", "keyRecord": "Record date"},
+    "answers": {
+      "qualify": "You qualify. Apply once in the shareholder category, up to ₹2 lakh, and once in retail, from the same PAN.",
+      "qualifyIf": "You qualify if you bought it by {date}. Then apply in the shareholder category and in retail, from the same PAN.",
+      "keepHolding": "Keep it. There is no record date yet, and if it is still in your demat then, you qualify.",
+      "boughtLate": "Bought after {date}, so it missed the record date. You can still bid as a retail applicant.",
+      "buyBy": "Buy one share by {date}, before 3:30 PM, in the demat of the PAN you will apply from.",
+      "buyAnytime": "No deadline yet. One share bought before the last date counts, and the date shows here once the RHP is filed.",
+      "tooLate": "Too late for the quota. You can still bid as a retail applicant until {close}.",
+      "check": "Look in your broker's holdings or your CDSL or NSDL statement. If {parent} is there by {date}, you qualify.",
+      "checkNoDate": "Look in your broker's holdings or your CDSL or NSDL statement. If {parent} is there on the record date, you qualify.",
+      "over": "The quota for this IPO is over."
+    }
+  },
+  "empty": {
+    "title": "No shareholder quota IPO right now",
+    "hint": "We check offer documents every day. New ones show up here first."
+  },
+  "faq": {
+    "title": "Shareholder quota questions",
+    "items": [
+      {
+        "q": "Who counts as a shareholder?",
+        "a": "Anyone with at least one share of the listed parent in their demat on the record date. The PAN on that demat is the one that can bid in the quota."
+      },
+      {
+        "q": "Why is the last date one trading day before the record date?",
+        "a": "Indian trades settle T+1. A share bought on the record date reaches your demat the next day, after the list of holders is taken."
+      },
+      {
+        "q": "Can I sell the parent share after the record date?",
+        "a": "Eligibility is checked on the record date, so selling later usually does not remove you. Read the eligibility part of the RHP before you sell, as it decides."
+      },
+      {
+        "q": "Can I apply in shareholder and retail both?",
+        "a": "Yes. Bid up to ₹2 lakh in the shareholder category and apply as retail or HNI too, from the same PAN. They are not counted as multiple bids."
+      },
+      {
+        "q": "The shares are in my spouse's demat. Can I apply?",
+        "a": "No, but your spouse can, from their own PAN. The quota goes to the PAN whose demat held the share, the first holder in a joint account."
+      },
+      {
+        "q": "How do I pick the shareholder category in Zerodha, Groww or Upstox?",
+        "a": "In the IPO bid form, choose Shareholder as the investor type or category, bid at cut-off, then place a second bid as Individual for retail."
+      }
+    ]
+  },
+  "links": {
+    "title": "Keep going",
+    "tools": "Other free IPO tools"
+  },
+  "disclaimer": "Dates come from offer documents and exchange filings and can change; the RHP decides. This is not investment advice and promises no allotment or return."
+}
