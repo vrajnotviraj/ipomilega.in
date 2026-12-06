@@ -49,6 +49,8 @@ GEMINI.md
 .agents/
 .cursor/
 .cursorrules
+.cursorignore
+.cursorindexingignore
 .windsurf/
 .windsurfrules
 .codex/
@@ -56,8 +58,19 @@ GEMINI.md
 .continue/
 .aider*
 .codeium/
+.codeiumignore
 .roo/
+.roomodes
 .clinerules
+.kilocode/
+.kiro/
+.amazonq/
+.junie/
+.augment/
+.opencode/
+.goose/
+.serena/
+.specstory/
 .mcp.json
 skills-lock.json
 
