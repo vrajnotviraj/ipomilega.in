@@ -56,7 +56,7 @@ const nextConfig: NextConfig = {
         { source: "/ingest/array/:path*", destination: "https://us-assets.i.posthog.com/array/:path*" },
         { source: "/ingest/:path*", destination: "https://us.i.posthog.com/:path*" },
         { source: "/", destination: "/en" },
-        { source: "/:path((?!api/|ingest/|_next/|hi$|hi/|gu$|gu/).*)", destination: "/en/:path" },
+        { source: "/:path((?!api/|ingest/|_next/|sitemaps/|hi$|hi/|gu$|gu/).*)", destination: "/en/:path" },
       ],
       fallback: [],
     };
