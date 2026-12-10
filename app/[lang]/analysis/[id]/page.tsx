@@ -5,7 +5,7 @@ import { getShareFacts } from "@/components/analysis/analysis-facts"
 import { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis"
 import { getAnalysisBySlug, getIpoNameBySlug } from '@/lib/queries/ipos';
 import { getIpoArticles } from '@/lib/queries/blogs';
-import { buildShareDescription, openGraphBase, SITE_NAME, SITE_URL, titleFor } from '@/lib/seo/share';
+import { buildShareDescription, gmpFigure, openGraphBase, SITE_NAME, SITE_URL, titleFor } from '@/lib/seo/share';
 import { fill, LANG_TAG, type Locale, localePath } from '@/lib/i18n/locales';
 import { setLocale, t } from '@/lib/i18n/server';
 import { indexingFor } from '@/lib/queries/translations';
@@ -47,15 +47,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   // Searchers type "bls polymers ipo gmp", not "Limited"; a quota IPO leads with the quota, which is what people search it for.
   const quota = await getShareholderQuotaIpos()
   const hasQuota = [...quota.buyBefore, ...quota.ipos, ...quota.closed].some((row) => row.slug === (ipo?.slug ?? id))
-  const title = fill(hasQuota ? d.meta.quotaTitle : d.meta.entityTitle, { name: shortName(analysis.company_name) })
+  const facts = getShareFacts(analysis, ipo!)
+  // The live figure goes in the title while the grey market still quotes one: " +6.17%" until the IPO lists.
+  const gmp = facts.gmp && !ipo?.listing_price ? ` ${gmpFigure(facts.gmp)}` : ''
+  const title = fill(hasQuota ? d.meta.quotaTitle : d.meta.entityTitle, { name: shortName(analysis.company_name), gmp })
 
-  const description = buildShareDescription(
-    {
-      ...getShareFacts(analysis, ipo!),
-      score: adjustedScoreOf({ analysis, ipo: ipo! }),
-    },
-    d.share
-  )
+  const description = buildShareDescription({ ...facts, score: adjustedScoreOf({ analysis, ipo: ipo! }) }, d.share)
 
   return {
     title: titleFor(title),
@@ -96,7 +93,7 @@ function generateStructuredData(analysis: IpoComprehensiveAnalysis, id: string, 
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: fill(d.entityTitle, { name }),
+    headline: fill(d.entityTitle, { name, gmp: '' }),
     description: fill(d.description, { name }),
     url,
     inLanguage: LANG_TAG[lang],

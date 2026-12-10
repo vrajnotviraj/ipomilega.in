@@ -82,7 +82,7 @@ function OddsAndGmp({ analysis, ipo }: { analysis: IpoComprehensiveAnalysis; ipo
         <h2 id="subscription-title" className={SIGNAL_HEADING}>{fill(d.signals.subscriptionTitle, { name })}</h2>
         <SubscriptionLead ipo={ipo} name={name} />
         {hasOdds && (
-          <AllotmentOddsTiles ipo={ipo} companyName={name} format="ratio" variant="card" heading={d.odds.heading} caption={d.odds.caption} />
+          <AllotmentOddsTiles ipo={ipo} companyName={name} format="ratio" variant="card" heading={fill(d.odds.heading, { name })} caption={d.odds.caption} />
         )}
         <SubscriptionByCategory ipo={ipo} />
         <SubscriptionDayWise ipoId={ipo._id} name={name} />

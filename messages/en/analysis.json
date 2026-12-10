@@ -1,6 +1,6 @@
 {
   "meta": {
-    "entityTitle": "{name} IPO GMP Today, Price, Dates, Lot Size & Allotment",
+    "entityTitle": "{name} IPO GMP Today{gmp}, Price, Dates, Lot Size & Allotment",
     "quotaTitle": "{name} IPO Shareholder Quota, Record Date, GMP Today & Price",
     "description": "{name} IPO price band, issue dates, lot size, grey market premium and allotment status.",
     "imageAlt": "{name} IPO analysis on {site}",
@@ -87,7 +87,7 @@
     "inDays": "{verb} in {count} days"
   },
   "odds": {
-    "heading": "Your odds",
+    "heading": "{name} IPO allotment chances",
     "caption": "Estimated from the current subscription figures. Tap a category to work it out for your application size."
   },
   "estimatedListing": {

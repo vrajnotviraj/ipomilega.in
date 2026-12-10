@@ -38,7 +38,7 @@ export function SummaryPanel({ analysis, ipo }: { analysis: IpoComprehensiveAnal
             <BoardChip board={getIpoType(ipo)} />
             <StageChip stage={getIssueStage(opening, closing)} />
           </div>
-          <h1 className="type-hero mt-4 text-balance break-words text-[44px] sm:text-[60px]">{analysis.company_name}</h1>
+          <h1 className="type-hero mt-4 text-balance break-words text-[44px] sm:text-[60px]">{analysis.company_name} IPO</h1>
           <AboutLine text={getAboutLine(analysis)} />
           <Byline published={analysis.created_at} updated={analysis.updated_at} />
         </div>

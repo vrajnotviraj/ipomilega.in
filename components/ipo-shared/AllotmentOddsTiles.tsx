@@ -77,7 +77,7 @@ export function AllotmentOddsTiles({
 
   return (
     <div data-tour="odds">
-      <div className={style.heading}>{heading}</div>
+      <h3 className={style.heading}>{heading}</h3>
       <div className={cn("grid", categories.length === 4 ? "grid-cols-4" : "grid-cols-3", style.grid)}>
         {categories.map(({ key, Icon, odds, oddsColor }) => (
           <button

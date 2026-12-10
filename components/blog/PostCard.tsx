@@ -17,8 +17,10 @@ const KIND_ICONS: Record<NonNullable<PostSummary["article_type"]>, LucideIcon> =
 /** What the post is about, as an icon and a label: "Subscription", or the category for older posts. */
 export function KindLabel({ post, onInk = false }: { post: PostSummary; onInk?: boolean }) {
   const d = useT().blog;
-  const Icon = post.article_type ? KIND_ICONS[post.article_type] : Newspaper;
-  const label = post.article_type ? d.kinds[post.article_type] : categoryLabel(d.categories, post.category || "IPO Analysis");
+  // A kind with no icon here, such as the engine's "shareholder-quota", shows as its category.
+  const kind = post.article_type && Object.hasOwn(KIND_ICONS, post.article_type) ? post.article_type : null;
+  const Icon = kind ? KIND_ICONS[kind] : Newspaper;
+  const label = kind ? d.kinds[kind] : categoryLabel(d.categories, post.category || "IPO Analysis");
   return (
     <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.04em]">
       <span className={cn("grid size-7 place-items-center rounded-lg", onInk ? "bg-brand-accent text-primary" : "bg-primary/[0.07] text-primary")}>
