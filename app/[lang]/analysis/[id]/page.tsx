@@ -1,9 +1,9 @@
 import { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { AnalysisDetail } from "@/components/analysis/AnalysisDetail"
 import { getShareFacts } from "@/components/analysis/analysis-facts"
 import { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis"
-import { getAnalysisBySlug, getIpoNameBySlug } from '@/lib/queries/ipos';
+import { getAnalysisBySlug, getIpoNameBySlug, getMergedIpoSlug } from '@/lib/queries/ipos';
 import { getIpoArticles } from '@/lib/queries/blogs';
 import { buildShareDescription, gmpFigure, openGraphBase, SITE_NAME, SITE_URL, titleFor } from '@/lib/seo/share';
 import { fill, LANG_TAG, type Locale, localePath } from '@/lib/i18n/locales';
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   if (!analysis) {
     const name = await getIpoNameBySlug(id)
-    if (name === null) notFound()
+    if (name === null) await missingIpo(id, lang)
     return {
       title: name ? fill(d.meta.pendingTitle, { name }) : d.meta.pendingTitleNoName,
       description: d.meta.pendingDescription,
@@ -119,6 +119,13 @@ function AnalysisInProgress() {
   )
 }
 
+/** A slug no IPO has: redirects to the IPO a duplicate was merged into, else 404. */
+async function missingIpo(id: string, lang: Locale): Promise<never> {
+  const merged = await getMergedIpoSlug(id)
+  if (merged) permanentRedirect(localePath(lang, `/analysis/${merged}`))
+  notFound()
+}
+
 export default async function AnalysisPage({ params }: Params) {
   const { lang: langParam, id } = await params
   const lang = setLocale(langParam)
@@ -126,7 +133,7 @@ export default async function AnalysisPage({ params }: Params) {
 
   if (!data) {
     // A slug no IPO has is a real 404; an IPO whose analysis is pending gets the noindexed placeholder.
-    if ((await getIpoNameBySlug(id)) === null) notFound()
+    if ((await getIpoNameBySlug(id)) === null) await missingIpo(id, lang)
     return <AnalysisInProgress />
   }
 

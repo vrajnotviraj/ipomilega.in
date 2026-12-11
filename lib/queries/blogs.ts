@@ -46,6 +46,13 @@ export const getBlogBySlug = cache(cached(async (slug: string, lang: Locale): Pr
   return localize(blog, await getTranslation('blog', blog._id, lang));
 }, 'getBlogBySlug', CLOCK_TTL));
 
+/** The current slug of a live post once known by `slug` (its previous_slugs), or null. */
+export const getRenamedBlogSlug = cache(cached(async (slug: string): Promise<string | null> => {
+  const db = await getDb();
+  const doc = await db.collection('blogs').findOne({ previous_slugs: slug, ...liveFilter() }, { projection: { slug: 1 } });
+  return doc ? doc.slug : null;
+}, 'renamed-blog-slug', CLOCK_TTL));
+
 /** Published posts about one IPO, oldest first. ponytail: filters the cached full list; query by ipo_id once posts number in the thousands. */
 export async function getIpoArticles(ipoId: string, lang: Locale): Promise<Blog[]> {
   const blogs = await getPublishedBlogs(lang);

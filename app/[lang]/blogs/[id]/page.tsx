@@ -1,11 +1,11 @@
 import { Metadata } from "next";
 import { openGraphBase, titleFor } from "@/lib/seo/share";
-import { DEFAULT_LOCALE, localePath } from "@/lib/i18n/locales";
+import { DEFAULT_LOCALE, localePath, type Locale } from "@/lib/i18n/locales";
 import { setLocale, t } from "@/lib/i18n/server";
 import { getTranslatedLocales, indexingFor } from "@/lib/queries/translations";
 import { notFound, permanentRedirect } from "next/navigation";
 import BlogDisplay from "@/components/blog/BlogDisplay";
-import { getBlogBySlug, getIpoArticles, getMergedBlogPaths } from "@/lib/queries/blogs";
+import { getBlogBySlug, getIpoArticles, getMergedBlogPaths, getRenamedBlogSlug } from "@/lib/queries/blogs";
 import { getIpoLink } from "@/lib/queries/ipos";
 import { articleJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { modifiedAtOf, publishedAtOf } from "@/lib/seo/news-sitemap";
@@ -19,11 +19,18 @@ export function generateStaticParams() {
 
 type Params = { params: Promise<{ lang: string; id: string }> };
 
+/** A post moved to a new slug (a merged duplicate IPO's post) redirects there. */
+async function redirectRenamed(slug: string, lang: Locale) {
+  const current = await getRenamedBlogSlug(slug);
+  if (current) permanentRedirect(localePath(lang, `/blogs/${current}`));
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang: langParam, id } = await params;
   const lang = setLocale(langParam);
   const blog = await getBlogBySlug(id, lang);
   if (!blog) {
+    await redirectRenamed(id, lang);
     return { title: t().blog.post.notFoundTitle, description: t().blog.post.notFoundDescription };
   }
 
@@ -57,7 +64,10 @@ export default async function BlogPage({ params }: Params) {
   const { lang: langParam, id } = await params;
   const lang = setLocale(langParam);
   const blog = await getBlogBySlug(id, lang);
-  if (!blog) notFound();
+  if (!blog) {
+    await redirectRenamed(id, lang);
+    notFound();
+  }
   const [ipo, articles, locales, moved] = await Promise.all([
     blog.ipo_id ? getIpoLink(blog.ipo_id) : null,
     blog.ipo_id ? getIpoArticles(blog.ipo_id, lang) : [],

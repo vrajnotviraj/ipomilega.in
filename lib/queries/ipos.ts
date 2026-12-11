@@ -161,6 +161,13 @@ export const getIpoNameBySlug = cache(cached(async (slug: string): Promise<strin
   return ipo ? ipo.upcoming_ipo_2025 || '' : null;
 }, 'ipo-name-by-slug'));
 
+/** The slug a duplicate IPO was merged into (the engine's merge-duplicate-ipos script archives it with merged_into), or null. */
+export const getMergedIpoSlug = cache(cached(async (slug: string): Promise<string | null> => {
+  const db = await getDb();
+  const doc = await db.collection('ipos_archived').findOne({ slug, merged_into: { $type: 'string' } }, { projection: { merged_into: 1 } });
+  return doc ? doc.merged_into : null;
+}, 'merged-ipo-slug'));
+
 type AnalysisSlug = { _id: string; slug: string; ipo_table_id: string; updated_at?: string };
 
 /** Every analysis id, IPO id and slug with its last edit, for the sitemap and the blogs that moved onto analysis pages. */
