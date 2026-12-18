@@ -77,47 +77,43 @@ function percentChange(current: number, previous: number | null) {
   return { text: signed(value, "%"), value };
 }
 
+type Figure = "revenue" | "profit_after_tax" | "assets";
+
 const marginOf = (report: FinancialReport) => {
   const revenue = croresOf(report.revenue);
-  return revenue > 0 ? (croresOf(report.profit_after_tax) / revenue) * 100 : null;
+  const profit = parseGainValue(report.profit_after_tax);
+  return revenue > 0 && profit !== null ? (profit / revenue) * 100 : null;
 };
 
 /** Revenue, profit, net margin and assets for the latest year, each with its change on the year before. */
 export function getFinancialHighlights(reports: FinancialReport[], dated: boolean, d: Dictionary) {
   const words = d.analysis.financials;
   const { current, previous } = latestYearPair(reports, dated);
-  const previousOf = (field: "revenue" | "profit_after_tax" | "assets") => (previous ? croresOf(previous[field]) : null);
+  const previousOf = (field: Figure) => (previous ? parseGainValue(previous[field]) : null);
+  // A missing figure reads N/A, never ₹0.
+  const amount = (field: Figure) => {
+    const value = parseGainValue(current[field]);
+    return {
+      value: value === null ? d.common.na : formatCrores(value),
+      change: value === null ? null : percentChange(value, previousOf(field)),
+    };
+  };
 
-  const profit = croresOf(current.profit_after_tax);
+  const profit = parseGainValue(current.profit_after_tax);
   const margin = marginOf(current);
   const previousMargin = previous ? marginOf(previous) : null;
   const marginChange = margin !== null && previousMargin !== null ? margin - previousMargin : null;
 
   const highlights: FinancialHighlight[] = [
-    {
-      label: words.revenue,
-      value: formatCrores(croresOf(current.revenue)),
-      change: percentChange(croresOf(current.revenue), previousOf("revenue")),
-      isLoss: false,
-    },
-    {
-      label: words.profitAfterTax,
-      value: formatCrores(profit),
-      change: percentChange(profit, previousOf("profit_after_tax")),
-      isLoss: profit < 0,
-    },
+    { label: words.revenue, ...amount("revenue"), isLoss: false },
+    { label: words.profitAfterTax, ...amount("profit_after_tax"), isLoss: profit !== null && profit < 0 },
     {
       label: words.netMargin,
       value: margin === null ? d.common.na : `${margin.toFixed(1)}%`,
       change: marginChange === null ? null : { text: signed(marginChange, ` ${words.pts}`), value: marginChange },
       isLoss: margin !== null && margin < 0,
     },
-    {
-      label: words.assets,
-      value: formatCrores(croresOf(current.assets)),
-      change: percentChange(croresOf(current.assets), previousOf("assets")),
-      isLoss: false,
-    },
+    { label: words.assets, ...amount("assets"), isLoss: false },
   ];
 
   return {
