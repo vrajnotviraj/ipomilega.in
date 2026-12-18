@@ -67,6 +67,20 @@ One query, "upcoming ipos shareholder quota", has 45,131 impressions at position
 - `/api/*` responses carry `X-Robots-Tag: noindex`.
 - The article prompt asks for a meta description built from the IPO's own figures. The old ones read "X IPO analysis covering the price band, dates, financials..." for every IPO.
 
+## Search Console export of 18 Dec 2026
+
+- Totals, last 3 months: 2,207 clicks, 146,127 impressions. Daily impressions back to about 3,200 on 14 Dec from 770 at the end of Nov.
+- The 629 "Crawled, currently not indexed" URLs are 619 `opengraph-image` and `twitter-image` routes, 6 entity pages, 3 articles and 1 other page. Image routes are not pages, so this needs no fix. Do not press Validate fix again.
+- "Page with redirect" went from 4 to 197: the merged GMP, subscription and listing articles (6 Dec). Expected.
+- English pages still sit on page 2 for per-IPO searches: entity pages position 12.6, analysis articles 9.4, "<company> IPO subscription status" 20 to 30, "listing date" 25 to 44. Hindi and Gujarati rank 4 to 7.
+- "<company> kya kaam karti hai" searches: 66 queries, 2,153 impressions, position 6.9.
+- Lighthouse mobile lab, `/analysis/bls-polymers`: performance 84, SEO 100, LCP 3.9 s, CLS 0.02, TBT 110 ms, 603 KB transferred, 123 KB unused JS.
+
+Changed on 18 Dec 2026:
+
+- Analysis articles are now "<Company> IPO Review: What It Does, Financials, Valuation & Risks", so the entity page alone owns "GMP" in its title. The article gets the full AI analysis (business model, objects of the issue, OFS sellers, debt, ratios, peers, management, growth plans) and sections for each; its GMP is a short pointer to the entity page. Articles still due rewrite on their own because the fact fingerprint changed.
+- `/ipos` title is "Upcoming IPO List: Mainboard & SME IPO Dates, Price & GMP" and its h1 "IPO list", in all three languages.
+
 ## Open, in priority order
 
 1. Identify the 524 "Crawled, currently not indexed" URLs: in Search Console open that reason and export the URL list. Do not press Validate fix again until pages have changed.

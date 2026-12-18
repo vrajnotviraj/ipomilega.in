@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "All IPOs: live, upcoming and listed",
+    "title": "Upcoming IPO List: Mainboard & SME IPO Dates, Price & GMP",
     "pagedTitle": "{title}, page {page}",
-    "description": "Browse every mainboard and SME IPO: price bands, issue sizes, key dates and analysis scores. Filter by status and type."
+    "description": "Every upcoming, open and listed mainboard and SME IPO in India, with price band, issue size, dates, GMP, subscription and our prospectus score."
   },
   "page": {
-    "heading": "All IPOs",
+    "heading": "IPO list",
     "of": "of",
     "ipos": "IPOs",
     "noneFound": "No IPOs found",
