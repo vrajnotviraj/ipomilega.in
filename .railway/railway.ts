@@ -9,7 +9,8 @@ export default defineRailway(() => {
     build: { buildCommand: "npm run build", buildEnvironment: "V3", builder: "RAILPACK" },
     // No npm in front, so the server gets Railway's SIGTERM. :: listens on IPv4 and IPv6.
     // MALLOC_ARENA_MAX=2: glibc's per-thread arenas fragment under sharp and Node, and Railway bills that RSS as memory.
-    start: "env HOSTNAME=:: MALLOC_ARENA_MAX=2 node .next/standalone/server.js",
+    // jemalloc: glibc's own heap held ~200 MB of freed native memory. The RAILPACK_DEPLOY_APT_PACKAGES=libjemalloc2 variable installs it.
+    start: "env HOSTNAME=:: MALLOC_ARENA_MAX=2 LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2 node .next/standalone/server.js",
     healthcheck: "/robots.txt",
     healthcheckTimeout: 60,
     replicas: { "asia-southeast1-eqsg3a": 1 },
