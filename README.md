@@ -65,4 +65,4 @@ public/       Static assets
 
 ## Deploying
 
-Railway runs the site as one service in Singapore; its settings live in `.railway/railway.ts` and go live with `npx railway config apply`. The build reads no database: every page renders on its first visit and is then cached. Set the same variables there.
+Railway runs the site as one service in Singapore; its settings live in `.railway/railway.ts` and go live with `railway config apply` (Railway CLI 5.42.1 or newer). The build reads no database: every page renders on its first visit and is then cached. Set the same variables there.
