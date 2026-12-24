@@ -1,22 +1,28 @@
 # IPO Milega
 
-> IPO Milega tracks every Indian IPO, mainboard and SME, on NSE and BSE. It shows live GMP, subscription, allotment and listing dates, and gives each IPO a score out of 10 based on a structured reading of its RHP/DRHP.
+> IPO Milega tracks every Indian IPO, mainboard and SME, on NSE and BSE. It shows live subscription, allotment and listing dates, an Apply, Avoid or Wait call for the listing, and a score out of 10 for the company based on a structured reading of its RHP/DRHP.
 
-Data is refreshed several times a day. GMP (grey market premium) is unofficial and changes daily. Scores are an analytical opinion, not investment advice.
+Data is refreshed several times a day. Scores and calls are an analytical opinion, not investment advice.
+
+## How the Apply, Avoid or Wait call works
+
+- It covers bidding for the listing only, and comes from total subscription: Apply at 5x or more; below that, Wait until the closing day and Avoid from that day on.
+- Record: 125 IPOs that opened from 8 Sep to 17 Dec 2026, by final subscription. At 5x or more, 61 IPOs averaged a 21.6% listing gain and 77% listed up. Below 5x, 64 IPOs averaged 2% and 47% listed up.
+- Limits: one window of just over three months; past listings do not promise the next one.
+- The score and the "Before you hold it" checks (who gets the money, debt, profit jumps, price against earnings and similar) describe the company. They do not predict the listing price.
 
 ## Pages
 
 - [Home](https://www.ipomilega.in/): IPOs open for bidding, bidding closed (grouped by allotment day), upcoming and recently listed
 - [All IPOs](https://www.ipomilega.in/ipos): every IPO, with filters for status and board
-- [IPO analysis](https://www.ipomilega.in/analysis/{slug}): one IPO's price band, dates, fundamentals, risks, financials and score, plus its live sections #gmp (GMP today, expected listing, trend), #subscription (by category and day-wise) and #listing (listing price, gain, last close)
+- [IPO analysis](https://www.ipomilega.in/analysis/{slug}): one IPO's price band, dates, fundamentals, risks, financials, score, our Apply, Avoid or Wait call and checks on the company, plus its live sections #subscription (by category and day-wise) and #listing (listing price, gain, last close)
 - [IPO tools](https://www.ipomilega.in/tools): free IPO calculators and trackers filled in with current IPO data
 - [Shareholder quota checker](https://www.ipomilega.in/tools/shareholder-quota-eligibility): last date to buy the parent share for each upcoming shareholder quota IPO, the record date, and whether you qualify
 - [IPO allotment chance calculator](https://www.ipomilega.in/tools/ipo-allotment-chances): odds of getting a lot in retail, sHNI, bHNI and shareholder categories from live subscription
 - [IPO allotment status finder](https://www.ipomilega.in/tools/ipo-allotment-status): where to check each IPO's allotment, the allotment date, refund, demat credit and listing dates
 - [IPO listing profit and tax calculator](https://www.ipomilega.in/tools/ipo-profit-calculator): what you keep from a listing after STT, charges and capital gains tax
 - [IPO lot calculator](https://www.ipomilega.in/tools/ipo-lot-calculator): how many lots an amount buys, with retail, sHNI and bHNI limits
-- [IPO GMP accuracy tracker](https://www.ipomilega.in/tools/gmp-accuracy): the last recorded GMP against the actual listing gain for every listed IPO, with the hit rate, typical miss and Mainboard vs SME split
 - [Anchor lock-in expiry dates](https://www.ipomilega.in/tools/anchor-lock-in-expiry): 30-day and 90-day anchor unlock dates for mainboard IPOs, counted from the allotment date, with the first day the shares can be sold
-- [Blog](https://www.ipomilega.in/blogs): articles per IPO, an analysis before bidding and an allotment guide after it; GMP, subscription and listing updates live on the IPO's analysis page
-- [About](https://www.ipomilega.in/about): where the data comes from and how scoring works
+- [Blog](https://www.ipomilega.in/blogs): articles per IPO, an analysis before bidding and an allotment guide after it; subscription and listing updates live on the IPO's analysis page
+- [About](https://www.ipomilega.in/about): where the data comes from and how scoring and the Apply, Avoid or Wait call work
 - [Sitemap](https://www.ipomilega.in/sitemap.xml): every analysis and article URL

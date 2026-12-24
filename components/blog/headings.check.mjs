@@ -31,7 +31,7 @@ const post = `
 # Moneyview IPO at a glance
 Intro.
 
-## Grey market premium (GMP)
+## Offer for sale (OFS)
 ## IPO Milega score: 7.4 / 10 (Strong)
 ## Why **this** _matters_ for ipo_listing
 ## See [the RHP](https://example.com/rhp) first
@@ -51,7 +51,7 @@ const listed = headingsOf(post);
 assert.deepEqual(listed.map((h) => h.id), renderedSectionIds(post));
 assert.deepEqual(listed.map((h) => h.id), [
   "moneyview-ipo-at-a-glance",
-  "grey-market-premium-gmp",
+  "offer-for-sale-ofs",
   "ipo-milega-score-7-4-10-strong",
   "why-this-matters-for-ipo-listing",
   "see-the-rhp-first",

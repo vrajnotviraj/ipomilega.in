@@ -4,7 +4,7 @@ import { defaultCase, type ProfitRow } from "@/lib/ipo/tools/ipo-profit-calculat
 import { ProgressLink } from "@/components/progress/ProgressLink";
 import { TOOL_TD as TD, TOOL_TH as TH } from "@/components/tools/styles";
 
-/** Every IPO on the calculator with the default case worked out: issue, shares, sell price, gross and what you keep. */
+/** The recent listings with the default case worked out: issue, shares, sell price, gross and what you keep. */
 export function ProfitTable({ rows }: { rows: ProfitRow[] }) {
   const d = t().toolProfitCalculator.table;
   return (
@@ -25,7 +25,7 @@ export function ProfitTable({ rows }: { rows: ProfitRow[] }) {
           const result = defaultCase(row);
           const shares = row.lotShares * row.lots;
           return (
-            <tr key={`${row.stage}-${row.slug ?? row.name}`}>
+            <tr key={row.slug ?? row.name}>
               <th scope="row" className={`${TD} text-left font-medium text-foreground`}>
                 {row.hasAnalysis && row.slug ? <ProgressLink href={`/analysis/${row.slug}`} className="underline-grow">{row.name}</ProgressLink> : row.name}
                 <span className="mt-0.5 block font-mono text-xs font-normal tabular-nums text-muted-foreground sm:hidden">
@@ -34,12 +34,9 @@ export function ProfitTable({ rows }: { rows: ProfitRow[] }) {
               </th>
               <td className={`${TD} hidden font-mono tabular-nums sm:table-cell`}>{formatRupees(row.issue)}</td>
               <td className={`${TD} hidden font-mono tabular-nums sm:table-cell`}>{shares}</td>
-              <td className={TD}>
-                <span className="font-mono tabular-nums">{formatRupees(row.sell)}</span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">{row.source === "listing" ? d.listedTag : d.gmpTag}</span>
-              </td>
-              <td className={`${TD} text-right font-mono tabular-nums ${gainColor(result.gross)}`}>{signedRupees(result.gross)}</td>
-              <td className={`${TD} text-right font-mono font-medium tabular-nums text-foreground`}>{signedRupees(result.net)}</td>
+              <td className={`${TD} font-mono tabular-nums`}>{formatRupees(row.sell)}</td>
+              <td className={`${TD} whitespace-nowrap text-right font-mono tabular-nums ${gainColor(result.gross)}`}>{signedRupees(result.gross)}</td>
+              <td className={`${TD} whitespace-nowrap text-right font-mono font-medium tabular-nums text-foreground`}>{signedRupees(result.net)}</td>
             </tr>
           );
         })}

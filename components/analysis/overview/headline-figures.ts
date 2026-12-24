@@ -11,12 +11,14 @@ import {
   gainColor,
   getAllotmentProbability,
   getAllotmentRatio,
+  getIpoType,
   getProbabilityColor,
+  isSubscriptionMoving,
   signedPercent,
-  parseEstListingPercent,
   parseGainValue,
 } from "@/lib/ipo/format";
-import { getGmp, getIssueDates, getLotShares, getMinInvestment, formatMinInvestment } from "@/components/analysis/analysis-facts";
+import { getQibColor, getQibSignal } from "@/lib/ipo/score";
+import { formatMinInvestment, getIssueDates, getIssueSize, getLotShares } from "@/components/analysis/analysis-facts";
 
 export interface HeadlineFigure {
   label: string;
@@ -26,32 +28,49 @@ export interface HeadlineFigure {
 }
 
 /**
- * The three numbers to check before bidding. Once bids come in: GMP as a signed listing gain, total subscription
- * and retail odds. Before that: GMP, the opening date and the cost of one lot. Once listed, the listing gain replaces GMP.
+ * The three numbers to check first. Before bids: the opening date, the cost of one lot and the issue size.
+ * Once bids come in: total subscription, retail odds and QIB subscription, or the issue size when no QIB figure exists.
+ * The listing gain replaces the third once listed.
  */
 export function getHeadlineFigures(analysis: IpoComprehensiveAnalysis, ipo: Ipo, d: Dictionary): HeadlineFigure[] {
-  const words = d.analysis.summary.figures;
-  const gmp = getListingFigure(ipo, d) ?? getGmpFigure(analysis, ipo, d);
-  const subscription = parseGainValue(ipo.total_sr);
-  if (subscription === null) return [gmp, getOpensFigure(analysis, d), getMinInvestmentFigure(analysis, d)];
+  const listing = getListingFigure(ipo, d);
+  const total = parseGainValue(ipo.total_sr);
+  if (total === null) return [getOpensFigure(analysis, d), getMinInvestmentFigure(analysis, ipo, d), listing ?? getIssueSizeFigure(analysis, ipo, d)];
+  return [getSubscriptionFigure(total, ipo, d), getRetailOddsFigure(ipo, d), listing ?? getQibFigure(ipo, d) ?? getIssueSizeFigure(analysis, ipo, d)];
+}
 
-  const retailLottery = getAllotmentRatio(ipo, ALLOTMENT_CATEGORIES[0]).lottery;
-  const n = allotmentOddsN(retailLottery);
-  return [
-    gmp,
-    {
-      label: d.common.subscribed,
-      value: `${subscription}x`,
-      caption: ipo.subscription_is_provisional ? words.totalSoFar : words.total,
-      color: "text-foreground",
-    },
-    {
-      label: words.retailOdds,
-      value: n === null ? d.common.na : formatAllotmentPercent(retailLottery),
-      caption: n === null ? words.onceBidsComeIn : fill(d.common.oneIn, { n }),
-      color: getProbabilityColor(getAllotmentProbability(retailLottery)),
-    },
-  ];
+function getSubscriptionFigure(total: number, ipo: Ipo, d: Dictionary): HeadlineFigure {
+  const words = d.analysis.summary.figures;
+  return {
+    label: d.common.subscribed,
+    value: `${total}x`,
+    caption: isSubscriptionMoving(ipo) ? words.totalSoFar : words.total,
+    color: "text-foreground",
+  };
+}
+
+function getRetailOddsFigure(ipo: Ipo, d: Dictionary): HeadlineFigure {
+  const words = d.analysis.summary.figures;
+  const { lottery } = getAllotmentRatio(ipo, ALLOTMENT_CATEGORIES[0]);
+  const n = allotmentOddsN(lottery);
+  return {
+    label: words.retailOdds,
+    value: n === null ? d.common.na : formatAllotmentPercent(lottery),
+    caption: n === null ? words.noRetailFigure : fill(d.common.oneIn, { n }),
+    color: getProbabilityColor(getAllotmentProbability(lottery)),
+  };
+}
+
+/** Times the institutions' part is subscribed, or null without a figure. An SME's 0 means it has no such part. */
+function getQibFigure(ipo: Ipo, d: Dictionary): HeadlineFigure | null {
+  const qib = parseGainValue(ipo.qib_sr);
+  if (qib === null || (qib === 0 && /sme/i.test(getIpoType(ipo)))) return null;
+  return {
+    label: "QIB",
+    value: `${qib}x`,
+    caption: d.analysis.summary.figures.institutions,
+    color: getQibColor(getQibSignal(ipo)),
+  };
 }
 
 /** The listing-day gain and price, or null before the IPO lists. */
@@ -63,24 +82,6 @@ function getListingFigure(ipo: Ipo, d: Dictionary): HeadlineFigure | null {
     value: signedPercent(Math.round(gain * 100) / 100),
     caption: fill(d.analysis.summary.figures.listedAt, { price: ipo.listing_price }),
     color: gainColor(gain),
-  };
-}
-
-/** GMP as a signed listing gain, or the rupee premium when there is no percent. */
-function getGmpFigure(analysis: IpoComprehensiveAnalysis, ipo: Ipo, d: Dictionary): HeadlineFigure {
-  const words = d.analysis.summary.figures;
-  const gmp = getGmp(analysis, ipo);
-  const gmpPercent = parseEstListingPercent(gmp.estimatedListing ?? undefined);
-  const gmpRupees = parseFloat(ipo.gmp_ipo_gmp);
-  const hasRupees = !Number.isNaN(gmpRupees);
-  const gmpSign = gmpPercent ?? (hasRupees ? gmpRupees : null);
-  const premium = gmp.premium === "N/A" ? d.common.na : gmp.premium;
-
-  return {
-    label: words.gmp,
-    value: gmpPercent === null ? premium : signedPercent(gmpPercent),
-    caption: hasRupees ? fill(words.perShare, { amount: gmpRupees }) : words.greyMarketPremium,
-    color: gainColor(gmpSign),
   };
 }
 
@@ -105,13 +106,28 @@ function opensCaption(opening: string, closing: string, d: Dictionary): string {
 }
 
 /** The cost of one lot at the top of the band. */
-function getMinInvestmentFigure(analysis: IpoComprehensiveAnalysis, d: Dictionary): HeadlineFigure {
-  const minInvestment = getMinInvestment(analysis);
+function getMinInvestmentFigure(analysis: IpoComprehensiveAnalysis, ipo: Ipo, d: Dictionary): HeadlineFigure {
   const lotShares = getLotShares(analysis);
   return {
     label: d.analysis.summary.minInvestment,
-    value: formatMinInvestment(analysis, d.common.na),
+    value: formatMinInvestment(analysis, ipo, d.common.na),
     caption: lotShares ? fill(d.analysis.summary.shares, { count: lotShares }) : d.analysis.summary.figures.oneLot,
-    color: minInvestment ? "text-foreground" : "text-muted-foreground",
+    color: "text-foreground",
   };
+}
+
+/** The issue size, captioned with whether it is new shares, existing ones or both. */
+function getIssueSizeFigure(analysis: IpoComprehensiveAnalysis, ipo: Ipo, d: Dictionary): HeadlineFigure {
+  return {
+    label: d.common.issueSize,
+    value: getIssueSize(analysis, ipo) ?? d.common.na,
+    caption: issueKind(ipo, d),
+    color: "text-foreground",
+  };
+}
+
+function issueKind({ issue }: Ipo, d: Dictionary): string {
+  if (issue?.fresh_issue_cr && issue.offer_for_sale_cr) return d.analysis.summary.figures.freshAndOfs;
+  if (issue?.offer_for_sale_cr) return d.analysis.money.offerForSale;
+  return issue?.fresh_issue_cr ? d.analysis.freshIssue : "";
 }

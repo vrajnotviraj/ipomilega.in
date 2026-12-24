@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "Upcoming IPO List: Mainboard & SME IPO Dates, Price & GMP",
+    "title": "Upcoming IPO List: Mainboard & SME IPO Dates, Price & Subscription",
     "pagedTitle": "{title}, page {page}",
-    "description": "Every upcoming, open and listed mainboard and SME IPO in India, with price band, issue size, dates, GMP, subscription and our prospectus score."
+    "description": "Every upcoming, open and listed mainboard and SME IPO in India, with price band, issue size, dates, subscription, our Apply or Avoid call and our prospectus score."
   },
   "page": {
     "heading": "IPO list",
@@ -46,7 +46,6 @@
       "name": "Name",
       "size": "Issue size",
       "subscribed": "Subscribed",
-      "gmp": "GMP",
       "score": "Score",
       "listingGain": "Listing day gain",
       "heldGain": "Held till today"
@@ -58,7 +57,7 @@
     },
     "quickFilters": "Quick filters",
     "quick": {
-      "gmpUp": "GMP above 0",
+      "applyCalls": "Apply calls",
       "oversubscribed": "Oversubscribed",
       "strongScore": "Strong score",
       "allotmentDue": "Allotment not yet done",
@@ -76,7 +75,7 @@
     "heldTillToday": "Held till today",
     "timeline": "Timeline",
     "timelineGains": "Timeline / gains",
-    "gmpBeforeListing": "GMP before listing",
+    "ourCall": "Our call",
     "sortByColumn": "Sort by {column}"
   },
   "pager": {

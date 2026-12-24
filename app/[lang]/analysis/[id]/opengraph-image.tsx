@@ -1,13 +1,14 @@
 import { ImageResponse } from "next/og";
 import { getAnalysisBySlug } from "@/lib/queries/ipos";
-import { closingLine, gmpFigure } from "@/lib/seo/share";
+import { closingLine } from "@/lib/seo/share";
 import { formatIpoDate, getPriceBand } from "@/lib/ipo/format";
+import { getIssueSize } from "@/components/analysis/analysis-facts";
 import { adjustedScoreOf, scoreBand, type ScoreBand } from "@/lib/ipo/score";
 import { BrandMark, CHALK, INK, MUTED, OG_SIZE } from "@/lib/seo/og";
 import RootImage from "@/app/[lang]/opengraph-image";
 import en from "@/messages/en";
 
-// Per-IPO preview card: company, score, GMP and dates. Our brand only, never the issuer's logo,
+// Per-IPO preview card: company, score, price, issue size and dates. Our brand only, never the issuer's logo,
 // so it does not read as if the company published it.
 export const alt = "IPO analysis on IPO Milega";
 export const size = OG_SIZE;
@@ -33,13 +34,12 @@ export default async function AnalysisOgImage({ params }: { params: Promise<{ id
 
   const { ipos_analysis: analysis, ipo } = data;
   const score = adjustedScoreOf({ analysis, ipo });
-  const gmp = gmpFigure(analysis.gmp_price_gain ?? ipo?.gmp_price_gain);
   const status = closingLine(analysis.time?.issue_dates?.closing, analysis.time?.issue_dates?.opening, en.analysis.share)?.replace(/\.$/, "");
   const listing = formatIpoDate(ipo?.ipo_dates?.ipo_listing_date);
 
   const facts: [string, string][] = [
-    ["GMP", gmp],
-    ["Price band", getPriceBand(analysis.ipo_details) ?? "TBA"],
+    ["Price band", getPriceBand(ipo) ?? getPriceBand(analysis.ipo_details) ?? "TBA"],
+    ["Issue size", getIssueSize(analysis, ipo) ?? "TBA"],
     ["Lists", listing ?? "TBA"],
   ];
 

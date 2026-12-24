@@ -74,7 +74,7 @@ function UpcomingIpoRow({ item }: { item: HomePageIpoProps }) {
         <div className="text-xs text-muted-foreground">{c.priceBand}</div>
         <div className="font-mono text-sm font-medium tabular-nums text-foreground">{priceText}</div>
       </div>
-      <div className="w-14 shrink-0 text-right">
+      <div className="w-16 shrink-0 text-right">
         <Score value={score} />
       </div>
     </li>

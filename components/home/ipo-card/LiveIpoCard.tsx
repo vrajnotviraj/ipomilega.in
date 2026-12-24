@@ -4,12 +4,12 @@ import { ArrowRight, Clock, FileText } from 'lucide-react';
 import { AllotmentOddsTiles } from '@/components/ipo-shared/AllotmentOddsTiles';
 import { ProgressLink } from '@/components/progress/ProgressLink';
 import { cn } from '@/lib/utils';
-import { formatTimes, ipoIssueSize, gainColor, gainMotion, parseEstListingPercent, parseGainValue, signedPercent } from '@/lib/ipo/format';
+import { formatTimes, ipoIssueSize, parseGainValue } from '@/lib/ipo/format';
 import { getQibColor, getQibSignal, scoreOf } from '@/lib/ipo/score';
 import { useT } from '@/lib/i18n/client';
 import { CardHeader, IpoCardProps, Stat } from './CardParts';
 
-/** Card for an IPO open for bidding. Shows demand and odds once bids are in, else GMP and a link to the analysis. */
+/** Card for an IPO open for bidding. Shows demand and odds once bids are in, else issue size and a link to the analysis. */
 export function LiveIpoCard({ ipo, analysis }: IpoCardProps) {
   const hasBids = parseGainValue(ipo?.qib_sr) !== null || parseGainValue(ipo?.total_sr) !== null;
 
@@ -21,14 +21,7 @@ export function LiveIpoCard({ ipo, analysis }: IpoCardProps) {
   );
 }
 
-
-function GmpStat({ ipo }: { ipo: IpoCardProps['ipo'] }) {
-  const c = useT().common;
-  const gmpPercent = parseEstListingPercent(ipo?.gmp_price_gain);
-  return <Stat label="GMP" value={gmpPercent === null ? c.na : signedPercent(gmpPercent)} valueClass={cn(gainColor(gmpPercent), gainMotion(gmpPercent))} />;
-}
-
-/** GMP, QIB and total subscription, the odds per category, then issue size. */
+/** QIB and total subscription, the odds per category, then issue size. */
 function BidStats({ ipo }: { ipo: IpoCardProps['ipo'] }) {
   const { common: c, home } = useT();
   const d = home.liveCard;
@@ -37,9 +30,8 @@ function BidStats({ ipo }: { ipo: IpoCardProps['ipo'] }) {
 
   return (
     <>
-      <div data-tour="demand" className="grid grid-cols-3 gap-2">
-        <GmpStat ipo={ipo} />
-        <Stat label="QIB" value={formatTimes(parseGainValue(ipo?.qib_sr))} valueClass={getQibColor(qibSignal)} className="text-center" title={qibHint} />
+      <div data-tour="demand" className="grid grid-cols-2 gap-2">
+        <Stat label="QIB" value={formatTimes(parseGainValue(ipo?.qib_sr))} valueClass={getQibColor(qibSignal)} title={qibHint} />
         <Stat label={c.subscribed} value={formatTimes(parseGainValue(ipo?.total_sr))} className="text-right" />
       </div>
 
@@ -53,16 +45,13 @@ function BidStats({ ipo }: { ipo: IpoCardProps['ipo'] }) {
   );
 }
 
-/** GMP and issue size, a note that odds come later, then the analysis link. */
+/** Issue size, a note that odds come later, then the analysis link. */
 function PreBidStats({ ipo, hasAnalysis }: { ipo: IpoCardProps['ipo']; hasAnalysis: boolean }) {
   const { common: c, home } = useT();
   const d = home.liveCard;
   return (
     <>
-      <div data-tour="demand" className="flex items-start justify-between gap-3">
-        <GmpStat ipo={ipo} />
-        <Stat label={c.issueSize} value={ipoIssueSize(ipo) ?? c.sizeTba} className="text-right" />
-      </div>
+      <Stat label={c.issueSize} value={ipoIssueSize(ipo) ?? c.sizeTba} />
 
       <p className="text-xs text-muted-foreground">{d.oddsLater}</p>
 

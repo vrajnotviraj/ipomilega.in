@@ -1,5 +1,5 @@
 import type { Ipo } from '@/types/ipo';
-import { getIpoType, getMarketLotRows, getPriceBand, issuePrice, parseGainValue } from '@/lib/ipo/format';
+import { getIpoType, getMarketLotRows, issuePrice, parseGainValue } from '@/lib/ipo/format';
 
 /** Retail applies up to ₹2 lakh, sHNI above that up to ₹10 lakh, bHNI above ₹10 lakh. */
 export const RETAIL_CAP = 200000;
@@ -15,8 +15,8 @@ export type Rung = { tier: Tier; minLots: number; maxLots: number | null };
 /** What one lot is and the rungs, from the stored application rows (`fromRows`) or worked out when a row is missing. */
 export type LotPlan = { lotShares: number; lotCost: number; sme: boolean; fromRows: boolean; rungs: Rung[] };
 
-type LotFields = Pick<Ipo, 'ipo_market_lot' | 'price_band' | 'gmp_price_band' | 'ipo_price' | 'gmp_est_listing' | 'gmp_price_gain'> & Partial<Pick<Ipo, 'ipo_type' | 'subscription_date_range'>> & {
-  ipo_details?: { ipo_price_band?: string; ipo_listing?: string; lot_size?: string };
+type LotFields = Pick<Ipo, 'ipo_market_lot'> & NonNullable<Parameters<typeof issuePrice>[0]> & Partial<Pick<Ipo, 'ipo_type' | 'subscription_date_range'>> & {
+  ipo_details?: { ipo_listing?: string; lot_size?: string };
 };
 
 // SME tables sometimes say plain "HNI" for the small-HNI rows.
@@ -31,9 +31,6 @@ function rowOf(ipo: LotFields, tier: Tier, size: 'min' | 'max') {
   return lots && shares && amount && lots > 0 ? { lots, shares, amount } : null;
 }
 
-/** Upper end of the price band: bids at cut-off are blocked at this price. */
-const upperPrice = (ipo: LotFields) => parseGainValue(getPriceBand(ipo)?.split('-').at(-1)) || issuePrice(ipo);
-
 /** Lot size, lot cost and the retail, sHNI and bHNI rungs for an IPO, or null when neither rows nor a lot size and price exist. */
 export function lotPlan(ipo: LotFields): LotPlan | null {
   const rows = {
@@ -45,7 +42,7 @@ export function lotPlan(ipo: LotFields): LotPlan | null {
   };
   const sme = getIpoType(ipo) === 'SME';
   const base = rows.retailMin ?? rows.shniMin ?? rows.bhniMin;
-  const price = upperPrice(ipo);
+  const price = issuePrice(ipo);
   const lotShares = base ? base.shares / base.lots : parseGainValue(ipo.ipo_details?.lot_size);
   const lotCost = base ? Math.round(base.amount / base.lots) : lotShares && price ? lotShares * price : null;
   if (!lotShares || !lotCost) return null;

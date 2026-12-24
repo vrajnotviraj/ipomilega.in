@@ -15,7 +15,7 @@ export interface Blog {
   created_at: string
   published_at?: string
   updated_at: string
-  article_type?: "analysis" | "gmp" | "subscription" | "allotment" | "listing"
+  article_type?: "analysis" | "subscription" | "allotment" | "listing"
   generated_by?: string
 }
 
@@ -64,18 +64,7 @@ export interface Ipo {
   // While bidding is open, the probability means "if bidding closed now".
   subscription_is_provisional?: boolean;
   blog?: Blog;
-  gmp_current_ipos: string;
-  gmp_price_gain: string;
-  gmp_ipo_gmp: string;
-  gmp_est_listing: string;
-  gmp_trend: string;
-  gmp_price_band: string;
-  gmp_status: string;
-  gmp_date: string;
-  gmp_subject: string;
-  gmp_type: string;
-  gmp_updated_at: string;
-  // Issue facts as plain values (lib/queries/ipos.ts publicIssue); where each was scraped from never reaches the site.
+  // Issue facts as plain values (lib/queries/ipos.ts publicIpo); where each was scraped from never reaches the site.
   issue?: IpoIssue;
   // Valuation ratios by normalised label ("roe", "roce", "price_to_book_value"); keys vary by IPO.
   ipo_valuation?: Record<string, string>;
@@ -100,6 +89,9 @@ export interface FinancialReport {
   expense: string;
   profit_after_tax: string;
   assets: string;
+  // Present only when the source prints them.
+  net_worth?: string;
+  total_borrowing?: string;
 }
 
 export interface IpoMarketLot {

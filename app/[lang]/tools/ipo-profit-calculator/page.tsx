@@ -4,7 +4,6 @@ import { toolMetadata } from "@/lib/seo/share";
 import { collectionJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { setLocale, t } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/locales";
-import { newestTimestamp } from "@/lib/ipo/format";
 import { profitRowsOf } from "@/lib/ipo/tools/ipo-profit-calculator";
 import { getIpoBuckets } from "@/lib/queries/ipos";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -32,36 +31,36 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return toolMetadata(lang, path, title, description);
 }
 
-/** /tools/ipo-profit-calculator: the calculator on today's IPOs, a worked example, the IPO table, the rates, then the questions. */
+/** /tools/ipo-profit-calculator: the calculator on today's IPOs, a worked example, the recent listings, the rates, then the questions. */
 export default async function ProfitCalculatorPage({ params }: Params) {
   const lang = setLocale((await params).lang);
   const { common: c, tools, toolProfitCalculator: d } = t();
   const rows = profitRowsOf(await getIpoBuckets());
-  const updatedAt = newestTimestamp(rows.map((row) => row.gmpAt));
+  const listed = rows.filter((row) => row.stage === "listed");
   const analysed = rows.filter((row) => row.hasAnalysis && row.slug).slice(0, 4);
   const toolJsonLd = collectionJsonLd({
     lang,
     path,
     name: d.table.title,
     description: d.table.caption,
-    items: rows.map((row) => ({ name: `${row.name} IPO`, href: row.hasAnalysis && row.slug ? `/analysis/${row.slug}` : path })),
+    items: listed.map((row) => ({ name: `${row.name} IPO`, href: row.hasAnalysis && row.slug ? `/analysis/${row.slug}` : path })),
   });
 
   return (
     <div className="app-container pt-24 sm:pt-28">
-      {rows.length > 0 && <JsonLd data={{ ...toolJsonLd, ...(updatedAt && { dateModified: updatedAt }) }} />}
+      {listed.length > 0 && <JsonLd data={toolJsonLd} />}
       <Breadcrumbs crumbs={[{ name: c.nav.home, href: "/" }, { name: c.nav.tools, href: "/tools" }, { name: tools.cards.profitCalculator.name, href: path }]} />
-      <ToolHeader title={d.hero.title} lede={d.hero.lede} updatedLabel={d.updated} updatedAt={updatedAt} />
+      <ToolHeader title={d.hero.title} lede={d.hero.lede} />
 
       <div className="mt-10">
         <ProfitCalculator rows={rows} />
       </div>
 
-      <Example row={rows.find((row) => row.source === "listing")} />
+      <Example row={listed[0]} />
 
       <section aria-labelledby="pc-table" className="mt-14">
         <h2 id="pc-table" className={TOOL_H2}>{d.table.title}</h2>
-        {rows.length === 0 ? <EmptyState icon={Calculator} title={d.table.emptyTitle} hint={d.table.emptyHint} /> : <ProfitTable rows={rows} />}
+        {listed.length === 0 ? <EmptyState icon={Calculator} title={d.table.emptyTitle} hint={d.table.emptyHint} /> : <ProfitTable rows={listed} />}
       </section>
 
       <RatesTables />

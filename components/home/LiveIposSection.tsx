@@ -6,10 +6,11 @@ import { IpoSectionProps, HomePageIpoProps } from '@/types/ipo-with-analysis';
 import { LiveIpoCard } from '@/components/home/ipo-card/LiveIpoCard';
 import { SectionHeading } from '@/components/home/SectionHeading';
 import { useBoard } from '@/components/home/BoardContext';
+import { bySubscription } from '@/components/home/by-subscription';
 import { NothingOpen } from '@/components/home/NothingOpen';
 import { LiveLabel } from '@/components/ui/LiveLabel';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
-import { BOARDS, boardLabel, getDaysUntilClosing, getIpoType, gmpOf } from '@/lib/ipo/format';
+import { BOARDS, boardLabel, getDaysUntilClosing, getIpoType } from '@/lib/ipo/format';
 import { useT } from '@/lib/i18n/client';
 import { fill } from '@/lib/i18n/locales';
 import type { Dictionary } from '@/messages';
@@ -20,10 +21,10 @@ import { whenText } from '@/components/ipo-shared/LifecycleTrack';
 const closingGroupLabel = (days: number, d: Dictionary) =>
   days === Infinity ? d.home.live.closeDateTba : days === 0 ? d.ipo.lifecycle.close.today : fill(d.ipo.lifecycle.close.next, { when: whenText(whenOf(days), d) });
 
-/** Groups IPOs by days left to bid, soonest first and unknown close dates last; highest GMP first within a group. */
+/** Groups IPOs by days left to bid, soonest first and unknown close dates last; most subscribed first within a group. */
 function groupByClosingDay(ipos: HomePageIpoProps[]) {
   const groups = new Map<number, HomePageIpoProps[]>();
-  for (const item of [...ipos].sort((a, b) => gmpOf(b) - gmpOf(a))) {
+  for (const item of [...ipos].sort(bySubscription)) {
     const days = getDaysUntilClosing(item.ipo) ?? Infinity;
     groups.set(days, [...(groups.get(days) || []), item]);
   }
@@ -51,6 +52,7 @@ export function LiveIposSection({ ipos, upcoming, closed }: IpoSectionProps & { 
     <section id="live" className="scroll-mt-24 pb-8 pt-8 sm:pb-12 sm:pt-12">
       <SectionHeading
         title={d.title}
+        subtitle={d.subtitle}
         badge={<LiveLabel />}
         href="/ipos?filter=live"
         linkLabel={fill(d.viewAllLabel, { count: ipos.length })}

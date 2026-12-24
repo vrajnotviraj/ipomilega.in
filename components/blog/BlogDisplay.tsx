@@ -129,11 +129,11 @@ function Sidebar({ ipo, headings, url, title }: { ipo: IpoLink | null; headings:
   );
 }
 
-/** The IPO's entity page (or the IPO list until it has one), then its analysis-page GMP, subscription and listing sections. */
+/** The IPO's entity page (or the IPO list until it has one), then its analysis-page subscription and listing sections. */
 function entityLinks(ipo: IpoLink, moved: Record<string, string>) {
   if (!ipo.slug) return [{ href: "/ipos", label: t().blog.post.allIposLink }];
   const s = t().analysis.signals;
-  const titles: Record<string, string> = { gmp: s.gmpTitle, subscription: s.subscriptionTitle, listing: s.listingTitle };
+  const titles: Record<string, string> = { subscription: s.subscriptionTitle, listing: s.listingTitle };
   const page = `/analysis/${ipo.slug}`;
   // Two posts of one kind (subscription day 1 and day 2) point at the same section.
   const sections = [...new Set(Object.values(moved))]

@@ -10,7 +10,7 @@
   "updated": "Updated",
   "openNow": {
     "title": "Open now",
-    "asOf": "Retail subscription as of",
+    "asOf": "Subscription as of",
     "closesToday": "Closes today",
     "closesTomorrow": "Closes tomorrow",
     "closesOn": "Closes {date}",
@@ -20,7 +20,7 @@
     "noReading": "Subscription not out yet",
     "minBid": "Min. bid {amount}",
     "noBid": "Bid size not out yet",
-    "gmp": "GMP {gain}",
+    "total": "Total {times}",
     "chances": "Allotment odds",
     "lots": "Lots and cost",
     "more": {
@@ -73,11 +73,6 @@
       "question": "What do I keep after tax?",
       "pitch": "Your listing gain after tax and charges."
     },
-    "gmpAccuracy": {
-      "name": "GMP accuracy tracker",
-      "question": "How often is GMP right?",
-      "pitch": "The last GMP against the real listing, IPO by IPO, losers included."
-    },
     "anchorLockInExpiry": {
       "name": "Anchor lock-in expiry dates",
       "question": "When can anchor investors sell?",
@@ -118,12 +113,11 @@
     },
     "statusNext": "Next allotment: {name} on {date}.",
     "profit": "{name} listed at {gain} against its issue price.",
-    "gmpAccuracy": "GMP pointed the right way for {rate}% of {count} listed IPOs.",
     "anchorNext": "Next: {name}, {lock} lock-in ends {date}."
   },
   "method": {
     "title": "How these numbers are made",
-    "body": "Subscription figures come from NSE and BSE and carry the time the exchange published them. Issue dates, lot sizes and the record date for the shareholder quota come from each company's RHP. Allotment odds follow the SEBI ICDR rules: in an oversubscribed retail book every winner gets one lot, picked by draw, and sHNI and bHNI winners get the minimum NII application. Grey market premium (GMP) is unofficial, is not traded on any exchange and changes every day, so treat any figure built on it as a rough guide. Tax and charges use the rates in force for this financial year.",
+    "body": "Subscription figures come from NSE and BSE and carry the time the exchange published them. Issue dates, lot sizes and the record date for the shareholder quota come from each company's RHP. Allotment odds follow the SEBI ICDR rules: in an oversubscribed retail book every winner gets one lot, picked by draw, and sHNI and bHNI winners get the minimum NII application. Tax and charges use the rates in force for this financial year.",
     "about": "Read how we collect and check the data",
     "sources": {
       "title": "Where the numbers come from",
@@ -138,10 +132,6 @@
       "sebi": {
         "name": "SEBI ICDR rules",
         "use": "How the allotment draw works in each category"
-      },
-      "gmp": {
-        "name": "Grey market",
-        "use": "GMP: unofficial, so a rough guide only"
       }
     }
   },

@@ -14,7 +14,7 @@ export function ScoreFigure({ score }: { score: number }) {
 /** Small uppercase label above a figure or block. */
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={cn("text-xs font-medium uppercase tracking-[0.04em] text-muted-foreground", className)}>{children}</div>
+    <span className={cn("block text-xs font-medium uppercase tracking-[0.04em] text-muted-foreground", className)}>{children}</span>
   );
 }
 

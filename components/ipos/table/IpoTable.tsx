@@ -4,17 +4,18 @@ import { useProgressRouter } from "@/components/progress/useProgressRouter";
 import { scoreOf } from "@/lib/ipo/score";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/client";
+import { BidCallPill } from "@/components/ipo-shared/BidCallPill";
 import { ScorePill } from "@/components/ipos/table/ScorePill";
-import { gmpOf, hasAnalysis, isListed, isPastBidding, issueSizeOf, listingDateOf, priceBandOf, subscribedOf } from "@/components/ipos/model/cells";
+import { callOf, hasAnalysis, isListed, isPastBidding, issueSizeOf, listingDateOf, priceBandOf, subscribedOf } from "@/components/ipos/model/cells";
 import { VIEWS } from "@/components/ipos/model/views";
 import type { Filters, Row, SortBy } from "@/components/ipos/model/types";
 import { Company } from "@/components/ipos/table/Company";
-import { Figure, Gain, Stage } from "@/components/ipos/table/Figures";
+import { Figure, Stage } from "@/components/ipos/table/Figures";
 import { SortHeader } from "@/components/ipos/table/SortHeader";
 
 const TH = "px-4 py-3 text-xs font-medium uppercase tracking-[0.04em] text-muted-foreground";
 
-/** IPO list: a table on wide screens, stacked rows on phones. Rows with an analysis open it on click, column titles sort. */
+/** IPO list: a table on wide screens (with the score where it has room, from xl), stacked rows on phones. Rows with an analysis open it on click, column titles sort. */
 export function IpoTable({ rows, filters, onSort }: { rows: Row[]; filters: Filters; onSort: (by: SortBy) => void }) {
   const router = useProgressRouter();
   const d = useT();
@@ -38,7 +39,8 @@ export function IpoTable({ rows, filters, onSort }: { rows: Row[]; filters: Filt
             <th className={TH}>{header("size", d.common.issueSize)}</th>
             {showListed && <th className={TH}>{header("listing", w.listedOn)}</th>}
             <th className={cn(TH, "text-right")}>{header("subscribed", d.common.subscribed, "right")}</th>
-            <th className={cn(TH, "text-right")}>{header("gmp", "GMP", "right")}</th>
+            {!onlyListed && <th className={TH}>{w.ourCall}</th>}
+            {showBidding && <th className={cn(TH, "hidden xl:table-cell")}>{header("score", d.ipos.filters.sortBy.score)}</th>}
             <th className={cn(TH, "w-[232px]")}>
               {onlyListed ? (
                 <div className="grid grid-cols-2 gap-3">
@@ -63,7 +65,8 @@ export function IpoTable({ rows, filters, onSort }: { rows: Row[]; filters: Filt
               <td className="px-4 py-4 font-mono text-sm tabular-nums text-foreground">{issueSizeOf(row) ?? d.common.sizeTba}</td>
               {showListed && <td className="px-4 py-4 font-mono text-sm tabular-nums text-foreground">{isListed(row) ? (listingDateOf(row) ?? d.common.tba) : null}</td>}
               <td className="px-4 py-4 text-right font-mono text-sm tabular-nums text-foreground">{subscribedOf(row)}</td>
-              <td className="px-4 py-4 text-right"><Gain value={gmpOf(row)} /></td>
+              {!onlyListed && <td className="px-4 py-4">{callOf(row) && <BidCallPill ipo={row.ipo} />}</td>}
+              {showBidding && <td className="hidden px-4 py-4 xl:table-cell">{!isPastBidding(row) && <ScorePill value={scoreOf(row)} />}</td>}
               <td className="px-4 py-4"><Stage row={row} /></td>
             </tr>
           ))}
@@ -81,7 +84,7 @@ export function IpoTable({ rows, filters, onSort }: { rows: Row[]; filters: Filt
               {!isPastBidding(row) && <Figure label={d.common.priceBand}>{priceBandOf(row) ?? d.common.na}</Figure>}
               <Figure label={d.common.issueSize}>{issueSizeOf(row) ?? d.common.sizeTba}</Figure>
               <Figure label={d.common.subscribed}>{subscribedOf(row)}</Figure>
-              <Figure label={isListed(row) ? w.gmpBeforeListing : "GMP"}><Gain value={gmpOf(row)} /></Figure>
+              {callOf(row) && <Figure label={w.ourCall}><BidCallPill ipo={row.ipo} className="mt-0.5 font-sans" /></Figure>}
               {isListed(row) && <Figure label={w.listedOn}>{listingDateOf(row) ?? d.common.tba}</Figure>}
             </div>
             <div className="mt-3 rounded-lg bg-secondary px-3 py-2.5"><Stage row={row} /></div>

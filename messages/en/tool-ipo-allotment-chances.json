@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "IPO allotment chance calculator: your odds of getting a lot",
-    "description": "Your chance of IPO allotment in the retail, sHNI, bHNI and shareholder categories, worked out from today's NSE and BSE subscription. Free, no login."
+    "description": "Your chance of IPO allotment in the retail, sHNI, bHNI and shareholder categories, worked out from today's NSE and BSE subscription. Free, no login.",
+    "odds": "Retail odds: {list}."
   },
   "hero": {
     "title": "IPO allotment chances: what are your odds of getting a lot?",
@@ -56,11 +57,12 @@
     "floor": "The exchange multiple counts shares. Some people bid more than one lot, so the real odds are equal or a little better."
   },
   "table": {
-    "title": "Odds for every open and upcoming IPO",
+    "title": "Odds for every open, just closed and upcoming IPO",
     "caption": "1 in N per category from the latest exchange subscription. Upcoming IPOs show odds once bidding opens.",
     "ipo": "IPO",
     "opens": "Opens {date}",
     "closes": "Closes {date}",
+    "closed": "Closed {date}",
     "check": "Your odds",
     "empty": "No IPO is open or upcoming right now",
     "emptyHint": "New issues show here when they are announced. Try a closing figure in the calculator meanwhile."

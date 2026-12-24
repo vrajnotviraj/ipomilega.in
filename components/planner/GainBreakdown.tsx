@@ -17,7 +17,7 @@ export function GainBreakdown({ applications, expectedGain }: { applications: Ap
       <p className="mt-1 text-sm text-pretty text-muted-foreground">
         {d.lede}
       </p>
-      <div className="mt-4 rounded-xl border border-border bg-card">
+      <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card">
         <ul className="divide-y divide-border">
           {rows.map(({ app, expected }) => (
             <li key={`${app.ipo.id}-${app.option.category}`} className="flex items-start gap-3 px-4 py-3">

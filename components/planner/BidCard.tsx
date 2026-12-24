@@ -34,7 +34,7 @@ export function BidCard({ app }: { app: Application }) {
             )}
           </div>
           <div className="text-xs text-muted-foreground">
-            {board} · GMP <span className="font-mono tabular-nums text-score-good">+{ipo.gmpPercent}%</span>
+            {board} · {card.similarIpos} <span className="font-mono tabular-nums text-score-good">+{ipo.typicalGain}%</span>
           </div>
         </div>
         <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium uppercase tracking-[0.04em] text-foreground">

@@ -13,11 +13,19 @@ export interface IpoComprehensiveAnalysis {
     performance: IpoPerformance;
     ipo_details: IpoDetailsComprehensive;
     summary_metrics: IpoSummaryMetrics;
-    gmp_price_gain: string;
     investorSplit: IpoMarketLot[];
     financialReport: FinancialReport[];
+    // Absent on older analyses.
+    trap_checks?: ProspectusCheck[];
     created_at?: Date;
     updated_at?: Date;
+}
+
+/** A check the engine wrote from the prospectus; `finding` is empty when the prospectus does not settle it. */
+export interface ProspectusCheck {
+    id: 'cash_flow_vs_profit' | 'receivables' | 'related_parties' | 'auditor_remarks' | 'pre_ipo_placement' | 'promoter_cost' | 'customer_concentration' | 'peer_valuation';
+    status: 'flag' | 'clear' | 'not_stated';
+    finding: string;
 }
 
 interface IpoFundamentals {
@@ -26,18 +34,18 @@ interface IpoFundamentals {
     market_position: string;
     business_model: string;
     revenue_details: {
-        total_revenue: number;
-        revenue_cagr: number;
+        total_revenue: number | null;
+        revenue_cagr: number | null;
         revenue_trend: string;
     };
     profit_analysis: {
-        net_profit: number;
-        profit_margin: number;
+        net_profit: number | null;
+        profit_margin: number | null;
         ebitda: number | null;
         profit_trend: string;
     };
     assets_and_liabilities: {
-        total_assets: number;
+        total_assets: number | null;
         total_liabilities: number | null;
         debt_to_equity_ratio: number | null;
     };
@@ -139,7 +147,7 @@ interface IpoPerformance {
         upcoming_projects: string[];
     };
     consistency_analysis: {
-        operational_years: number;
+        operational_years: number | null;
         revenue_stability: string;
         rationale: string;
     };
@@ -155,8 +163,6 @@ interface IpoDetailsComprehensive {
         qib: number;
         nii: number;
     };
-    approximate_gains_potential: number;
-    gains_rationale: string;
     profitability_of_allotment: {
         score: number;
         assessment: string;
@@ -169,7 +175,6 @@ interface IpoSummaryMetrics {
     flexibility_score: number;
     time_score: number;
     performance_score: number;
-    approximate_gains_potential: number;
     profitability_of_allotment: number;
     total_revenue: number;
     net_profit: number;

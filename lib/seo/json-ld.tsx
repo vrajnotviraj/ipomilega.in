@@ -11,7 +11,7 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
-const SITE_DESCRIPTION = "Live, upcoming and past Indian IPOs with GMP, subscription, allotment dates and a scored analysis of every prospectus.";
+const SITE_DESCRIPTION = "Live, upcoming and past Indian IPOs with subscription, allotment dates and a scored analysis of every prospectus.";
 
 /** The research desk as an article author, linked to /about. */
 export const researchAuthor = { "@type": "Organization", name: RESEARCH_AUTHOR, url: `${SITE_URL}/about` };
@@ -58,7 +58,7 @@ export function breadcrumbJsonLd(crumbs: Crumb[], lang: Locale) {
   };
 }
 
-/** A CollectionPage at `path` whose ItemList is the items shown on it, in page order. */
+/** A CollectionPage at `path` whose ItemList is the items shown on it, in page order. An item whose `href` is `path` has no page of its own, so it gets no url. */
 export function collectionJsonLd({ lang, path, name, description, items, newestFirst = false }: {
   lang: Locale;
   path: string;
@@ -80,7 +80,7 @@ export function collectionJsonLd({ lang, path, name, description, items, newestF
       "@type": "ItemList",
       ...(newestFirst && { itemListOrder: "https://schema.org/ItemListOrderDescending" }),
       numberOfItems: items.length,
-      itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, url: `${SITE_URL}${localePath(lang, item.href)}`, name: item.name })),
+      itemListElement: items.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.name, ...(item.href !== path && { url: `${SITE_URL}${localePath(lang, item.href)}` }) })),
     },
   };
 }
@@ -99,7 +99,7 @@ export function articleJsonLd(blog: Blog, lang: Locale) {
     headline: blog.title,
     description: blog.meta_description,
     inLanguage: LANG_TAG[lang],
-    image: blog.image_url ? [blog.image_url] : [`${url}/opengraph-image`],
+    image: blog.image_url ? [blog.image_url] : [`${SITE_URL}/blogs/${blog.slug}/opengraph-image`],
     datePublished: publishedAtOf(blog),
     dateModified: modifiedAtOf(blog),
     author,

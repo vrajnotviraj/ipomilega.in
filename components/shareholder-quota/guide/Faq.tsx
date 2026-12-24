@@ -1,14 +1,8 @@
 import { t } from "@/lib/i18n/server";
-import { JsonLd } from "@/lib/seo/json-ld";
 
-/** Every question with its answer shown, in two columns from lg, plus the FAQPage structured data. */
+/** Every question with its answer shown, in two columns from lg. */
 export function Faq() {
   const d = t().quota.faq;
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: d.items.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
-  };
   return (
     <section aria-labelledby="faq-title" className="min-w-0">
       <h2 id="faq-title" className="font-display text-xl font-bold tracking-[-0.015em] text-foreground sm:text-2xl">{d.title}</h2>
@@ -20,7 +14,6 @@ export function Faq() {
           </div>
         ))}
       </dl>
-      <JsonLd data={faqSchema} />
     </section>
   );
 }

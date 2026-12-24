@@ -2,7 +2,7 @@ import { CalendarDays } from 'lucide-react';
 import { HomePageIpoProps } from '@/types/ipo-with-analysis';
 import { IpoTitleLink } from '@/components/ipo-shared/IpoTitleLink';
 import { IpoLogo } from '@/components/ipo-shared/IpoLogo';
-import { estimatedListing, formatShortDateOrToday, gainMotion, issuePrice, lastListing, parseGainValue, type Listing } from '@/lib/ipo/format';
+import { formatShortDateOrToday, formatTimes, gainMotion, issuePrice, lastListing, parseGainValue, type Listing } from '@/lib/ipo/format';
 import { scoreOf } from '@/lib/ipo/score';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SectionHeading } from '@/components/home/SectionHeading';
@@ -49,7 +49,7 @@ function ListingFigure({ label, listing, fallback, className }: { label: string;
 
 const ROW_GRID = 'grid grid-cols-3 gap-x-4 gap-y-3 sm:grid-cols-[minmax(0,2fr)_1fr_1fr_1fr] sm:items-center';
 
-/** One recently listed IPO: company, then the GMP estimate, the actual listing and the latest close. */
+/** One recently listed IPO: company, then total subscription, the actual listing and the latest close. */
 function ListedRow({ item }: { item: HomePageIpoProps }) {
   const { common: c, home } = t();
   const d = home.past;
@@ -76,14 +76,17 @@ function ListedRow({ item }: { item: HomePageIpoProps }) {
           </div>
         </div>
       </div>
-      <ListingFigure label={d.estListing} listing={estimatedListing(ipo)} fallback={c.na} className="sm:text-right" />
+      <div className="sm:text-right">
+        <div className="mb-0.5 text-xs text-muted-foreground sm:hidden">{c.subscribed}</div>
+        <div className="font-mono text-base font-medium tabular-nums">{formatTimes(parseGainValue(ipo?.total_sr))}</div>
+      </div>
       <ListingFigure label={d.actualListing} listing={actualListing(ipo)} fallback={d.awaiting} className="sm:text-right" />
       <ListingFigure label={d.lastClose} listing={lastListing(ipo)} fallback={d.awaiting} className="text-right" />
     </li>
   );
 }
 
-/** Last four listings: the GMP estimate, how each one actually listed, and where it trades now. */
+/** Last four listings: how subscribed each one was, how it listed, and where it trades now. */
 export function PastIposSection({ ipos }: { ipos: HomePageIpoProps[] }) {
   const { common: c, home } = t();
   const d = home.past;
@@ -105,7 +108,7 @@ export function PastIposSection({ ipos }: { ipos: HomePageIpoProps[] }) {
         <div className="mt-8 rounded-xl border border-border bg-card">
           <div className={`${ROW_GRID} hidden border-b border-border px-5 py-3 text-xs font-medium uppercase tracking-[0.04em] text-muted-foreground sm:grid`}>
             <span>{c.company}</span>
-            <span className="text-right">{d.estListing}</span>
+            <span className="text-right">{c.subscribed}</span>
             <span className="text-right">{d.actualListing}</span>
             <span className="text-right">{d.lastClose}</span>
           </div>

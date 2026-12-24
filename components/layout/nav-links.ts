@@ -19,7 +19,6 @@ export const TOOL_LINKS = [
   { href: "/tools/ipo-allotment-chances", key: "allotmentChances", group: "during" },
   { href: "/tools/ipo-allotment-status", key: "allotmentStatus", group: "after" },
   { href: "/tools/ipo-profit-calculator", key: "profitCalculator", group: "after" },
-  { href: "/tools/gmp-accuracy", key: "gmpAccuracy", group: "after" },
   { href: "/tools/anchor-lock-in-expiry", key: "anchorLockInExpiry", group: "after" },
 ] as const;
 

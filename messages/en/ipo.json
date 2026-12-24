@@ -8,6 +8,12 @@
     "bhni": "B-HNI",
     "shareholder": "Shareholder"
   },
+  "bidCall": {
+    "label": "Our call for the listing:",
+    "apply": "Apply",
+    "avoid": "Avoid",
+    "wait": "Wait"
+  },
   "lifecycle": {
     "open": { "name": "Open", "next": "Opens {when}", "today": "Opens today", "past": "Opened {date}" },
     "close": { "name": "Close", "next": "Closes {when}", "today": "Closes today", "past": "Closed {date}" },

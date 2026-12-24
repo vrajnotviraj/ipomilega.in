@@ -16,8 +16,8 @@ const STAGE_ORDER = ['dates', 'approved', 'filed', 'announced']; // QUOTA_STAGES
 /** A company name for headings, "Jsw Steel Ltd." -> "JSW Steel": the legal suffix dropped, and a short word with no vowel (a scraped acronym) in capitals. */
 export const shortName = (name: string) =>
   name
-    .replace(/[\s,]+(ltd\.?|limited)$/i, '')
     .trim()
+    .replace(/[\s,]+(ltd\.?|limited)$/i, '')
     .replace(/\b[a-z]{2,4}\b/gi, (word) => (/[aeiouy]/i.test(word) ? word : word.toUpperCase()));
 
 /** "Coal India Ltd." -> "coal-india", the anchor and the ?parent= value. */

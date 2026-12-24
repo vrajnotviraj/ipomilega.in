@@ -1,5 +1,5 @@
 import { scoreBand, scoreOf } from "@/lib/ipo/score";
-import { daysToStep, gmpOf, heldGainOf, listingGainOf, nameOf, sizeOf, subscribedTimesOf } from "@/components/ipos/model/cells";
+import { callOf, daysToStep, heldGainOf, listingGainOf, nameOf, sizeOf, subscribedTimesOf } from "@/components/ipos/model/cells";
 import type { Filters, QuickKey, Row, Sort, SortBy } from "@/components/ipos/model/types";
 
 const STATUS_RANK = { Open: 0, Upcoming: 1, Closed: 2, Listed: 3 };
@@ -15,7 +15,6 @@ const METRICS: Record<SortBy, Metric> = {
   name: { kind: "text", of: nameOf },
   size: { kind: "number", of: sizeOf },
   subscribed: { kind: "number", of: subscribedTimesOf },
-  gmp: { kind: "number", of: gmpOf },
   score: { kind: "number", of: (row) => scoreOf(row) || null },
   listingGain: { kind: "number", of: listingGainOf },
   heldGain: { kind: "number", of: heldGainOf },
@@ -26,7 +25,7 @@ const firstDirection = (by: SortBy): Sort["dir"] => (METRICS[by].kind === "numbe
 
 /** Quick filter tests. Their words are in ipos.json under filters.quick. */
 const QUICK: Record<QuickKey, (row: Row) => boolean> = {
-  gmpUp: (row) => (gmpOf(row) ?? 0) > 0,
+  applyCalls: (row) => callOf(row) === "apply",
   oversubscribed: (row) => (subscribedTimesOf(row) ?? 0) >= 1,
   strongScore: (row) => scoreBand(scoreOf(row)) === "good",
   allotmentDue: (row) => (daysToStep(row, "Allot") ?? -1) >= 0,
@@ -38,16 +37,16 @@ const QUICK: Record<QuickKey, (row: Row) => boolean> = {
   listing25: (row) => (listingGainOf(row) ?? 0) >= 25,
 };
 
-const BIDDING_QUICK: QuickKey[] = ["gmpUp", "oversubscribed", "strongScore"];
+const BIDDING_QUICK: QuickKey[] = ["applyCalls", "oversubscribed", "strongScore"];
 
-const COLUMN_SORTS: SortBy[] = ["subscribed", "gmp", "size", "score", "name"];
+const COLUMN_SORTS: SortBy[] = ["subscribed", "size", "score", "name"];
 
 /** Per status tab: sort columns (first is the default), what the timeline header sorts by, and the quick filters. */
 export const VIEWS: Record<Filters["status"], { sortBy: SortBy[]; stageSort: SortBy; quick: QuickKey[]; defaultDir: Sort["dir"] }> = {
   all: { sortBy: ["stage", "listing", ...COLUMN_SORTS], stageSort: "stage", quick: BIDDING_QUICK, defaultDir: "asc" },
   Open: { sortBy: ["closing", ...COLUMN_SORTS], stageSort: "closing", quick: BIDDING_QUICK, defaultDir: "asc" },
-  Upcoming: { sortBy: ["opening", ...COLUMN_SORTS], stageSort: "opening", quick: ["gmpUp", "strongScore"], defaultDir: "asc" },
-  Closed: { sortBy: ["listing", ...COLUMN_SORTS], stageSort: "listing", quick: ["allotmentDue", "listsThisWeek", "gmpUp", "oversubscribed"], defaultDir: "asc" },
+  Upcoming: { sortBy: ["opening", ...COLUMN_SORTS], stageSort: "opening", quick: ["strongScore"], defaultDir: "asc" },
+  Closed: { sortBy: ["listing", ...COLUMN_SORTS], stageSort: "listing", quick: ["allotmentDue", "listsThisWeek", "applyCalls", "oversubscribed"], defaultDir: "asc" },
   Listed: { sortBy: ["listing", "heldGain", "listingGain", ...COLUMN_SORTS], stageSort: "heldGain", quick: ["heldUp", "held25", "held50", "listing25", "heldDown"], defaultDir: "desc" },
 };
 

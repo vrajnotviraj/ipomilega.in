@@ -37,7 +37,7 @@ export function ChancesVerdict({ ipo, q, odds, whatIf, hasLive }: { ipo: ChanceI
           {whatIf !== null ? d.result.yours : (
             <>
               {capturedAt && <Filled template={d.result.asOf} values={{ time: capturedAt }} />}
-              {ipo?.subscription_is_provisional && <> {d.result.provisional}</>}
+              {ipo?.stage === "live" && ipo.subscription_is_provisional && <> {d.result.provisional}</>}
             </>
           )}
         </p>

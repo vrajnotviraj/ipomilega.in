@@ -11,13 +11,16 @@ import { RiskSection } from "@/components/analysis/sections/RiskSection";
 import { StickyHeader } from "@/components/analysis/header/StickyHeader";
 import { TimingSection } from "@/components/analysis/sections/TimingSection";
 import { Disclaimer } from "@/components/ui/Disclaimer";
+import { shortName } from "@/lib/ipo/tools/shareholder-quota-eligibility";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { IpoArticleLinks } from "@/components/blog/IpoArticleLinks";
 
-/** One IPO's full analysis: the sticky header and tabs, the breadcrumb, each scored section in order, then the IPO's articles. */
-export function AnalysisDetail({ analysis, ipo, articles }: { analysis: IpoComprehensiveAnalysis; ipo: Ipo; articles: Blog[] }) {
+type Props = { analysis: IpoComprehensiveAnalysis; ipo: Ipo; articles: Blog[]; otherIpos: { slug: string; name: string }[] };
+
+/** One IPO's full analysis: the sticky header and tabs, the breadcrumb, each scored section in order, the IPO's articles, then links to other IPOs. */
+export function AnalysisDetail({ analysis, ipo, articles, otherIpos }: Props) {
   const d = t();
-  const name = `${analysis.company_name} IPO`;
+  const name = `${shortName(analysis.company_name)} IPO`;
   return (
     <div className="min-h-screen bg-background pt-16">
       <StickyHeader
@@ -38,7 +41,10 @@ export function AnalysisDetail({ analysis, ipo, articles }: { analysis: IpoCompr
         {analysis.risk_meter && <RiskSection risk={analysis.risk_meter} />}
         {analysis.performance && <PerformanceSection performance={analysis.performance} />}
         {analysis.flexibility && <FlexibilitySection flexibility={analysis.flexibility} />}
-        <IpoArticleLinks title={fill(d.analysis.latestOn, { name })} blogs={articles} />
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <IpoArticleLinks title={fill(d.analysis.latestOn, { name })} blogs={articles} />
+          <IpoArticleLinks title={d.analysis.otherIpos} blogs={[]} leads={otherIpos.map((other) => ({ href: `/analysis/${other.slug}`, label: `${other.name} IPO` }))} />
+        </div>
 
         <Disclaimer className="border-t border-border pt-6 text-pretty" />
       </div>

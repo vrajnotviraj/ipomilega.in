@@ -6,9 +6,9 @@ How ipomilega.in is laid out for search, and the rules new pages follow. `SEO_AU
 
 | Page | URL | Owns |
 | --- | --- | --- |
-| Home | `/` | IPO Milega, IPO GMP today, live IPOs |
+| Home | `/` | IPO Milega, live IPOs |
 | IPO list | `/ipos` | upcoming, open, closed and listed IPOs |
-| IPO entity page | `/analysis/<ipo slug>` | "<Company> IPO" and its facts: price, dates, lot size, GMP, subscription, listing |
+| IPO entity page | `/analysis/<ipo slug>` | "<Company> IPO", "apply or avoid", and its facts: price, dates, lot size, subscription, allotment, listing |
 | Shareholder quota | `/ipos/shareholder-quota` | which parent shares qualify, and by when to buy |
 | Planner and tools | `/ipos/planner`, `/tools`, `/tools/<tool>` | one calculator or checker each |
 | Article | `/blogs/<ipo slug>-ipo-<type>` | one search intent per IPO (see below) |
@@ -25,7 +25,7 @@ English is the reference and lives at the bare path. Hindi is the same path unde
 - `<html lang>` is `en-IN`, `hi-IN` or `gu-IN`. Every page sets its canonical and an hreflang set (each language it exists in plus `x-default`, the English page) through `alternatesFor` in `lib/seo/share.ts`. The sitemap repeats the same set as `xhtml:link`.
 - UI words come from `messages/<lang>/*.json`. Analysis documents and articles are translated once by the engine's `translate` job into the `translations` collection and laid over the English document when the page is read, so a translation costs one model call and is then served from the cache like everything else.
 - A Hindi or Gujarati entity or article page with no stored translation yet shows the English text with `noindex` (no canonical, since a canonical to another URL on top of `noindex` is a mixed signal), and stays out of both sitemaps and every hreflang set, until the translation lands.
-- Company names, exchange names, IPO, GMP, RHP and every number, date and currency stay in Latin script. Finance terms use the transliterated words readers search for (प्राइस बैंड, લોટ સાઇઝ), never purist coinages.
+- Company names, exchange names, IPO, RHP and every number, date and currency stay in Latin script. Finance terms use the transliterated words readers search for (प्राइस बैंड, લોટ સાઇઝ), never purist coinages.
 - Open Graph images and `/api/*` stay English. The news sitemap lists each fresh article once per language it is translated into, with that language's `news:language`. Translated articles say so under the byline and name the English version as the reference.
 - No redirect by browser language. The header switcher links each page to its other versions, so users and crawlers choose.
 
@@ -35,13 +35,14 @@ Each IPO has one entity page and a few articles. Each article owns a different q
 
 | Type | Slug suffix | Question |
 | --- | --- | --- |
-| analysis | `-ipo-analysis` | Is this IPO worth a look? Business, financials, valuation, GMP, risks |
-| gmp | `-ipo-gmp` | What is the grey market premium today? |
+| analysis | `-ipo-analysis` | Is this IPO worth a look? Business, financials, valuation, risks |
 | subscription | `-ipo-subscription` | How much demand is there, by category and by day? |
 | allotment | `-ipo-allotment` | When is allotment and how do I check it? |
-| listing | `-ipo-listing` | How did it list against the issue price and GMP? |
+| listing | `-ipo-listing` | How did it list against the issue price? |
 
-GMP, subscription and listing are sections of the entity page (`#gmp`, `#subscription`, `#listing`) once the IPO has an analysis document. Their old article URLs redirect permanently to that section (`lib/blog/merge.ts`), lists and sitemaps leave them out, and the engine no longer writes them. Only an IPO with no analysis document gets them as articles.
+Subscription and listing are sections of the entity page (`#subscription`, `#listing`) once the IPO has an analysis document. Their old article URLs redirect permanently to that section (`lib/blog/merge.ts`), lists and sitemaps leave them out, and the engine no longer writes them. Only an IPO with no analysis document gets them as articles.
+
+The site shows no grey market premium (GMP) and does not target GMP searches. Old `-ipo-gmp` articles redirect to the entity page, or to `/ipos` when there is none, and `/tools/gmp-accuracy` redirects to `/tools`.
 
 There are no per-day or per-hour pages. A new subscription figure updates the entity page or the existing subscription article.
 
@@ -50,21 +51,24 @@ There are no per-day or per-hour pages. A new subscription figure updates the en
 - Every indexable page sets a self canonical through `alternates.canonical`.
 - Query strings (`/ipos?status=open`, filters, sorting) canonicalise to the bare path.
 - Paged lists (`/ipos/<n>`, `/blogs/page/<n>`) each have a self canonical, never one to page 1.
-- `robots.ts` blocks `/api/revalidate`, `/api/subscription` and `/ingest/`. `/api/ipo/*` stays crawlable because client charts read it, and every `/api/*` response sends `X-Robots-Tag: noindex`.
+- `robots.ts` blocks `/api/revalidate`, `/api/subscription` and `/ingest/`. Every `/api/*` response sends `X-Robots-Tag: noindex`, and the rest stay crawlable so crawlers can read that header.
 - An unknown IPO slug or a draft article returns 404. An IPO whose analysis is pending gets a `noindex` placeholder, never a thin indexed page.
 
 ## Metadata rules
 
-- Titles are unique and say what the page answers in the words people search: "<Company> IPO GMP Today, Price, Dates, Lot Size & Allotment" for the entity page (company name without "Limited"; the live GMP figure follows "GMP Today" until the IPO lists; a shareholder quota IPO leads with the quota and record date), and the article type's fixed title for articles.
-- Descriptions give the answer with the page's own figures or dates. No topic lists, no keyword lists and no `keywords` meta.
+- Titles are unique and say what the page answers in the words people search: "<Company> IPO: Apply or Avoid? Price, Dates, Subscription & Allotment" for the entity page, and the article type's fixed title for articles.
+- Entity page titles drop "Limited". Once the IPO lists, the title is "<Company> IPO: Listing Price, Gain, Subscription & Analysis" (`meta.listedTitle`), since the page then drops the Apply or Avoid call. Hindi titles ask what the company does ("कंपनी क्या काम करती है") before the Apply or Avoid or listing part, the largest question those pages rank for. A shareholder quota IPO leads with the quota and record date until it moves to Recently listed.
+- Descriptions give the answer with the page's own figures or dates. The entity page's (`buildShareDescription` in `lib/seo/share.ts`, at most 160 characters in English and 260 in Hindi and Gujarati) leads with the IPO's figures in English, and with what the company does in Hindi and Gujarati, for "<company> kya kaam karti hai" searches. The allotment chances tool's leads with the retail odds of two open or closed IPOs. No topic lists, no keyword lists and no `keywords` meta.
 - One H1 per page, matching the title's intent. The entity page H1 is "<Company> IPO".
 - OpenGraph and Twitter tags on every article and entity page.
+- One preview image per page, at `<bare path>/opengraph-image`, shared by all three languages, og:image, twitter:image and JSON-LD. `/twitter-image` and the `/hi` and `/gu` image URLs redirect to it. Never block or `noindex` it: Discover and image previews use it.
 
 ## Internal linking rules
 
 - Every article links to its IPO entity page (or `/ipos` until one exists) and to the other articles about the same IPO, under "More on <Company> IPO".
 - The entity page lists every published article for that IPO under "Latest on <Company> IPO".
 - A link to a merged article is rewritten to its section of the entity page, so no internal link goes through a redirect.
+- `/blogs` pages link to every other page of the list by number, so no article is more than a few clicks deep.
 - Anchor text is the page title or a plain description, never "click here".
 - Visible breadcrumbs: Home / IPOs / <Company> IPO, and Home / Blog / <title>.
 
@@ -73,22 +77,23 @@ There are no per-day or per-hour pages. A new subscription figure updates the en
 - Root layout: one Organization and one WebSite node.
 - Entity page: Article about the Corporation, plus BreadcrumbList. No FAQPage.
 - Article page: BlogPosting with headline, description, image, datePublished, dateModified, author and publisher, plus BreadcrumbList.
-- Author page: ProfilePage. Blog list: a collection of its posts. Tool pages: BreadcrumbList, with questions in visible text and no FAQPage.
-- The shareholder quota page still emits FAQPage, which no longer earns a rich result (see the audit).
-- Engine articles are authored by the Organization "IPO Milega Research". Hand-written posts name a Person.
+- Author page: ProfilePage. Blog list: a collection of its posts. Tool and quota pages: a CollectionPage and BreadcrumbList, with questions in visible text and no FAQPage.
+- A list item gets a `url` only when it has a page of its own.
+- A post by "IPO Milega Research" names the Organization as author; any other post names its writer as a Person. The engine credits a writer from the team list (`CONTENT_RULES.md` there).
 - Structured data only repeats what the page shows. No schema is added for rich results Google no longer shows.
 
 ## Sitemap rules
 
 - `/sitemap.xml` is a sitemap index. It lists one sitemap per page template at `/sitemaps/sitemap/<id>.xml`: `pages`, `analysis`, `blogs` and `authors`, so Search Console's Pages report can be filtered by template.
-- They list only canonical, indexable URLs, with `lastModified` from the real update time where there is one.
+- They list only canonical, indexable URLs, with `lastModified` from the real update time where there is one. No `priority` or `changefreq`, which Google ignores.
+- An entity page last changed at its analysis edit, its last subscription reading or its listing, whichever is latest (`lib/seo/entity-modified.ts`), never at a render or a price tick. The queries in `lib/queries/ipos.ts` apply it, so the byline, `dateModified`, `article:modified_time` and the sitemap give the same date. The sitemap alone uses `IPO_PAGES_CHANGED_AT` (`app/sitemaps/sitemap.ts`) when that is later: the day a release changed the title and content of every entity page. Set it to the day that release goes live, and never for a smaller change. A new logo or a re-link in the engine does not count as an edit.
 - `/news-sitemap.xml` lists engine articles other than analysis first published in the last 48 hours, as Google News requires, in English and in every language they are translated into.
 - Drafts, 404s, redirects (merged articles included) and filter URLs are never listed.
 - The engine's `indexnow` job sends the sitemap URLs whose `lastModified` falls in the last day to IndexNow each night at 00:05 IST.
 
 ## IPO lifecycle
 
-The engine derives a stage from the IPO's dates: UPCOMING, OPEN, FINAL_DAY, CLOSED, ALLOTMENT, LISTED. The stage decides which article is due next. An IPO page is never deleted after listing. It keeps its price, GMP history, subscription and listing figures as a permanent record.
+The engine derives a stage from the IPO's dates: UPCOMING, OPEN, FINAL_DAY, CLOSED, ALLOTMENT, LISTED. The stage decides which article is due next. An IPO page is never deleted after listing. It keeps its price, subscription and listing figures as a permanent record.
 
 ## Content lifecycle
 
@@ -102,23 +107,23 @@ An article's `updated_at` changes only when its text changes. Live figures on th
 
 ## Article creation rules
 
-- With an analysis document: analysis and allotment only. GMP, subscription and listing live on the entity page.
-- Without one, high interest: GMP, subscription (refreshed once per bidding day and once with the final figures), allotment, listing.
-- Without one, normal: GMP, subscription with the final figures, allotment, listing.
-- Low interest (small SME with little demand): no GMP or subscription article, and an analysis article only once an AI analysis exists.
+- With an analysis document: analysis and allotment only. Subscription and listing live on the entity page.
+- Without one, high interest: subscription (refreshed once per bidding day and once with the final figures), allotment, listing.
+- Without one, normal: subscription with the final figures, allotment, listing.
+- Low interest (small SME with little demand): no subscription article, and an analysis article only once an AI analysis exists.
 - If a page already owns the intent, update it or skip. A hand-written analysis post for an IPO blocks an engine analysis for it. `CONTENT_RULES.md` in the engine has the exact timing.
 
 ## AEO principles
 
-Answer engines use the same signals as search. So there is no separate AI content and no question stuffing. `public/llms.txt` exists as a short site summary, but Google ignores it. Each page answers its question in the first paragraph, uses clear headings and tables, labels GMP as an unofficial grey market indication with its time, names its sources and keeps the facts consistent with the entity page.
+Answer engines use the same signals as search. So there is no separate AI content and no question stuffing. `public/llms.txt` exists as a short site summary, but Google ignores it. Each page answers its question in the first paragraph, uses clear headings and tables, names its sources and keeps the facts consistent with the entity page.
 
 ## Historical data strategy
 
-GMP (`gmp_snapshots`) and subscription (`subscription_snapshots`) readings are stored as time series and never overwritten. Listing prices are kept on the IPO. These records feed the entity page charts and the articles. Later they can support GMP history, subscription history and listing performance pages, once there is enough data to make those pages useful.
+Subscription (`subscription_snapshots`) readings are stored as time series and never overwritten. Listing prices are kept on the IPO. These records feed the entity page's day-wise table and the articles. Later they can support subscription history and listing performance pages, once there is enough data to make those pages useful.
 
 ## Official rules we follow
 
-Checked 10 Dec 2026. One line per rule, with its source.
+Checked 24 Dec 2026. One line per rule, with its source.
 
 | Rule | Source |
 | --- | --- |
@@ -143,4 +148,4 @@ Checked 10 Dec 2026. One line per rule, with its source.
 | Core Web Vitals: LCP 2.5 s or less, INP under 200 ms, CLS under 0.1. A ranking input, behind relevance. | [Core Web Vitals](https://developers.google.com/search/docs/appearance/core-web-vitals) |
 | Links: only `<a href>` is followed. Use descriptive anchor text. Every important page has an internal link. | [Crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable) |
 | IndexNow: send only added, changed or deleted URLs, at most 10,000 a POST, never the whole site. Google does not read it. | [Documentation](https://www.indexnow.org/documentation), [FAQ](https://www.indexnow.org/faq) |
-| Google updates in the second half of 2026: spam updates 18 to 21 Aug, 24 Sep to 8 Oct and 8 to 9 Dec; core update 10 to 24 Nov, another announced for December. | [Status history](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) |
+| Google updates in the second half of 2026: spam updates 18 to 21 Aug, 24 Sep to 8 Oct and 8 to 9 Dec; core updates 10 to 24 Nov and 2 to 18 Dec, with another announced on 16 Dec for January 2027. Wait a full week after a core update ends before comparing numbers. | [Status history](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) |

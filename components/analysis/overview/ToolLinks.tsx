@@ -42,7 +42,6 @@ function toolLinksFor(stage: ReturnType<typeof getIssueStage>, name: string, ipo
           { href: `${TOOL_PATH.profitCalculator}?ipo=${slug}&lots=1`, label: fill(d.profit, { name }) },
         ]
       : []),
-    { href: TOOL_PATH.gmpAccuracy, label: d.gmpAccuracy },
     ...(anchor ? [anchor] : []),
   ];
 }
@@ -52,6 +51,7 @@ export function ToolLinks({ analysis, ipo }: { analysis: IpoComprehensiveAnalysi
   if (!ipo.slug) return null;
   const { opening, closing } = getIssueDates(analysis);
   const links = toolLinksFor(getIssueStage(opening, closing), analysis.company_name, ipo, ipo.slug);
+  if (links.length === 0) return null;
   return (
     <nav aria-label={t().analysis.tools.label} className="flex flex-wrap gap-2">
       {links.map((link) => (

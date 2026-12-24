@@ -22,7 +22,6 @@ function readPage() {
     canonical: document.querySelector('link[rel="canonical"]')?.href ?? "",
     h1s: [...document.querySelectorAll("h1")].map((h1) => h1.textContent.trim()),
     schemaTypes: jsonLd.map((data) => data["@type"]),
-    faqSchemaCount: jsonLd.find((data) => data["@type"] === "FAQPage")?.mainEntity.length ?? 0,
     listModified: jsonLd.find((data) => data["@type"] === "CollectionPage")?.dateModified ?? null,
     faqShown: document.querySelectorAll("#faq-title ~ dl dt").length,
     poolsTitle: document.querySelector("#pools-title")?.textContent ?? "",
@@ -57,11 +56,10 @@ for (const [lang, prefix] of Object.entries(LANGS)) {
       assert.ok(phone.canonical.endsWith(`${prefix}/ipos/shareholder-quota`), phone.canonical);
     });
 
-    test("carries the list, breadcrumb and question structured data", () => {
-      for (const type of ["CollectionPage", "BreadcrumbList", "FAQPage"]) assert.ok(phone.schemaTypes.includes(type), type);
+    test("carries the list and breadcrumb structured data and shows every question", () => {
+      for (const type of ["CollectionPage", "BreadcrumbList"]) assert.ok(phone.schemaTypes.includes(type), type);
       assert.ok(phone.listModified, "CollectionPage has dateModified");
-      assert.equal(phone.faqSchemaCount, d.faq.items.length);
-      assert.equal(phone.faqShown, d.faq.items.length, "every question in the structured data is on the page");
+      assert.equal(phone.faqShown, d.faq.items.length, "every question is on the page");
     });
 
     test("explains the two pools and the three rules", () => {

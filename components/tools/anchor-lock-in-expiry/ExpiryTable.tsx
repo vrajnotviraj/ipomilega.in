@@ -3,7 +3,7 @@ import { t } from "@/lib/i18n/server";
 import { fill, LANG_TAG, localePath, type Locale } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/seo/share";
 import { cn } from "@/lib/utils";
-import { daysFromToday, formatRupees, gainColor, issuePrice, lastListing, signedPercent } from "@/lib/ipo/format";
+import { formatRupees, gainColor, hasListed, issuePrice, lastListing, signedPercent } from "@/lib/ipo/format";
 import { dayLabel, isoOfDay, localDateOf, type Expiry } from "@/lib/ipo/tools/anchor-lock-in-expiry";
 import { googleCalendarUrl } from "@/lib/ipo/calendar/google";
 import { reminderEvent } from "@/lib/ipo/calendar/events";
@@ -17,8 +17,7 @@ function Price({ item }: { item: Expiry }) {
   const { price, gain } = lastListing(ipo);
   const issue = issuePrice(ipo);
   if (price === null) {
-    const listed = !!ipo.listing_price || (daysFromToday(ipo.ipo_dates?.ipo_listing_date) ?? 1) <= 0;
-    return <span className="text-muted-foreground">{listed ? d.noPrice : d.notListed}</span>;
+    return <span className="text-muted-foreground">{hasListed(ipo) ? d.noPrice : d.notListed}</span>;
   }
   return (
     <>
@@ -89,7 +88,7 @@ export function ExpiryTable({ list, today, lang }: { list: Expiry[]; today: numb
   const pageUrl = `${SITE_URL}${localePath(lang, TOOL_PATH.anchorLockInExpiry)}`;
   const head = "px-3 py-2 text-left text-xs font-medium text-muted-foreground";
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-card">
+    <div className="relative overflow-x-auto rounded-xl border border-border bg-card">
       <table className="w-full min-w-[720px] border-collapse text-sm">
         <caption className="sr-only">{d.table.caption}</caption>
         <thead className="bg-secondary">

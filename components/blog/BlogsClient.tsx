@@ -2,7 +2,7 @@
 
 import { ProgressLink } from "@/components/progress/ProgressLink";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { BookOpen, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -57,20 +57,28 @@ function AlsoNew({ posts }: { posts: PostSummary[] }) {
   );
 }
 
-/** Previous and next between pages: links to /blogs/page/N, or buttons over search results. */
+/** Previous, every page number and next: links to /blogs/page/N, or buttons over search results. */
 function BlogPager({ page, pages, onPage }: { page: number; pages: number; onPage?: (page: number) => void }) {
   const w = useT().ipos.pager;
-  const link = (to: number, rel: "prev" | "next", children: React.ReactNode) => {
+  const link = (to: number, children: React.ReactNode, rel?: "prev" | "next") => {
     if (to < 1 || to > pages) return <span aria-disabled="true" className={cn(PAGER, "pointer-events-none opacity-40")}>{children}</span>;
     if (onPage) return <button type="button" onClick={() => onPage(to)} className={PAGER}>{children}</button>;
     return <ProgressLink href={blogPagePath(to)} rel={rel} className={PAGER}>{children}</ProgressLink>;
   };
 
   return (
-    <nav aria-label={w.label} className="mt-10 flex items-center justify-center gap-3">
-      {link(page - 1, "prev", <><ChevronLeft className="size-4" strokeWidth={2} aria-hidden="true" /> {w.previous}</>)}
-      <span className="font-mono text-sm tabular-nums text-muted-foreground">{page} / {pages}</span>
-      {link(page + 1, "next", <>{w.next} <ChevronRight className="size-4" strokeWidth={2} aria-hidden="true" /></>)}
+    <nav aria-label={w.label} className="mt-10 flex flex-wrap items-center justify-center gap-2">
+      {link(page - 1, <><ChevronLeft className="size-4" strokeWidth={2} aria-hidden="true" /> {w.previous}</>, "prev")}
+      {Array.from({ length: pages }, (_, index) => index + 1).map((number) => (
+        <Fragment key={number}>
+          {number === page ? (
+            <span aria-current="page" className={cn(PAGER, "pointer-events-none border-primary bg-primary font-mono tabular-nums text-primary-foreground")}>{number}</span>
+          ) : (
+            link(number, <span className="font-mono tabular-nums">{number}</span>)
+          )}
+        </Fragment>
+      ))}
+      {link(page + 1, <>{w.next} <ChevronRight className="size-4" strokeWidth={2} aria-hidden="true" /></>, "next")}
     </nav>
   );
 }

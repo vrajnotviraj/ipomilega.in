@@ -1,6 +1,7 @@
 import type { FinancialReport } from "@/types/ipo";
 import type { Dictionary } from "@/messages";
-import { DAY_MS, formatIpoDate, parseGainValue, parseIpoDate } from "@/lib/ipo/format";
+import { DAY_MS, parseGainValue } from "@/lib/ipo/format";
+import { fullYears, isSameBasis, periodTime } from "@/lib/ipo/financial-years";
 
 export interface FinancialHighlight {
   label: string;
@@ -14,23 +15,6 @@ export interface FinancialHighlight {
 /** A report figure in crores; the feed writes them as strings, sometimes with commas. */
 export const croresOf = (raw: string | undefined) => parseGainValue(raw) ?? 0;
 
-/** When a period ended, from "31 Mar 2025", "Mar 2025", "2025" or "FY25" (those three read as 31 March). */
-function periodTime(period: string): number | null {
-  const exact = parseIpoDate(period);
-  if (exact) return exact.getTime();
-  const year = periodYear(period);
-  return year ? new Date(year, 2, 31).getTime() : null;
-}
-
-/** The year in "Mar 2025", "2025" or "FY25", or null. */
-function periodYear(period: string): number | null {
-  const fullYear = period.match(/\b(20\d{2})\b/)?.[1];
-  if (fullYear) return Number(fullYear);
-  const shortYear = period.match(/FY\s*'?(\d{2})\b/i)?.[1];
-  if (shortYear) return 2000 + Number(shortYear);
-  return null;
-}
-
 /** A short chart label: "FY25" for a year ending in March, "Sep 24" for any other period end, else the period as written. */
 export function periodLabel(period: string): string {
   const time = periodTime(period);
@@ -41,8 +25,15 @@ export function periodLabel(period: string): string {
   return `${date.toLocaleDateString("en-GB", { month: "short" })} ${shortYear}`;
 }
 
-/** The reports oldest first, and whether every period could be dated (only then are year-on-year changes safe). */
-export function sortReports(reports: FinancialReport[]): { reports: FinancialReport[]; dated: boolean } {
+/** A period's end as "31 Mar 2026", else the period as written. */
+function periodEnd(period: string): string {
+  const time = periodTime(period);
+  return time === null ? period : new Date(time).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/** The reports that state revenue or profit, oldest first, and whether every period could be dated (only then are year-on-year changes safe). */
+export function sortReports(allReports: FinancialReport[]): { reports: FinancialReport[]; dated: boolean } {
+  const reports = allReports.filter((report) => parseGainValue(report.revenue) !== null || parseGainValue(report.profit_after_tax) !== null);
   const times = reports.map((report) => periodTime(report.period_ended || ""));
   if (times.some((time) => time === null)) return { reports, dated: false };
 
@@ -51,21 +42,23 @@ export function sortReports(reports: FinancialReport[]): { reports: FinancialRep
 }
 
 /**
- * The latest report that has one about a year before it, so a part-year stub period is never compared
- * with a full year. Falls back to the newest report with nothing to compare.
+ * The latest report that has one about a year before it, so a part-year stub period is never compared with a full year.
+ * A standalone year has nothing to compare with a consolidated one. Falls back to the latest full year, then the newest report.
  */
 function latestYearPair(reports: FinancialReport[], dated: boolean) {
   const latest = reports[reports.length - 1];
   if (!dated) return { current: latest, previous: null };
 
   for (let i = reports.length - 1; i > 0; i--) {
-    const gapDays = (periodTime(reports[i].period_ended)! - periodTime(reports[i - 1].period_ended)!) / DAY_MS;
-    if (gapDays >= 330 && gapDays <= 400) return { current: reports[i], previous: reports[i - 1] };
+    const [previous, current] = [reports[i - 1], reports[i]];
+    const gapDays = (periodTime(current.period_ended)! - periodTime(previous.period_ended)!) / DAY_MS;
+    if (gapDays >= 330 && gapDays <= 400) return { current, previous: isSameBasis(previous, current) ? previous : null };
   }
-  return { current: latest, previous: null };
+  return { current: fullYears(reports).at(-1)?.report ?? latest, previous: null };
 }
 
-const formatCrores = (value: number) =>
+/** Crores as "₹354 Cr" or "-₹7.52 Cr". */
+export const formatCrores = (value: number) =>
   `${value < 0 ? "-" : ""}₹${Math.abs(value).toLocaleString("en-IN", { maximumFractionDigits: Math.abs(value) >= 100 ? 0 : 2 })} Cr`;
 
 const signed = (value: number, unit: string) => `${value > 0 ? "+" : ""}${value.toFixed(1)}${unit}`;
@@ -118,7 +111,7 @@ export function getFinancialHighlights(reports: FinancialReport[], dated: boolea
 
   return {
     highlights,
-    period: formatIpoDate(current.period_ended, true) ?? current.period_ended,
-    previousPeriod: previous ? (formatIpoDate(previous.period_ended, true) ?? previous.period_ended) : null,
+    period: periodEnd(current.period_ended),
+    previousPeriod: previous ? periodEnd(previous.period_ended) : null,
   };
 }

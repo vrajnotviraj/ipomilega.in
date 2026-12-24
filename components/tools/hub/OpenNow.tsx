@@ -1,5 +1,6 @@
 import { ArrowRight, Calculator, Percent } from "lucide-react";
 import { ProgressLink } from "@/components/progress/ProgressLink";
+import { BidCallPill } from "@/components/ipo-shared/BidCallPill";
 import { IpoLogo } from "@/components/ipo-shared/IpoLogo";
 import { IpoTitleLink } from "@/components/ipo-shared/IpoTitleLink";
 import { LiveLabel } from "@/components/ui/LiveLabel";
@@ -7,7 +8,7 @@ import { UpdatedAt } from "@/components/ui/UpdatedAt";
 import { TOOL_PATH } from "@/components/layout/nav-links";
 import { Filled } from "@/components/tools/Filled";
 import {
-  formatIpoDate, formatRupees, formatTimes, gainColor, getAllotmentProbability, getProbabilityColor, signedPercent, signedRupees,
+  formatIpoDate, formatRupees, formatTimes, getAllotmentProbability, getProbabilityColor,
 } from "@/lib/ipo/format";
 import { t } from "@/lib/i18n/server";
 import { fill, plural } from "@/lib/i18n/locales";
@@ -23,8 +24,8 @@ const button = "press inline-flex min-h-11 w-full items-center justify-center ga
 const todayChip = "rounded-full bg-brand-accent px-2.5 py-0.5 text-xs font-medium text-foreground";
 
 /**
- * The IPOs open for bidding, closing soonest first. Each card answers the two questions before the click (retail odds,
- * minimum bid and GMP) and links into the chances and lot tools. When nothing is open, the next IPOs to open.
+ * The IPOs open for bidding, closing soonest first. Each card shows our call, the subscription, the retail odds and the
+ * minimum bid, and links into the chances and lot tools. When nothing is open, the next IPOs to open.
  */
 export function OpenNow({ ipos, asOf, next }: { ipos: Open[]; asOf: string | null; next: Next[] }) {
   const d = t().tools.openNow;
@@ -63,10 +64,12 @@ function Closes({ days, raw }: { days: number | null; raw: string | undefined })
   return date ? <span className="text-muted-foreground tabular-nums">{fill(d.closesOn, { date })}</span> : null;
 }
 
-/** One open IPO: logo, name and close; then retail subscription and odds beside the odds link, min bid and GMP beside the lot link. */
+/** One open IPO: logo, name, close, and our call with the total subscription it rests on; then retail odds and the min bid, each beside its tool link. */
 function OpenCard({ ipo }: { ipo: Open }) {
   const { common: c, tools } = t();
   const d = tools.openNow;
+  // Only what the call needs, since the pill's props are sent to the browser.
+  const { total_sr, listing_price, closing_date, ipo_dates } = ipo.ipo;
   const oddsColor = getProbabilityColor(ipo.everyoneGetsALot ? 100 : getAllotmentProbability(ipo.retail));
   return (
     <article className="@container flex h-full flex-col rounded-xl border border-border bg-card p-4">
@@ -79,6 +82,10 @@ function OpenCard({ ipo }: { ipo: Open }) {
           <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm">
             <Closes days={ipo.closesIn} raw={ipo.closes} />
             {ipo.sme && <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">{c.board.sme}</span>}
+          </p>
+          <p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">
+            <BidCallPill ipo={{ total_sr, listing_price, closing_date, ipo_dates }} />
+            {ipo.total !== null && <span><Filled template={d.total} values={{ times: formatTimes(ipo.total) }} /></span>}
           </p>
         </div>
       </div>
@@ -104,13 +111,6 @@ function OpenCard({ ipo }: { ipo: Open }) {
             <span className="block font-medium text-foreground">
               {ipo.minBid ? <Filled template={d.minBid} values={{ amount: formatRupees(ipo.minBid) }} /> : <span className="text-muted-foreground">{d.noBid}</span>}
             </span>
-            {ipo.gmp !== null && (
-              <span className={cn("block font-medium", gainColor(ipo.gmp))}>
-                <Filled template={d.gmp} values={{ gain: signedPercent(ipo.gmp) }} />
-                  {/* The rupee gain wraps as a whole, never between its sign and the amount. */}
-                  {ipo.gmpGain ? <> <span className="font-mono whitespace-nowrap tabular-nums">({signedRupees(ipo.gmpGain)})</span></> : null}
-              </span>
-            )}
           </p>
           <ProgressLink href={`${TOOL_PATH.lotCalculator}?ipo=${ipo.slug}`} className={cn(button, "border border-border bg-card text-foreground hover:bg-secondary")}>
             <Calculator aria-hidden className="size-4" strokeWidth={2} />

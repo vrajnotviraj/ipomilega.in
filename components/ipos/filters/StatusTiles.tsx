@@ -1,4 +1,4 @@
-import { getIpoType, parseEstListingPercent } from "@/lib/ipo/format";
+import { getIpoType, parseListingGain } from "@/lib/ipo/format";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/client";
 import { fill, plural } from "@/lib/i18n/locales";
@@ -59,7 +59,7 @@ function closedSubtitle(rows: Row[], d: Dictionary): string {
 /** How many listed above issue price, else when the latest one listed. */
 function listedSubtitle(rows: Row[], d: Dictionary): string {
   const w = d.ipos.tiles;
-  const gains = rows.map((row) => parseEstListingPercent(row.ipo?.listing_gain)).filter((g): g is number => g !== null);
+  const gains = rows.map((row) => parseListingGain(row.ipo?.listing_gain)).filter((g): g is number => g !== null);
   if (gains.length > 0) return fill(w.listedAbove, { up: gains.filter((g) => g > 0).length, total: gains.length });
 
   const latest = nearestStep(rows, "List", "latest");

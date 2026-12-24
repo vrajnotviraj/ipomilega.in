@@ -44,7 +44,7 @@
     "news": {
       "anchorBook": "Anchor book oversubscribed 80x",
       "hniBuying": "HNIs spotted buying on the open",
-      "gmpJumps": "GMP jumps on Telegram",
+      "channelTip": "Telegram channel calls it a multibagger",
       "buyRating": "Brokerage slaps a Buy rating",
       "promoterPledge": "Promoter pledge rumours",
       "sellOff": "Market-wide sell-off",
@@ -61,7 +61,7 @@
     "ranks": {
       "legend": "Dalal Street legend",
       "stag": "Stag",
-      "regular": "Grey market regular",
+      "regular": "Listing-day regular",
       "rookie": "Retail rookie",
       "bagholder": "Certified bagholder"
     }

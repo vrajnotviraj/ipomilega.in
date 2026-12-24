@@ -1,5 +1,5 @@
 import type { Ipo } from '@/types/ipo';
-import { estimatedListing, formatRupees, issuePrice, parseGainValue } from '@/lib/ipo/format';
+import { formatRupees, issuePrice, parseGainValue } from '@/lib/ipo/format';
 import { lotPlan } from '@/lib/ipo/tools/ipo-lot-calculator';
 
 /**
@@ -77,17 +77,13 @@ export function profitOf({ issue, sell, shares, longTerm = false, brokerage = 0,
 
 export type ProfitStage = 'closed' | 'live' | 'listed';
 
-/** One IPO as the calculator reads it: the price to sell at is the listing price once listed, else the GMP estimate. */
+/** One IPO as the calculator reads it. `sell` is the listing price once listed; before that it is the issue price, for the reader to change. */
 export type ProfitRow = {
   slug: string | null;
   name: string;
   stage: ProfitStage;
   issue: number;
   sell: number;
-  source: 'listing' | 'gmp';
-  /** GMP per share and when it was captured, for the "unofficial" label. */
-  gmp: number | null;
-  gmpAt: string | null;
   lotShares: number;
   /** Lots in the minimum retail application: 1 on Mainboard, often 2 on SME. */
   lots: number;
@@ -96,27 +92,21 @@ export type ProfitRow = {
 
 type Row = { ipo: Ipo; analysis?: unknown };
 
-/** An IPO as a calculator row, or null without an issue price, a sell price or a lot size. */
+/** An IPO as a calculator row, or null without an issue price or a lot size, or once listed without a listing price. */
 export function profitRowOf({ ipo, analysis }: Row, stage: ProfitStage): ProfitRow | null {
   const issue = issuePrice(ipo);
   const plan = lotPlan(ipo);
-  const lotShares = plan?.lotShares;
-  const listed = stage === 'listed' ? parseGainValue(ipo.listing_price) : null;
-  const sell = stage === 'listed' ? listed : estimatedListing(ipo).price;
-  if (!issue || !sell || !lotShares || lotShares < 1) return null;
+  const sell = stage === 'listed' ? parseGainValue(ipo.listing_price) : issue;
+  if (!issue || !sell || !plan || plan.lotShares < 1) return null;
 
-  const gmp = stage === 'listed' ? null : parseGainValue(ipo.gmp_ipo_gmp) ?? sell - issue;
   return {
     slug: ipo.slug || null,
     name: ipo.upcoming_ipo_2025 || ipo.ipo_name || '',
     stage,
     issue,
     sell,
-    source: stage === 'listed' ? 'listing' : 'gmp',
-    gmp,
-    gmpAt: stage === 'listed' ? null : ipo.gmp_updated_at || null,
-    lotShares,
-    lots: plan?.rungs[0].minLots ?? 1,
+    lotShares: plan.lotShares,
+    lots: plan.rungs[0].minLots,
     hasAnalysis: Boolean(analysis),
   };
 }

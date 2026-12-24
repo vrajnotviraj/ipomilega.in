@@ -22,7 +22,7 @@ export type News = { key: keyof GameWords["news"]; move: number };
 const NEWS: News[] = [
   { key: "anchorBook", move: 0.08 },
   { key: "hniBuying", move: 0.05 },
-  { key: "gmpJumps", move: 0.06 },
+  { key: "channelTip", move: 0.06 },
   { key: "buyRating", move: 0.04 },
   { key: "promoterPledge", move: -0.08 },
   { key: "sellOff", move: -0.06 },

@@ -8,6 +8,12 @@
     "bhni": "B-HNI",
     "shareholder": "शेयरहोल्डर"
   },
+  "bidCall": {
+    "label": "लिस्टिंग के लिए हमारी राय:",
+    "apply": "अप्लाई करें",
+    "avoid": "बचें",
+    "wait": "रुकें"
+  },
   "lifecycle": {
     "open": { "name": "ओपन", "next": "{when} खुलेगा", "today": "आज खुलेगा", "past": "{date} को खुला" },
     "close": { "name": "क्लोज़", "next": "{when} बंद होगा", "today": "आज बंद होगा", "past": "{date} को बंद हुआ" },

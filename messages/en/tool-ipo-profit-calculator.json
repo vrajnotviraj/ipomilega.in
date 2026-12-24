@@ -1,13 +1,12 @@
 {
   "meta": {
     "title": "IPO profit calculator: listing gain after tax and charges",
-    "description": "Work out what you keep from an IPO listing after STT, exchange charges, DP charge and capital gains tax, prefilled with live GMP and lot size."
+    "description": "Work out what you keep from an IPO listing after STT, exchange charges, DP charge and capital gains tax, prefilled with real listing prices and lot sizes."
   },
   "hero": {
     "title": "IPO profit calculator: what you keep after tax and charges",
     "lede": "Pick an IPO and your lots to see the gain, the charges and the tax, then the amount you keep."
   },
-  "updated": "Updated",
   "calcTitle": "What {name} leaves you after tax",
   "calcTitleManual": "What your shares leave you after tax",
   "form": {
@@ -21,7 +20,7 @@
     "oneMore": "One more lot",
     "oneFewer": "One lot fewer",
     "sell": "Sell price",
-    "sellGmp": "Prefilled from the grey market premium, which is unofficial. Type your own guess if you have one.",
+    "sellOwn": "Your own assumption. This IPO has not listed, so we start at the issue price. Type the price you think you will sell at.",
     "sellListing": "Prefilled with the listing price.",
     "more": "More options",
     "holding": "Holding period",
@@ -49,7 +48,7 @@
     "gst": "GST, 18%",
     "dp": "DP charge",
     "brokerage": "Brokerage",
-    "gmpNote": "Based on a grey market premium of {gmp} on {date}. Unofficial, changes daily.",
+    "ownNote": "Uses your own assumed sell price of {price}. It is not a forecast.",
     "listingNote": "Sold at the listing price of {price}.",
     "lossShort": "This loss can be set off against other capital gains for {years} years.",
     "lossLong": "This loss can be set off against long-term capital gains for {years} years.",
@@ -62,17 +61,15 @@
     "formula": "Gross gain is the sell price minus the issue price, times your shares. Charges are STT at 0.1% of the sale, the exchange charge, the SEBI fee, 18% GST on those and on brokerage, and one DP charge. Tax is 20.8% of the gain after charges other than STT if you sell within 12 months. What you keep is the gross gain minus charges and tax."
   },
   "table": {
-    "title": "This week's IPOs and recent listings",
-    "caption": "One minimum retail application each, sold at the listing price or the GMP estimate, short-term, ₹0 brokerage.",
+    "title": "What recent IPO listings left after tax",
+    "caption": "One minimum retail application each, sold at the listing price, short-term, ₹0 brokerage.",
     "ipo": "IPO",
     "issue": "Issue",
     "shares": "Shares",
     "sell": "Sell at",
     "gross": "Gross",
     "net": "You keep",
-    "gmpTag": "GMP",
-    "listedTag": "Listed",
-    "emptyTitle": "No IPO prices to work with today",
+    "emptyTitle": "No recent listing prices yet",
     "emptyHint": "Enter your own numbers above, or see what is opening on the IPO list."
   },
   "rates": {
@@ -103,7 +100,7 @@
       { "q": "When can I sell IPO shares?", "a": "On listing day, from 10 AM, once the shares are in your demat account. They usually arrive the evening before. Selling then is a delivery sale, so STT applies." },
       { "q": "How much tax is due on an IPO listing gain?", "a": "If you sell within 12 months it is a short-term gain, taxed at 20% plus 4% cess, so 20.8%. After 12 months it is 12.5% plus cess on gains above ₹1.25 lakh a year." },
       { "q": "What if I sell at a loss?", "a": "No tax is due. Report the loss in your return and it can be set off against other capital gains in the same year or carried forward for 8 years." },
-      { "q": "Is GMP a reliable listing price?", "a": "No. GMP is an unofficial grey market quote that moves daily and can miss the listing price by a wide margin. Treat it as a guess." },
+      { "q": "What sell price should I use before an IPO lists?", "a": "Nobody knows the listing price in advance, so the calculator starts at the issue price, which shows only the charges. Type a few prices, including one below the issue price, to see what each leaves you." },
       { "q": "Does the ₹12 lakh tax-free limit cover listing gains?", "a": "No. The 87A rebate does not apply to these gains. Only a resident whose other income is below the basic exemption limit can use the unused part against them." }
     ]
   },

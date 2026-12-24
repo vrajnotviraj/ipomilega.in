@@ -2,6 +2,7 @@
 
 import { Ipo } from '@/types/ipo';
 import { IpoComprehensiveAnalysis } from '@/types/ipo-comprehensive-analysis';
+import { BidCallPill } from '@/components/ipo-shared/BidCallPill';
 import { IpoLogo } from '@/components/ipo-shared/IpoLogo';
 import { IpoTitleLink } from '@/components/ipo-shared/IpoTitleLink';
 import { Score } from '@/components/ui/Score';
@@ -36,7 +37,7 @@ export function Stat({
   );
 }
 
-/** Top row of a home IPO card: logo, company name, and the QIB-adjusted analysis score unless `aside` replaces it. */
+/** Top row of a home IPO card: logo, company name with our call under it, and the QIB-adjusted analysis score unless `aside` replaces it. */
 export function CardHeader({ ipo, analysis, aside }: IpoCardProps & { aside?: React.ReactNode }) {
   const words = useT().common.score;
   const baseScore = scoreOf({ analysis });
@@ -46,9 +47,12 @@ export function CardHeader({ ipo, analysis, aside }: IpoCardProps & { aside?: Re
   return (
     <div className="flex items-center gap-3">
       <IpoLogo src={ipo?.image_url} name={ipo?.upcoming_ipo_2025} size="lg" />
-      <h4 data-tour="ipo-name" className="min-w-0 flex-1 font-display text-lg font-bold leading-tight tracking-[-0.015em] text-foreground sm:text-xl">
-        <IpoTitleLink ipo={ipo} hasAnalysis={score > 0} />
-      </h4>
+      <div className="min-w-0 flex-1">
+        <h4 data-tour="ipo-name" className="font-display text-lg font-bold leading-tight tracking-[-0.015em] text-foreground sm:text-xl">
+          <IpoTitleLink ipo={ipo} hasAnalysis={score > 0} />
+        </h4>
+        <BidCallPill ipo={ipo} className="mt-1.5 flex w-fit" />
+      </div>
       {aside ?? <Score value={score} title={describeQibAdjustment(baseScore, qibSignal, words) ?? words.title} />}
     </div>
   );

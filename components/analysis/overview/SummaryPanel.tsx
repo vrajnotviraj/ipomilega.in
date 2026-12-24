@@ -1,8 +1,10 @@
 import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis";
 import type { Ipo } from "@/types/ipo";
 import { ArrowUpRight } from "lucide-react";
-import { boardLabel, formatIssueSize, formatIstTimestamp, formatPriceBand, isoTimestamp, ipoIssueSize, getAllotmentCheckUrl, getIpoType, getIssueStage, type IssueStage } from "@/lib/ipo/format";
+import { boardLabel, getAllotmentCheckUrl, getIpoType, getIssueStage, type IssueStage } from "@/lib/ipo/format";
+import { getBidCall } from "@/lib/ipo/bid-call";
 import { applyQibAdjustment, describeQibAdjustment, getQibSignal, getRiskTextColor, scoreBand, scoreOf } from "@/lib/ipo/score";
+import { shortName } from "@/lib/ipo/tools/shareholder-quota-eligibility";
 import { RESEARCH_AUTHOR } from "@/lib/seo/json-ld";
 import { formatBlogDate } from "@/lib/blog/format";
 import { cn } from "@/lib/utils";
@@ -11,23 +13,25 @@ import { fill } from "@/lib/i18n/locales";
 import { ProgressLink } from "@/components/progress/ProgressLink";
 import { IpoLogo } from "@/components/ipo-shared/IpoLogo";
 import { LiveLabel } from "@/components/ui/LiveLabel";
-import { getAboutLine, getIssueDates, getLotShares, formatMinInvestment, getVerdict } from "@/components/analysis/analysis-facts";
+import { getAboutLine, getIssueDates, getIssueSize, getLotShares, formatMinInvestment, getVerdict, priceBandText } from "@/components/analysis/analysis-facts";
+import { BidCallVerdict } from "@/components/analysis/overview/BidCallVerdict";
 import { getHeadlineFigures, type HeadlineFigure } from "@/components/analysis/overview/headline-figures";
 import { IssueTimeline } from "@/components/analysis/overview/IssueTimeline";
 import { AddToCalendar } from "@/components/analysis/overview/add-to-calendar/AddToCalendar";
 import { Eyebrow } from "@/components/analysis/primitives";
 
 /**
- * The top of the page: company, what it does and its status, the overall score with a one-line verdict beside the three
- * numbers to check before bidding and the issue's key facts, then the issue timeline.
+ * The top of the page: company, what it does and its status, the bid call beside the overall score, the three numbers
+ * to check first with the issue's key facts, then the issue timeline.
  * A server component, so "today" comes from the ISR render.
  */
 export function SummaryPanel({ analysis, ipo }: { analysis: IpoComprehensiveAnalysis; ipo: Ipo }) {
   const issueDates = getIssueDates(analysis);
   const { opening, closing } = issueDates;
   const allotmentUrl = getAllotmentCheckUrl(ipo);
-  const gmpUpdatedAt = formatIstTimestamp(ipo.gmp_updated_at);
+  const bidCall = getBidCall(ipo);
   const d = t();
+  const figures = getHeadlineFigures(analysis, ipo, d);
 
   return (
     <div className="rounded-[18px] border border-border bg-card p-5 sm:p-8">
@@ -38,27 +42,21 @@ export function SummaryPanel({ analysis, ipo }: { analysis: IpoComprehensiveAnal
             <BoardChip board={getIpoType(ipo)} />
             <StageChip stage={getIssueStage(opening, closing)} />
           </div>
-          <h1 className="type-hero mt-4 text-balance break-words text-[44px] sm:text-[60px]">{analysis.company_name} IPO</h1>
-          <AboutLine text={getAboutLine(analysis)} />
+          <h1 className="type-hero mt-4 text-balance break-words text-[44px] sm:text-[60px]">{shortName(analysis.company_name)} IPO</h1>
+          <AboutLine name={shortName(analysis.company_name)} text={getAboutLine(analysis)} />
           <Byline published={analysis.created_at} updated={analysis.updated_at} />
         </div>
         {allotmentUrl && <AllotmentCheckLink href={allotmentUrl} />}
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+      <div className={cn("mt-8 grid items-start gap-8 lg:gap-12", bidCall && "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]")}>
+        {bidCall && <BidCallVerdict result={bidCall} ipo={ipo} />}
         <ScoreVerdict baseScore={scoreOf({ analysis })} qibSignal={getQibSignal(ipo)} verdict={getVerdict(analysis)} />
-        <div className="min-w-0 space-y-6">
-          <div>
-            <HeadlineFigures figures={getHeadlineFigures(analysis, ipo, d)} />
-            <p className="mt-2 text-xs text-muted-foreground">
-              {d.analysis.summary.gmpNote}
-              {gmpUpdatedAt && (
-                <> {d.analysis.summary.gmpUpdated} <time dateTime={isoTimestamp(ipo.gmp_updated_at) ?? undefined} className="font-mono tabular-nums">{gmpUpdatedAt}</time>.</>
-              )}
-            </p>
-          </div>
-          <KeyFacts analysis={analysis} ipo={ipo} />
-        </div>
+      </div>
+
+      <div className="mt-8 grid items-center gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
+        <HeadlineFigures figures={figures} />
+        <KeyFacts analysis={analysis} ipo={ipo} alreadyShown={figures.map((figure) => figure.label)} />
       </div>
 
       {/* Phones show the calendar button under the dates; from sm it sits in the header row. */}
@@ -99,11 +97,11 @@ function Byline({ published, updated }: { published?: Date | string; updated?: D
 }
 
 /** What the company does, under the name, in full, with its label as an h2. */
-function AboutLine({ text }: { text: string | null }) {
+function AboutLine({ name, text }: { name: string; text: string | null }) {
   if (!text) return null;
   return (
     <div className="mt-3 max-w-[65ch] text-pretty text-base text-muted-foreground">
-      <h2 className="inline font-sans text-base font-medium text-foreground">{t().analysis.summary.whatTheyDo}</h2>
+      <h2 className="inline font-sans text-base font-medium text-foreground">{fill(t().analysis.summary.whatTheyDo, { name })}</h2>
       <p className="inline">{text}</p>
     </div>
   );
@@ -150,7 +148,7 @@ function ScoreVerdict({ baseScore, qibSignal, verdict }: { baseScore: number; qi
   );
 }
 
-/** Three large mono figures on surface tiles. On phones GMP takes the full first row so every figure fits. */
+/** Three large mono figures on surface tiles. On phones the first takes a full row so every figure fits. */
 function HeadlineFigures({ figures }: { figures: HeadlineFigure[] }) {
   return (
     <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
@@ -160,28 +158,28 @@ function HeadlineFigures({ figures }: { figures: HeadlineFigure[] }) {
             <Eyebrow className="truncate">{label}</Eyebrow>
           </dt>
           <dd className={cn("mt-1.5 truncate font-mono text-2xl font-medium tabular-nums sm:text-3xl lg:text-2xl xl:text-3xl", color)}>{value}</dd>
-          <dd className="mt-1 truncate font-mono text-xs tabular-nums text-muted-foreground">{caption}</dd>
+          <dd className="mt-1 text-pretty font-mono text-xs tabular-nums text-muted-foreground">{caption}</dd>
         </div>
       ))}
     </dl>
   );
 }
 
-/** Price band, lot, cost of one lot and issue size. */
-function KeyFacts({ analysis, ipo }: { analysis: IpoComprehensiveAnalysis; ipo: Ipo }) {
+/** Price band, lot, cost of one lot and issue size, without the ones the headline figures already show. */
+function KeyFacts({ analysis, ipo, alreadyShown }: { analysis: IpoComprehensiveAnalysis; ipo: Ipo; alreadyShown: string[] }) {
   const { common, analysis: words } = t();
   const lotShares = getLotShares(analysis);
-  const priceBand = formatPriceBand(analysis.ipo_details?.price_band);
+  const priceBand = priceBandText(analysis, ipo);
   const placeholders: Record<string, string> = { "N/A": common.na, "Price TBA": common.priceTba };
   const facts = [
     { label: common.priceBand, value: placeholders[priceBand] ?? priceBand },
     { label: words.lotSize, value: lotShares ? fill(words.summary.shares, { count: lotShares }) : common.na },
-    { label: words.summary.minInvestment, value: formatMinInvestment(analysis, common.na) },
-    { label: common.issueSize, value: ipoIssueSize(ipo) ?? formatIssueSize(analysis.ipo_details?.issue_size) ?? common.na },
-  ];
+    { label: words.summary.minInvestment, value: formatMinInvestment(analysis, ipo, common.na) },
+    { label: common.issueSize, value: getIssueSize(analysis, ipo) ?? common.na },
+  ].filter((fact) => !alreadyShown.includes(fact.label));
 
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-4">
       {facts.map(({ label, value }) => (
         <div key={label} className="min-w-0">
           <dt>

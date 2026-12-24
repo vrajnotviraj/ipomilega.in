@@ -1,5 +1,4 @@
-import type { Ipo, IpoMarketLot, UseOfProceedsItem } from '@/types/ipo';
-import type { HomePageIpoProps } from '@/types/ipo-with-analysis';
+import type { Ipo, IpoIssue, IpoMarketLot, UseOfProceedsItem } from '@/types/ipo';
 
 // ---------- Board and price band ----------
 
@@ -35,6 +34,7 @@ export const boardLabel = <T extends string | null | undefined>(words: { mainboa
 /** An application row's name in the reader's words: "Retail Minimum" as "रिटेल न्यूनतम". S-HNI and B-HNI stay as they are. */
 export const applicationLabel = (words: Record<'minimum' | 'maximum' | 'retail' | 'shareholder' | 'employee', string>, application: string): string =>
   application
+    .replace(/^individual investors \((retail)\)/i, '$1')
     .replace(/\bmin(imum)?\b/i, words.minimum)
     .replace(/\bmax(imum)?\b/i, words.maximum)
     .replace(/\bretail\b/i, words.retail)
@@ -103,15 +103,6 @@ export const ipoIssueSize = (ipo?: Pick<Ipo, 'ipo_size' | 'ipo_details'> | null)
   return sizes.find((size) => !/share/i.test(size)) ?? sizes[0] ?? null;
 };
 
-// ---------- Gains ----------
-
-/** Gain or loss colour for a signed figure on the ink panel, plain chalk for zero. */
-export const gainColorOnInk = (value: number) => {
-  if (value > 0) return 'text-score-good-on-ink';
-  if (value < 0) return 'text-score-bad-on-ink';
-  return 'text-primary-foreground';
-};
-
 // ---------- Dates ----------
 // IPO dates are Indian calendar days, and this code runs on servers and in browsers in any time zone.
 
@@ -162,6 +153,14 @@ export const getDaysUntilClosing = (ipo: { ipo_dates?: { ipo_close_date?: string
  * Null when the date is unknown.
  */
 export const isPastFivePmIst = (raw: string | null | undefined, now = new Date()): boolean | null => isPastIstTime(raw, 17 * 60, now);
+
+/** Whether the IPO has listed: its listing price is stored or its listing date has come. */
+export const hasListed = (ipo: { listing_price?: string; ipo_dates?: { ipo_listing_date?: string } }): boolean =>
+  Boolean(ipo.listing_price) || (daysFromToday(ipo.ipo_dates?.ipo_listing_date) ?? 1) <= 0;
+
+/** Whether the subscription figure can still move: the reading is provisional and bidding has not closed. */
+export const isSubscriptionMoving = (ipo: Pick<Ipo, 'subscription_is_provisional' | 'ipo_dates' | 'closing_date'>): boolean =>
+  Boolean(ipo.subscription_is_provisional) && !isPastFivePmIst(ipo.ipo_dates?.ipo_close_date || ipo.closing_date);
 
 /** Whether the last day to buy the parent has passed, counting from 3:30 PM IST (market close) on the day. Null when unknown. */
 export const isPastLastBuyIst = (raw: string | null | undefined, now = new Date()): boolean | null => isPastIstTime(raw, 15 * 60 + 30, now);
@@ -244,7 +243,7 @@ export const getAllotmentCheckUrl = (ipo: {
   return isNseOnly ? CHECK_URLS.NSE : CHECK_URLS.BSE;
 };
 
-// ---------- GMP ----------
+// ---------- Gains ----------
 
 /** First signed number in a loose string: "▲ 21.4%" is 21.4, "-4.2%" is -4.2. */
 export const parseGainValue = (raw: string | undefined): number | null => {
@@ -252,8 +251,8 @@ export const parseGainValue = (raw: string | undefined): number | null => {
   return match ? parseFloat(match[0]) : null;
 };
 
-/** The percentage in an est. listing string: "104 (11.83%)" is 11.83. */
-export const parseEstListingPercent = (raw: string | undefined): number | null => {
+/** The percentage in a listing gain: "104 (11.83%)" is 11.83. */
+export const parseListingGain = (raw: string | undefined): number | null => {
   const match = raw?.match(/\(?\s*(-?\d+(?:\.\d+)?)\s*%\s*\)?/);
   return match ? parseFloat(match[1]) : null;
 };
@@ -269,9 +268,6 @@ export const gainMotion = (value: number | null): string => {
   if (!value) return '';
   return value > 0 ? 'gain-rise' : 'gain-sink';
 };
-
-/** GMP gain % for sorting highest first; no GMP sorts last. */
-export const gmpOf = (item: HomePageIpoProps) => parseEstListingPercent(item.ipo?.gmp_price_gain) ?? -Infinity;
 
 // ---------- Allotment odds ----------
 
@@ -289,9 +285,6 @@ const oddsN = (r: number) => (r < 10 ? Math.round(r * 10) / 10 : Math.round(r)).
 
 /** A percent with its sign: "+38.2%", "-4%", "+0%". */
 export const signedPercent = (value: number) => `${value >= 0 ? '+' : ''}${value}%`;
-
-/** A listing string "360 (31.25%)" as "₹360 (+31.25%)". */
-export const signedListing = (value: string) => `₹${value.replace(/\(\s*(?=\d)/, '(+')}`;
 
 /** A rupee amount in Indian grouping: "₹1,49,760". */
 export const formatRupees = (value: number) => `₹${value.toLocaleString('en-IN')}`;
@@ -394,6 +387,13 @@ export type UseOfProceeds = { items: UseOfProceedsItem[]; freshCr: number | null
 const croreOrNull = (value: unknown): number | null =>
   typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
 
+/** The issue facts without an offer for sale that, with the fresh issue, is well over the stated size: some sources print the whole issue there. */
+export const withPlausibleOffer = (issue: IpoIssue, issueSize: string | null): IpoIssue => {
+  const sizeCr = issueSize && /\bcr/i.test(issueSize) ? parseGainValue(issueSize) : null;
+  const partsCr = (issue.fresh_issue_cr ?? 0) + (issue.offer_for_sale_cr ?? 0);
+  return sizeCr && partsCr > sizeCr * 1.1 ? { ...issue, offer_for_sale_cr: undefined } : issue;
+};
+
 /** Where the issue money goes, from the IPO's `issue` facts. Null when there is nothing to show. */
 export const getUseOfProceeds = (ipo: Pick<Ipo, 'issue'>): UseOfProceeds | null => {
   const items = (Array.isArray(ipo.issue?.objects) ? ipo.issue.objects : []).filter(
@@ -406,41 +406,21 @@ export const getUseOfProceeds = (ipo: Pick<Ipo, 'issue'>): UseOfProceeds | null 
   return { items, freshCr, ofsCr };
 };
 
-// ---------- Listing estimate ----------
+// ---------- Listing ----------
 
 export type Listing = { price: number | null; gain: number | null };
 
-type ListingFields = Pick<Ipo, 'gmp_price_band' | 'ipo_price' | 'gmp_est_listing' | 'gmp_price_gain'> | null | undefined;
+type ListingFields = { price_band?: string; ipo_details?: { ipo_price_band?: string }; ipo_price?: string } | null | undefined;
 
-/** Issue price: the GMP feed's upper band, else the performance row's issue price. */
+/** Issue price: the upper end of the price band, else the price the listing table gives. */
 export const issuePrice = (ipo: ListingFields): number | null =>
-  parseGainValue(ipo?.gmp_price_band?.split('-').at(-1)) || parseGainValue(ipo?.ipo_price) || null;
-
-/** GMP-implied listing from "584 (37.74%)". The price is "-" when no GMP was quoted, so it is derived from the gain. */
-export function estimatedListing(ipo: ListingFields): Listing {
-  const raw = ipo?.gmp_est_listing || ipo?.gmp_price_gain;
-  const gain = parseEstListingPercent(raw);
-  const leadingNumber = raw?.trim().match(/^-?[\d,]+(?:\.\d+)?/);
-  const issue = issuePrice(ipo);
-
-  if (leadingNumber) return { price: parseFloat(leadingNumber[0].replace(/,/g, '')), gain };
-  if (gain !== null && issue) return { price: Math.round(issue * (1 + gain / 100)), gain };
-  return { price: null, gain };
-}
+  parseGainValue(getPriceBand(ipo)?.split('-').at(-1)) || parseGainValue(ipo?.ipo_price) || null;
 
 /** Latest close and its gain on the issue price: how the IPO has done since it listed. */
 export function lastListing(ipo: (ListingFields & Pick<Ipo, 'last_price'>) | null | undefined): Listing {
   const price = parseGainValue(ipo?.last_price);
   const issue = issuePrice(ipo);
   return { price, gain: price !== null && issue ? Math.round(((price - issue) / issue) * 10000) / 100 : null };
-}
-
-/** Rupees the minimum retail application would gain at today's GMP (one lot on Mainboard, usually two on SME), or null without a GMP or lot table. */
-export function gmpGainPerApplication(ipo: Pick<Ipo, 'gmp_ipo_gmp' | 'ipo_market_lot'> | null | undefined): number | null {
-  const perShare = parseGainValue(ipo?.gmp_ipo_gmp);
-  const lotShares = parseGainValue(getMarketLotRows(ipo?.ipo_market_lot, 'retail').min?.shares);
-  if (!perShare || !lotShares) return null;
-  return Math.round(perShare * lotShares);
 }
 
 // ---------- Subscription by day ----------

@@ -16,7 +16,7 @@ export function QuotaTable({ groups }: { groups: Group[] }) {
   const head = "px-3 py-2 text-left text-xs font-medium text-muted-foreground";
   const cell = "px-3 py-2.5 align-top";
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-card" tabIndex={0} role="region" aria-label={d.table.caption}>
+    <div className="relative overflow-x-auto rounded-xl border border-border bg-card" tabIndex={0} role="region" aria-label={d.table.caption}>
       <table className="w-full min-w-[640px] border-collapse text-sm">
         <caption className="px-3 pt-3 text-left font-display text-base font-bold text-foreground">{d.table.caption}</caption>
         <thead>
@@ -40,9 +40,9 @@ export function QuotaTable({ groups }: { groups: Group[] }) {
                 </th>
                 <td className={`${cell} text-foreground`}>{ipo.parents.map(shortName).join(" / ")}</td>
                 <td className={`${cell} text-muted-foreground`}>{d.stages[ipo.stage]}</td>
-                {/* Neither date yet (DRHP filed, announced): one muted line across both columns instead of two "Not announced". */}
-                {!lastBuy && !dates ? (
-                  <td colSpan={2} className={`${cell} text-muted-foreground`}>{d.table.noDates}</td>
+                {/* No RHP yet: one line across both columns. A rumoured quota is unconfirmed, so its row does not say when to buy. */}
+                {!lastBuy && ipo.stage !== "dates" ? (
+                  <td colSpan={2} className={`${cell} text-muted-foreground`}>{group === "rumoured" ? d.table.noDates : d.table.buyAnyDay}</td>
                 ) : (
                   <>
                     <td className={`${cell} whitespace-nowrap font-mono tabular-nums text-foreground`}>

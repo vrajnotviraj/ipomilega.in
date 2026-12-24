@@ -1,13 +1,12 @@
+import { BidCallPill } from "@/components/ipo-shared/BidCallPill";
 import { IpoLogo } from "@/components/ipo-shared/IpoLogo";
 import { IpoTitleLink } from "@/components/ipo-shared/IpoTitleLink";
 import { LiveLabel } from "@/components/ui/LiveLabel";
-import { gainColor, signedPercent } from "@/lib/ipo/format";
 import { scoreOf } from "@/lib/ipo/score";
-import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/client";
 import { plural } from "@/lib/i18n/locales";
 import { ScorePill } from "@/components/ipos/table/ScorePill";
-import { daysToStep, gmpOf, hasAnalysis, subscribedOf } from "@/components/ipos/model/cells";
+import { daysToStep, hasAnalysis, subscribedOf } from "@/components/ipos/model/cells";
 import type { Row } from "@/components/ipos/model/types";
 
 const MAX_CARDS = 6;
@@ -42,23 +41,24 @@ export function OpenNowStrip({ rows }: { rows: Row[] }) {
   );
 }
 
-/** Compact card: company, score, then time left, GMP and subscription as large figures. */
+/** Compact card: company with our call, score, then time left and subscription as large figures. */
 function OpenCard({ row }: { row: Row }) {
   const d = useT();
-  const gmp = gmpOf(row);
   const score = scoreOf(row);
   return (
     <article className="card-lift flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-4">
       <div className="flex items-center gap-3">
         <IpoLogo src={row.ipo?.image_url} name={row.ipo?.upcoming_ipo_2025} />
-        <h3 className="min-w-0 flex-1 font-display font-bold leading-tight tracking-[-0.015em] text-foreground">
-          <IpoTitleLink ipo={row.ipo} hasAnalysis={hasAnalysis(row)} />
-        </h3>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-display font-bold leading-tight tracking-[-0.015em] text-foreground">
+            <IpoTitleLink ipo={row.ipo} hasAnalysis={hasAnalysis(row)} />
+          </h3>
+          <BidCallPill ipo={row.ipo} className="mt-1.5" />
+        </div>
         <ScorePill value={score} />
       </div>
-      <dl className="mt-auto grid grid-cols-3 gap-2 border-t border-border pt-3">
+      <dl className="mt-auto grid grid-cols-2 gap-2 border-t border-border pt-3">
         <BigFigure label={d.ipos.openNow.closes}><ClosesValue days={daysToStep(row, "Close")} /></BigFigure>
-        <BigFigure label="GMP" className={gainColor(gmp)}>{gmp === null ? d.common.na : signedPercent(gmp)}</BigFigure>
         <BigFigure label={d.common.subscribed}>{subscribedOf(row)}</BigFigure>
       </dl>
     </article>
@@ -73,11 +73,11 @@ function ClosesValue({ days }: { days: number | null }) {
   return <>{plural(d.ipos.openNow.days, days)}</>;
 }
 
-function BigFigure({ label, className, children }: { label: string; className?: string; children: React.ReactNode }) {
+function BigFigure({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="min-w-0">
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className={cn("mt-1 whitespace-nowrap font-mono text-base font-medium leading-none tabular-nums text-foreground sm:text-lg", className)}>{children}</dd>
+      <dd className="mt-1 whitespace-nowrap font-mono text-base font-medium leading-none tabular-nums text-foreground sm:text-lg">{children}</dd>
     </div>
   );
 }

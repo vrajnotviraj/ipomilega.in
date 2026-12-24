@@ -3,12 +3,14 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import { AnalysisDetail } from "@/components/analysis/AnalysisDetail"
 import { getShareFacts } from "@/components/analysis/analysis-facts"
 import { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis"
-import { getAnalysisBySlug, getIpoNameBySlug, getMergedIpoSlug } from '@/lib/queries/ipos';
+import type { Ipo } from "@/types/ipo"
+import { getAnalysisBySlug, getIpoNameBySlug, getMergedIpoSlug, getNeighbourIpos } from '@/lib/queries/ipos';
 import { getIpoArticles } from '@/lib/queries/blogs';
-import { buildShareDescription, gmpFigure, openGraphBase, SITE_NAME, SITE_URL, titleFor } from '@/lib/seo/share';
+import { buildShareDescription, openGraphBase, SITE_NAME, SITE_URL, titleFor } from '@/lib/seo/share';
 import { fill, LANG_TAG, type Locale, localePath } from '@/lib/i18n/locales';
 import { setLocale, t } from '@/lib/i18n/server';
 import { indexingFor } from '@/lib/queries/translations';
+import { hasListed } from '@/lib/ipo/format';
 import { adjustedScoreOf } from '@/lib/ipo/score';
 import { shortName } from '@/lib/ipo/tools/shareholder-quota-eligibility';
 import { getShareholderQuotaIpos } from '@/lib/queries/shareholder-quota';
@@ -24,6 +26,12 @@ type Params = { params: Promise<{ lang: string; id: string }> }
 // Builds no pages ahead; each renders on its first visit and is then cached.
 export function generateStaticParams() {
   return []
+}
+
+/** The title asks "apply or avoid" only until the IPO lists, since the page then drops the call. */
+const entityTitleOf = (ipo: Ipo) => {
+  const { entityTitle, listedTitle } = t().analysis.meta
+  return hasListed(ipo) ? listedTitle : entityTitle
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -44,15 +52,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     }
   }
 
-  // Searchers type "bls polymers ipo gmp", not "Limited"; a quota IPO leads with the quota, which is what people search it for.
+  // The title drops "Limited", as searchers do; a quota IPO leads with the quota, which is what people search it for.
   const quota = await getShareholderQuotaIpos()
   const hasQuota = [...quota.buyBefore, ...quota.ipos, ...quota.closed].some((row) => row.slug === (ipo?.slug ?? id))
   const facts = getShareFacts(analysis, ipo!)
-  // The live figure goes in the title while the grey market still quotes one: " +6.17%" until the IPO lists.
-  const gmp = facts.gmp && !ipo?.listing_price ? ` ${gmpFigure(facts.gmp)}` : ''
-  const title = fill(hasQuota ? d.meta.quotaTitle : d.meta.entityTitle, { name: shortName(analysis.company_name), gmp })
+  const name = shortName(analysis.company_name)
+  const title = fill(hasQuota ? d.meta.quotaTitle : entityTitleOf(ipo!), { name })
 
-  const description = buildShareDescription({ ...facts, score: adjustedScoreOf({ analysis, ipo: ipo! }) }, d.share)
+  const description = buildShareDescription({ ...facts, companyName: name, score: adjustedScoreOf({ analysis, ipo: ipo! }) }, d.share, lang)
 
   return {
     title: titleFor(title),
@@ -74,7 +81,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: [`/analysis/${id}/twitter-image`],
       creator: '@ipomilega',
     },
 
@@ -85,7 +91,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /** JSON-LD: the analysis as an Article, credited to the research desk as the page's byline shows. */
-function generateStructuredData(analysis: IpoComprehensiveAnalysis, id: string, lang: Locale) {
+function generateStructuredData(analysis: IpoComprehensiveAnalysis, ipo: Ipo, id: string, lang: Locale) {
   const name = analysis.company_name
   const url = `${SITE_URL}${localePath(lang, `/analysis/${id}`)}`
   const d = t().analysis.meta
@@ -93,11 +99,11 @@ function generateStructuredData(analysis: IpoComprehensiveAnalysis, id: string, 
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: fill(d.entityTitle, { name, gmp: '' }),
+    headline: fill(entityTitleOf(ipo), { name }),
     description: fill(d.description, { name }),
     url,
     inLanguage: LANG_TAG[lang],
-    image: [{ '@type': 'ImageObject', url: `${url}/opengraph-image`, width: 1200, height: 630 }],
+    image: [{ '@type': 'ImageObject', url: `${SITE_URL}/analysis/${id}/opengraph-image`, width: 1200, height: 630 }],
     datePublished: analysis.created_at,
     dateModified: analysis.updated_at ?? analysis.created_at,
     author: researchAuthor,
@@ -137,11 +143,11 @@ export default async function AnalysisPage({ params }: Params) {
     return <AnalysisInProgress />
   }
 
-  const articles = await getIpoArticles(data.ipo._id, lang)
+  const [articles, otherIpos] = await Promise.all([getIpoArticles(data.ipo._id, lang), getNeighbourIpos(id)])
   return (
     <>
-      <JsonLd data={generateStructuredData(data.ipos_analysis, id, lang)} />
-      <AnalysisDetail analysis={data.ipos_analysis} ipo={data.ipo} articles={articles} />
+      <JsonLd data={generateStructuredData(data.ipos_analysis, data.ipo, id, lang)} />
+      <AnalysisDetail analysis={data.ipos_analysis} ipo={data.ipo} articles={articles} otherIpos={otherIpos} />
     </>
   )
 }

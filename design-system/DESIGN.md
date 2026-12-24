@@ -101,7 +101,7 @@ Load them with `next/font/google` in `app/[lang]/layout.tsx`. Preload only Figtr
 Exception, /ipos/shareholder-quota only: the page reads as a compact reference, so its title is 32 → 40px, the stage headings 18 → 20px and the How to apply and Questions titles 20 → 24px. The Buy before countdown is mono at 24 → 28px and the rules values 18 → 20px. Hindi and Gujarati set both in the display face, since DM Mono has no Devanagari or Gujarati glyphs.
 
 **Rules**
-- Every number (prices, GMP, subscription, odds, dates, counts) is `font-mono tabular-nums`.
+- Every number (prices, subscription, odds, dates, counts) is `font-mono tabular-nums`.
 - Sentence case for headings and buttons. Uppercase only for short labels such as `MAINBOARD` and `LIVE`.
 - No serif and no italics for emphasis. Highlight a phrase with ink plus a marigold underline (`text-decoration-color: var(--brand-accent)`, thickness 0.14em, offset 0.1em).
 - Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Keep body text under about 65 characters per line.
@@ -127,11 +127,11 @@ These are the site's existing patterns, restyled with the tokens above.
 - **IPO cards (home):** one surface per card. Groups inside a card are split by hairlines or a bordered segmented strip, never by white tiles on a tinted fill. The section heading names the stage.
 - **Live IPO card:** white card with a 1px border, radius 12px and `card-lift`. Contents:
   - company logo and name
-  - GMP, QIB and Total row in mono
+  - QIB and Total subscription row in mono, with the `BidCallPill`
   - allotment odds as one segmented strip (three cells split by hairlines), hidden until subscription numbers exist
   - issue size in the footer
   - no board badge, since the tabs already say Mainboard or SME
-- **Closed IPO card:** a flat `--surface` panel with no border or shadow: one tonal step down from the white open cards, in the same green hue as the page, so it reads as a quieter, settled card without blending in. Hairlines and the outlined button inside use ink at 10–25% so they show on the surface; no white tiles. On allotment day it turns into a white `card-lift` card with a solid ink border. The subscription figure sits top right; then the GMP expected listing with the gain on the minimum retail application ("Per application"), the allotment, demat and listing track between two hairlines, and "Check allotment" as a full pill: solid `--primary` when allotment is today, outlined otherwise.
+- **Closed IPO card:** a flat `--surface` panel with no border or shadow: one tonal step down from the white open cards, in the same green hue as the page, so it reads as a quieter, settled card without blending in. Hairlines and the outlined button inside use ink at 10–25% so they show on the surface; no white tiles. On allotment day it turns into a white `card-lift` card with a solid ink border. The subscription figure sits top right; then the allotment, demat and listing track between two hairlines, and "Check allotment" as a full pill: solid `--primary` when allotment is today, outlined otherwise.
 - **Upcoming row:** list row with the `row-hover` tint, logo, name, open date, price band and score.
 - **Buttons:**
   - Primary is a pill on `--primary` with chalk text, with the trailing arrow in a marigold circle.
@@ -140,9 +140,12 @@ These are the site's existing patterns, restyled with the tokens above.
 - **Chips:** pill, 12px text. The "today" chip is a marigold fill with ink text, and the live chip uses a `pulse-ring` dot.
 - **Empty state:** the shared `EmptyState` component. Dashed border in `--border`, surface icon tile, display title, one-line hint.
 - **Score:** coloured by `getRiskTextColor`. In lists it is `ScorePill`, a mono `tabular-nums` pill with a smaller `/10` on an 11% tint of its own colour. On the analysis page the headline score is a display-700 figure. Shows a muted `–` when there is no analysis.
+- **BidCallPill:** Apply, Avoid or Wait as a 12px pill, always an icon and a word so colour is never the only signal: check in `--score-good`, cross in `--score-bad`, clock in ink, each on an 8% tint of its colour mixed into white, never into transparent (Wait on surface). Colours and icons live in `bid-call-look.ts`. Renders nothing once the IPO lists.
+- **Call panel (analysis page):** the same icon, word and tint at display size, 48 → 72px (40 → 72px in Hindi and Gujarati), on a 12px panel. Under it, in this order: why (the subscription figure), what to do next, then in small muted text what the call covers and the rule's record. No marigold and no promise of a return.
+- **Company checks ("Before you hold it"):** white 18px panel, two columns from md, rows split by hairlines, flags first. A flag is an amber triangle and "Watch", a pass a green check and "Clear". A check without data is left out.
 - **Status tiles (/ipos):** buttons with `aria-pressed`. The active tile is ink with chalk text. 2 columns on phones, 5 from sm.
 - **Open now strip (/ipos):** surface panel, radius 18px, at most 6 cards closing soonest first, plus an "N more in the table below" line.
-- **IPO table (/ipos):** a table from lg, stacked rows below. Columns: company, price band, issue size, GMP / listing, timeline, score.
+- **IPO table (/ipos):** a table from lg, stacked rows below. Columns: company, price band, issue size, our call / listing, timeline, score.
 - **Lifecycle track:** Open, Close, Allot and List as four dots on a line. Done is ink, today marigold, future hollow.
 - **Analysis summary panel:** white 18px panel with the h1, score and verdict, headline figures and key facts.
 
@@ -163,7 +166,7 @@ Motion follows the same rules Apple's interfaces do: things move like physical o
 | `grow-in` | A value filling up to where it belongs; progress toward today | Water filling a channel, a stem growing toward light | Subscription, money and risk-mix bars, the issue timeline's progress line, the reached part of a lifecycle track, the planner's money timeline, the shareholder quota How to apply rail |
 | `bloom` | The verdict opening up | A flower opening from its centre | The score radar |
 | `dot-in` | Each point of a score counted out | Beads catching light one by one | Every 10-dot score scale |
-| `gain-rise` / `gain-sink` (via `gainMotion`) | Optimism or caution, without alarm | Bubbles rise, stones sink | GMP and listing gain figures |
+| `gain-rise` / `gain-sink` (via `gainMotion`) | Optimism or caution, without alarm | Bubbles rise, stones sink | Listing gain figures |
 | `pulse-ring` | "This is happening now" | A ripple where a drop just landed | Live badge, today's step on a lifecycle track or the issue timeline |
 | `glint` | Anticipation: results are out | Sunlight glinting off water | The solid "Check allotment" on allotment day |
 | `underline-grow`, `row-hover` | Where am I pointing | — | Nav, tabs, list rows |

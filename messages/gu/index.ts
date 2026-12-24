@@ -16,8 +16,7 @@ import toolAllotmentStatus from "./tool-ipo-allotment-status.json";
 import toolProfitCalculator from "./tool-ipo-profit-calculator.json";
 import toolLotCalculator from "./tool-ipo-lot-calculator.json";
 import toolAnchorLockInExpiry from "./tool-anchor-lock-in-expiry.json";
-import toolGmpAccuracy from "./tool-gmp-accuracy.json";
 
-const gu: Dictionary = { common, home, ipo, ipos, planner, quota, analysis, blog, about, errors, tools, toolShareholderQuotaEligibility, toolAllotmentChances, toolAllotmentStatus, toolProfitCalculator, toolLotCalculator, toolAnchorLockInExpiry, toolGmpAccuracy };
+const gu: Dictionary = { common, home, ipo, ipos, planner, quota, analysis, blog, about, errors, tools, toolShareholderQuotaEligibility, toolAllotmentChances, toolAllotmentStatus, toolProfitCalculator, toolLotCalculator, toolAnchorLockInExpiry };
 
 export default gu;

@@ -5,7 +5,7 @@
   },
   "titleStart": "About IPO",
   "titleHighlight": "Milega",
-  "intro": "IPO Milega tracks every Indian IPO and turns the filings behind it into something a regular investor can read. You get the prospectus, the financials and the risks, laid out the same way for every issue. We don't give tips or tell you what to buy.",
+  "intro": "IPO Milega tracks every Indian IPO and turns the filings behind it into something a regular investor can read. You get the prospectus, the financials and the risks, laid out the same way for every issue. You also get our Apply, Avoid or Wait call for the listing, with the rule and its record in the open.",
   "whatWeDo": {
     "heading": "What we do",
     "lead": "Four things, done the same way for every issue.",
@@ -28,16 +28,24 @@
       }
     ]
   },
+  "call": {
+    "heading": "How we call Apply, Avoid or Wait",
+    "paragraphs": [
+      "The call is about one thing: bidding for the listing. It comes from total subscription, meaning how many times over the shares on offer have been bid for. At {from}x or more it says Apply. Below that it says Wait until the closing day, since most bids come in then, and Avoid from that day on.",
+      "We tested the rule on {ipos} IPOs that opened from 8 Sep to 17 Dec 2026, using their final subscription. At {from}x or more, {applyIpos} IPOs averaged a listing gain of {applyGain}% and {applyUp}% of them listed up. Below {from}x, {avoidIpos} IPOs averaged {avoidGain}% and {avoidUp}% listed up.",
+      "That is one stretch of just over three months, and a different market could turn out differently. Some Apply IPOs listed down and many Avoid ones listed up. Subscription also moves until bidding closes, so the call can change on the last day.",
+      "In the same test our score had little link to the listing gain, and the red flags in the prospectus had none we could measure. So the score and the \"Before you hold it\" checks describe the company: who gets the money, debt, profit jumps, price against earnings and similar points. Read them if you plan to keep the shares."
+    ]
+  },
   "data": {
     "heading": "Where the data comes from",
-    "body": "IPO details, subscription figures and listing prices come from public filings and exchange disclosures. The analysis is generated from the RHP/DRHP a company files with SEBI. Grey market premium (GMP) is an unofficial estimate from the informal market. Live numbers, subscription and grey market premium especially, move through the day, so treat what you see as the latest reading."
+    "body": "IPO details, subscription figures and listing prices come from public filings and exchange disclosures. The analysis is generated from the RHP/DRHP a company files with SEBI. Live numbers, subscription especially, move through the day, so treat what you see as the latest reading."
   },
   "content": {
     "heading": "How this site's content is made",
     "paragraphs": [
-      "The IPO analyses come from the company's RHP/DRHP. The blog articles come from a fact sheet built from our IPO data, which holds the prospectus figures, exchange data and GMP. The IPO Milega research team reviews the data manually.",
-      "Software also checks every article before it goes live. Each number and date has to match the fact sheet, links can only point to the sources we supply, and the article must end with a Sources section. It also can't call GMP official or call anything guaranteed. If an article fails, the site doesn't publish it automatically.",
-      "GMP is an unofficial grey market figure. NSE and BSE don't publish it, and it doesn't predict the listing price. Nothing on the site is investment advice."
+      "The IPO analyses come from the company's RHP/DRHP. The blog articles come from a fact sheet built from our IPO data, which holds the prospectus figures and exchange data. The IPO Milega research team reviews the data manually.",
+      "Software also checks every article before it goes live. Each number and date has to match the fact sheet, links can only point to the sources we supply, and the article must end with a Sources section. It also can't call anything guaranteed. If an article fails, the site doesn't publish it automatically."
     ]
   },
   "corrections": {
@@ -47,6 +55,6 @@
   },
   "notAdvice": {
     "heading": "A note on what this isn't",
-    "body": "Nothing on IPO Milega is investment advice, and we aren't a registered investment adviser. A score sums up what the filing says. It can't tell you what the stock will do after listing. Read the prospectus, weigh your own position, and speak to a qualified adviser before you apply."
+    "body": "Nothing on IPO Milega is investment advice, and we aren't a registered investment adviser. A score sums up what the filing says, and the Apply, Avoid or Wait call follows one rule about demand. Neither can tell you what the stock will do. Read the prospectus, weigh your own position, and speak to a qualified adviser before you apply."
   }
 }

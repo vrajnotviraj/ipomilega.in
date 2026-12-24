@@ -1,6 +1,6 @@
 # IPO Milega
 
-A read-only web app for tracking Indian IPOs. It shows what's live, upcoming and closed, tracks grey market premium (GMP) over time, and shows a scored analysis and blog posts for each issue.
+A read-only web app for tracking Indian IPOs. It shows what's live, upcoming and closed, calls each open issue Apply, Avoid or Wait for the listing, and shows a scored analysis and blog posts for each one.
 
 It's built on Next.js 15 (App Router), TypeScript, MongoDB and Tailwind CSS. There is no login: every page is public.
 
@@ -8,7 +8,9 @@ It's built on Next.js 15 (App Router), TypeScript, MongoDB and Tailwind CSS. The
 
 - Lists live, upcoming, closed and past IPOs, split by mainboard and SME.
 - Shows each IPO's score on fundamentals, risk, flexibility, performance and timing.
-- Charts GMP history and financials with Recharts.
+- Calls each IPO Apply, Avoid or Wait for the listing, from total subscription (`lib/ipo/bid-call.ts`, which also holds the rule's record on 125 IPOs from one window of just over three months). It is not investment advice.
+- Checks each company for the usual reasons a share disappoints its owners (`lib/ipo/trap-checks.ts`). These describe the company and do not predict the listing.
+- Charts financials with Recharts.
 - Serves published blog posts.
 - Serves every page in English, Hindi (`/hi`) and Gujarati (`/gu`). UI words live in `messages/`; the engine translates analyses and posts once into the `translations` collection.
 

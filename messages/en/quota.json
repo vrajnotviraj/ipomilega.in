@@ -6,9 +6,10 @@
       "other": "Last date to buy {parent} for the {ipo} IPO shareholder quota: {date}. {count} upcoming IPOs with a quota, each with its parent share, stage and record date."
     },
     "descriptionList": {
-      "one": "{count} upcoming IPO has a shareholder quota in {year}: {names}. The parent share to hold, the record date and the last date to buy.",
-      "other": "{count} upcoming IPOs have a shareholder quota in {year}: {names}. The parent share to hold, the record date and the last date to buy for each."
-    }
+      "one": "{count} upcoming IPO has a shareholder quota in {year}: {names}. The parent share to hold, and the record date once set.",
+      "other": "{count} upcoming IPOs have a shareholder quota in {year}: {names}. Parent share to hold, and record dates once set."
+    },
+    "more": "{count} more"
   },
   "summary": {
     "none": "No upcoming IPO has a shareholder quota right now.",
@@ -128,6 +129,10 @@
         "a": "Yes. You can bid up to ₹2 lakh in the shareholder category and also apply as retail or HNI from the same PAN. The two are not counted as multiple bids, so you have a chance in each pool."
       },
       {
+        "q": "Does the shareholder quota improve my chances of allotment?",
+        "a": "It gives you a second bid in a separate pool, not a sure allotment. The less that pool is oversubscribed, the better the odds in it. Demand differs from one IPO to the next, so compare the shareholder and retail figures of the IPOs under Recently listed."
+      },
+      {
         "q": "How do I apply in the shareholder quota?",
         "a": "Apply through your broker or bank as usual and pick the shareholder category as the investor type. Use the demat account that held the parent share on the RHP date, and bid up to ₹2 lakh at cut-off."
       },
@@ -186,6 +191,8 @@
     "oneShareOf": "1 share of {name} on {date}",
     "shareholderQuota": "Shareholder quota",
     "quotaOfIssue": "{percent}% of issue",
+    "shareholderSubscribed": "Shareholder quota subscribed",
+    "retailSubscribed": "Retail subscribed",
     "checkEligible": "Am I eligible?",
     "checkEligibleFor": "Check if you qualify for the {name} shareholder quota"
   },
@@ -213,6 +220,7 @@
     "bidding": "Bidding",
     "notAnnounced": "Not announced",
     "noDates": "Dates not announced yet",
+    "buyAnyDay": "Any day before the RHP is filed. No date set yet.",
     "range": "{open} to {close}"
   }
 }

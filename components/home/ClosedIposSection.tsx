@@ -4,8 +4,9 @@ import { IpoSectionProps, HomePageIpoProps } from '@/types/ipo-with-analysis';
 import { ClosedIpoCard } from '@/components/home/ipo-card/ClosedIpoCard';
 import { SectionHeading } from '@/components/home/SectionHeading';
 import { useBoard } from '@/components/home/BoardContext';
+import { bySubscription } from '@/components/home/by-subscription';
 import { Clock } from 'lucide-react';
-import { getIpoType, gmpOf } from '@/lib/ipo/format';
+import { getIpoType } from '@/lib/ipo/format';
 import { afterCloseSteps, type Step } from '@/components/ipo-shared/lifecycle';
 import { captionText } from '@/components/ipo-shared/LifecycleTrack';
 import { useT } from '@/lib/i18n/client';
@@ -18,10 +19,10 @@ function rankOf(steps: Step[]) {
   return index === -1 ? Infinity : (steps[index].days ?? 0) * 10 + index;
 }
 
-/** Groups IPOs by what happens next ("Lists in 2 days"), soonest first, highest GMP first within a group. */
+/** Groups IPOs by what happens next ("Lists in 2 days"), soonest first, most subscribed first within a group. */
 function groupByNextStep(ipos: HomePageIpoProps[], d: Dictionary) {
   const groups = new Map<string, { rank: number; isToday: boolean; items: HomePageIpoProps[] }>();
-  for (const item of [...ipos].sort((a, b) => gmpOf(b) - gmpOf(a))) {
+  for (const item of [...ipos].sort(bySubscription)) {
     const steps = afterCloseSteps(item.ipo);
     const caption = captionText(steps, d);
     const group = groups.get(caption) ?? { rank: rankOf(steps), isToday: steps.some((step) => step.state === 'today'), items: [] };

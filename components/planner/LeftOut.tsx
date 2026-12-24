@@ -1,9 +1,10 @@
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/locales";
+import { APPLY_FROM } from "@/lib/ipo/bid-call";
 import type { PlannerIpo, SkipReason } from "@/lib/ipo/planner/ipo";
 import { SectionTitle } from "@/components/planner/format";
 
-type Row = { id: string; name: string; reason: SkipReason | "excluded" | "sme" | "elsewhere"; gmpPercent?: number };
+type Row = { id: string; name: string; reason: SkipReason | "excluded" | "sme" | "elsewhere" };
 
 /** IPOs that got no bid, each with the reason. */
 export function LeftOut({ unused, skipped }: { unused: PlannerIpo[]; skipped: Row[] }) {
@@ -18,7 +19,7 @@ export function LeftOut({ unused, skipped }: { unused: PlannerIpo[]; skipped: Ro
         {rows.map((row) => (
           <li key={row.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5 text-sm">
             <span className="font-medium text-foreground">{row.name}</span>
-            <span className="text-muted-foreground">{fill(d.reasons[row.reason], { gmp: row.gmpPercent ?? "" })}</span>
+            <span className="text-muted-foreground">{fill(d.reasons[row.reason], { from: APPLY_FROM })}</span>
           </li>
         ))}
       </ul>

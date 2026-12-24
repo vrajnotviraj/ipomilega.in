@@ -1,4 +1,5 @@
-import { formatTimes, ipoIssueSize, getPriceBand, lastListing, parseEstListingPercent, parseGainValue } from "@/lib/ipo/format";
+import { getBidCall } from "@/lib/ipo/bid-call";
+import { formatTimes, ipoIssueSize, getPriceBand, lastListing, parseListingGain, parseGainValue } from "@/lib/ipo/format";
 import { scoreOf } from "@/lib/ipo/score";
 import type { StepName } from "@/components/ipo-shared/lifecycle";
 import type { Row, Status } from "@/components/ipos/model/types";
@@ -22,9 +23,9 @@ export const statusWordOf = (status: Status, d: Dictionary) =>
 /** True when the IPO has a scored analysis page to open. */
 export const hasAnalysis = (row: Row) => scoreOf(row) > 0 && !!row.ipo?.slug;
 
-/** True once bidding has closed. */
 export const isListed = (row: Row) => row.status === "Listed";
 
+/** True once bidding has closed. */
 export const isPastBidding = (row: Row) => row.status === "Closed" || row.status === "Listed";
 
 /** Price band with a rupee sign, null when unknown. */
@@ -63,11 +64,11 @@ export function subscribedOf(row: Row): string {
   return times !== null && times >= 100 ? `${Math.round(times)}x` : formatTimes(times);
 }
 
-/** Latest GMP gain %. For a listed IPO, the last quote before listing. */
-export const gmpOf = (row: Row) => parseEstListingPercent(row.ipo?.gmp_price_gain);
+/** Our Apply, Avoid or Wait call, null once listed. */
+export const callOf = (row: Row) => (isListed(row) ? null : (getBidCall(row.ipo)?.call ?? null));
 
 /** Gain % on listing day. */
-export const listingGainOf = (row: Row) => parseEstListingPercent(row.ipo?.listing_gain);
+export const listingGainOf = (row: Row) => parseListingGain(row.ipo?.listing_gain);
 
 /** Gain % at the latest close, held since listing. */
 export const heldGainOf = (row: Row) => lastListing(row.ipo).gain;

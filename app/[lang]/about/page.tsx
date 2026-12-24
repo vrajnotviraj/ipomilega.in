@@ -1,8 +1,16 @@
 import { Metadata } from "next";
 import { alternatesFor, openGraphBase } from "@/lib/seo/share";
 import { setLocale, t } from "@/lib/i18n/server";
-import { localePath } from "@/lib/i18n/locales";
+import { fill, localePath } from "@/lib/i18n/locales";
+import { APPLY_FROM, BID_CALL_RECORD } from "@/lib/ipo/bid-call";
 import { ScoreMethodology } from "@/components/home/ScoreMethodology";
+
+const { ipos, apply, avoid } = BID_CALL_RECORD;
+const CALL_FIGURES = {
+  from: APPLY_FROM, ipos,
+  applyIpos: apply.ipos, applyUp: apply.listedUp, applyGain: apply.averageGain,
+  avoidIpos: avoid.ipos, avoidUp: avoid.listedUp, avoidGain: avoid.averageGain,
+};
 
 type Params = { params: Promise<{ lang: string }> };
 
@@ -17,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   };
 }
 
-/** The /about page: what the site does, how scores work, where data comes from, how content is made, corrections and what it isn't. */
+/** The /about page: what the site does, how scores and the Apply, Avoid or Wait call work, where data comes from, how content is made, corrections and what it isn't. */
 export default async function AboutPage({ params }: Params) {
   setLocale((await params).lang);
   const d = t().about;
@@ -47,7 +55,12 @@ export default async function AboutPage({ params }: Params) {
       <ScoreMethodology />
 
       <section className="max-w-3xl py-16">
-        <h2 className="type-h2 mb-4">{d.data.heading}</h2>
+        <h2 className="type-h2 mb-4">{d.call.heading}</h2>
+        {d.call.paragraphs.map((paragraph) => (
+          <p key={paragraph} className="mb-4 max-w-[65ch] text-muted-foreground">{fill(paragraph, CALL_FIGURES)}</p>
+        ))}
+
+        <h2 className="type-h2 mt-12 mb-4">{d.data.heading}</h2>
         <p className="mb-4 max-w-[65ch] text-muted-foreground">{d.data.body}</p>
 
         <h2 id="how-content-is-made" className="type-h2 mt-12 mb-4 scroll-mt-24">{d.content.heading}</h2>

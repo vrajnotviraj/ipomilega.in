@@ -2,6 +2,7 @@
 import { Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { FinancialReport } from "@/types/ipo";
 import { croresOf, periodLabel } from "@/components/analysis/sections/financials/financial-figures";
+import { parseGainValue } from "@/lib/ipo/format";
 import { useT } from "@/lib/i18n/client";
 
 const AXIS_TICK = { fontSize: 12, fill: "var(--muted-foreground)", fontFamily: "var(--font-mono)" };
@@ -9,7 +10,7 @@ const AXIS_TICK = { fontSize: 12, fill: "var(--muted-foreground)", fontFamily: "
 const formatTick = (value: number) => value.toLocaleString("en-IN");
 
 /** Gain green for a profit, loss red for a loss. */
-const profitFill = (value: number) => (value < 0 ? "var(--score-bad)" : "var(--score-good)");
+const profitFill = (value: number | null) => ((value ?? 0) < 0 ? "var(--score-bad)" : "var(--score-good)");
 
 /** Revenue, expense and profit after tax per period, as grouped bars. Profit is coloured by its sign. */
 export default function FinancialBars({ reports }: { reports: FinancialReport[] }) {
@@ -18,7 +19,8 @@ export default function FinancialBars({ reports }: { reports: FinancialReport[] 
     year: periodLabel(report.period_ended || ""),
     revenue: croresOf(report.revenue),
     expense: croresOf(report.expense),
-    profit: croresOf(report.profit_after_tax),
+    // No bar for a missing profit, since zero would read as breaking even.
+    profit: parseGainValue(report.profit_after_tax),
   }));
 
   return (

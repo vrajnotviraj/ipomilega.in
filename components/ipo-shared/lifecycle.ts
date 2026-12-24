@@ -1,5 +1,5 @@
 import type { HomePageIpoProps } from "@/types/ipo-with-analysis";
-import { daysFromToday, formatShortDate } from "@/lib/ipo/format";
+import { daysFromToday, formatShortDate, isPastFivePmIst } from "@/lib/ipo/format";
 
 export type StepName = "Open" | "Close" | "Allot" | "Demat" | "List";
 export type StepState = "done" | "today" | "future";
@@ -34,7 +34,7 @@ export function afterCloseSteps(ipo: HomePageIpoProps["ipo"] | null): Step[] {
   ]);
 }
 
-/** Dated steps in order. Only the last step due today is "today"; earlier ones count as done. */
+/** Dated steps in order. Only the last step due today is "today"; earlier ones count as done, and so does closing once bidding shuts at 5 PM. */
 function stepsOf(raw: [StepName, string | undefined][]): Step[] {
   const days = raw.map(([, date]) => daysFromToday(date));
   const todayIndex = days.lastIndexOf(0);
@@ -43,7 +43,7 @@ function stepsOf(raw: [StepName, string | undefined][]): Step[] {
     name,
     date: formatShortDate(date),
     days: days[index],
-    state: stepState(days[index], index === todayIndex),
+    state: name === "Close" && isPastFivePmIst(date) ? "done" : stepState(days[index], index === todayIndex),
   }));
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartCandlestick, FileSearch, Newspaper, Ticket, TrendingUp, Users, type LucideIcon } from "lucide-react";
+import { ChartCandlestick, FileSearch, Newspaper, Ticket, Users, type LucideIcon } from "lucide-react";
 import { ProgressLink } from "@/components/progress/ProgressLink";
 import { categoryLabel, formatBlogDate, type PostSummary } from "@/lib/blog/format";
 import { useT } from "@/lib/i18n/client";
@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 
 const KIND_ICONS: Record<NonNullable<PostSummary["article_type"]>, LucideIcon> = {
   analysis: FileSearch,
-  gmp: TrendingUp,
   subscription: Users,
   allotment: Ticket,
   listing: ChartCandlestick,

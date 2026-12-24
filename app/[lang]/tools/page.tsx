@@ -5,12 +5,11 @@ import { setLocale, t } from "@/lib/i18n/server";
 import { fill, LANG_TAG, type Locale } from "@/lib/i18n/locales";
 import { dayNumberInIndia, daysFromToday, formatIpoDate, formatRupees, signedPercent } from "@/lib/ipo/format";
 import { dayLabel, lockInExpiries } from "@/lib/ipo/tools/anchor-lock-in-expiry";
-import { gmpRowsOf, summaryOf } from "@/lib/ipo/tools/gmp-accuracy";
 import { hubFigures, nextOpeningOf, openNowAsOf, openNowOf, quotaPreviewOf } from "@/lib/ipo/tools/hub";
 import { getIpoBuckets } from "@/lib/queries/ipos";
 import { getShareholderQuotaIpos } from "@/lib/queries/shareholder-quota";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
-import { CalendarCheck, ListChecks, LockOpen, Calculator, Percent, Receipt, SearchCheck, Target, Wallet, type LucideIcon } from "lucide-react";
+import { CalendarCheck, ListChecks, LockOpen, Calculator, Percent, Receipt, SearchCheck, Wallet, type LucideIcon } from "lucide-react";
 import { TOOL_LINKS, type ToolKey } from "@/components/layout/nav-links";
 import { ProgressLink } from "@/components/progress/ProgressLink";
 import { OpenNow } from "@/components/tools/hub/OpenNow";
@@ -39,17 +38,17 @@ const ICON: Record<ToolKey, LucideIcon> = {
   allotmentChances: Percent,
   allotmentStatus: SearchCheck,
   profitCalculator: Receipt,
-  gmpAccuracy: Target,
   anchorLockInExpiry: LockOpen,
 };
 
-// Before you apply is a 6-column grid from lg: the quota checker wide with the list beside it, then two halves.
+// Before you apply is a 6-column grid from lg: the quota checker wide with the list beside it, then two halves. The last after-closing tool fills its row.
 const SPAN: Partial<Record<ToolKey, string>> = {
   shareholderQuotaEligibility: "sm:col-span-2 lg:col-span-4",
   quotaList: "lg:col-span-2",
   planner: "lg:col-span-3",
   lotCalculator: "sm:col-span-2 lg:col-span-3",
   allotmentChances: "sm:col-span-2 lg:col-span-1",
+  anchorLockInExpiry: "sm:col-span-2",
 };
 
 const GROUP_GRID: Record<Group, string> = {
@@ -58,7 +57,7 @@ const GROUP_GRID: Record<Group, string> = {
   after: "sm:grid-cols-2",
 };
 
-const SOURCES = ["exchanges", "rhp", "sebi", "gmp"] as const;
+const SOURCES = ["exchanges", "rhp", "sebi"] as const;
 
 const H2 = "font-display text-2xl font-bold tracking-[-0.02em] text-balance text-foreground sm:text-[28px]";
 
@@ -100,7 +99,6 @@ function cardFigures(f: Figures, lang: Locale): Record<ToolKey, Template | null>
     allotmentChances: f.chances ? { template: w.chances, values: f.chances } : null,
     allotmentStatus: statusFigure(f, w),
     profitCalculator: f.listing ? { template: w.profit, values: { name: f.listing.name, gain: signedPercent(f.listing.gain) } } : null,
-    gmpAccuracy: f.gmp.hitRate === null ? null : { template: w.gmpAccuracy, values: { rate: f.gmp.hitRate, count: f.gmp.withGmp } },
     anchorLockInExpiry: anchorFigure(f, w, lang),
   };
 }
@@ -151,7 +149,6 @@ async function load() {
     quotaRows: quotaPreviewOf(quota),
     figures: {
       ...hubFigures(buckets, quota),
-      gmp: summaryOf(gmpRowsOf(buckets.past)),
       anchorNext: lockInExpiries(buckets).find((item) => item.endDay >= today) ?? null,
     },
   };
@@ -229,7 +226,7 @@ export default async function ToolsPage({ params }: Params) {
       </div>
 
       {group("before", "mt-12")}
-      {/* From lg the one bidding tool stands beside the four after-closing tools, so no tile stretches across a row alone. */}
+      {/* From lg the one bidding tool stands beside the three after-closing tools, so no tile stretches across a row alone. */}
       <div className="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-4">
         {group("during")}
         {group("after", "lg:col-span-2")}

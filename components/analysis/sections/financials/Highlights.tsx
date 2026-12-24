@@ -1,5 +1,7 @@
+import type { FinancialReport } from "@/types/ipo";
 import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis";
-import { gainColor, gainMotion } from "@/lib/ipo/format";
+import { gainColor, gainMotion, parseGainValue } from "@/lib/ipo/format";
+import { debtToEquity, returnsOnNetWorth, revenueCagr } from "@/lib/ipo/financial-years";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/analysis/primitives";
 import { t } from "@/lib/i18n/server";
@@ -45,27 +47,38 @@ function HighlightTile({ highlight: { label, value, change, isLoss } }: { highli
   );
 }
 
-/** A ratio from the feed, or null when it is missing or a placeholder. */
+/** A ratio from the feed with its unit, or null when it has no digit in it ("-%", "N/A", "null"). */
 function ratioText(value: string | number | null | undefined, unit = ""): string | null {
-  if (value === null || value === undefined) return null;
-  const text = String(value).trim();
-  if (!text || ["n/a", "na", "-", "tba"].includes(text.toLowerCase())) return null;
-  return `${text}${unit}`;
+  const text = String(value ?? "").trim();
+  if (!/\d/.test(text)) return null;
+  return text.includes(unit) ? text : `${text}${unit}`;
+}
+
+const percentText = (value: number | null) => (value === null ? null : `${value.toFixed(1)}%`);
+
+/** The scraped ROCE, unless the scraped return on net worth is far from the full year's: then both cover a part year. */
+function fullYearRoce(valuation: Record<string, string> | undefined, returnOnNetWorth: number | null) {
+  const scraped = parseGainValue(valuation?.return_on_net_worth_ronw);
+  const coversPartYear = scraped !== null && returnOnNetWorth !== null && Math.abs(scraped - returnOnNetWorth) > 3;
+  return coversPartYear ? null : ratioText(valuation?.roce);
 }
 
 /**
- * The analysis ratios, then the listed valuation ratios, as a small mono list. Missing ones are left out,
- * and a valuation ratio the analysis already gives is not repeated.
+ * Ratios as a small mono list, worked out from the full years in the reports where they can be,
+ * else as the source or the analysis gives them. Missing ones are left out, and so is the analysis's own
+ * growth rate when the page shows two or more periods that do not support one.
  */
-export function RatioList({ fundamentals, valuation }: { fundamentals: Fundamentals; valuation?: Record<string, string> }) {
+export function RatioList({ fundamentals, reports, valuation }: { fundamentals: Fundamentals; reports: FinancialReport[]; valuation?: Record<string, string> }) {
   const d = t().analysis.financials;
+  const returns = returnsOnNetWorth(reports);
+  const debt = debtToEquity(reports, valuation?.debt_to_equity_ratio, fundamentals.assets_and_liabilities?.debt_to_equity_ratio);
   const ratios = [
-    { label: d.returnOnEquity, value: ratioText(fundamentals.financial_ratios?.return_on_equity) ?? ratioText(valuation?.roe) },
-    { label: d.debtToEquity, value: ratioText(fundamentals.assets_and_liabilities?.debt_to_equity_ratio) ?? ratioText(valuation?.debt_to_equity_ratio) },
+    { label: d.returnOnEquity, value: percentText(returns.onAverage) ?? ratioText(valuation?.roe, "%") ?? ratioText(fundamentals.financial_ratios?.return_on_equity, "%") },
+    { label: d.debtToEquity, value: ratioText(debt?.toFixed(2)) },
     { label: d.currentRatio, value: ratioText(fundamentals.financial_ratios?.current_ratio) },
-    { label: d.revenueCagr, value: ratioText(fundamentals.revenue_details?.revenue_cagr || null, "%") },
-    { label: "ROCE", value: ratioText(valuation?.roce) },
-    { label: d.returnOnNetWorth, value: ratioText(valuation?.return_on_net_worth_ronw) },
+    { label: d.revenueCagr, value: percentText(revenueCagr(reports)) ?? (reports.length < 2 ? ratioText(fundamentals.revenue_details?.revenue_cagr || null, "%") : null) },
+    { label: "ROCE", value: fullYearRoce(valuation, returns.onClosing) },
+    { label: d.returnOnNetWorth, value: percentText(returns.onClosing) ?? ratioText(valuation?.return_on_net_worth_ronw, "%") },
     { label: d.navPerShare, value: ratioText(valuation?.net_asset_value_nav) },
     { label: d.priceToBook, value: ratioText(valuation?.price_to_book_value) },
   ].filter((ratio) => ratio.value);

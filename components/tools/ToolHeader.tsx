@@ -1,10 +1,10 @@
 import { UpdatedAt } from "@/components/ui/UpdatedAt";
 
 /** A tool page's h1, its one-line lede, and "Updated <time>" when there is a time. `children` sits under them. */
-export function ToolHeader({ title, lede, updatedLabel, updatedAt, children }: {
+export function ToolHeader({ title, lede, updatedLabel = "", updatedAt, children }: {
   title: string;
   lede: string;
-  updatedLabel: string;
+  updatedLabel?: string;
   updatedAt?: string | null;
   children?: React.ReactNode;
 }) {

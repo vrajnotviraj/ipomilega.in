@@ -74,7 +74,7 @@ export default async function BlogPage({ params }: Params) {
     getTranslatedLocales("blog", blog._id),
     getMergedBlogPaths(),
   ]);
-  // A GMP, subscription or listing post redirects to its section on the IPO's analysis page, in the same language.
+  // A post that moved redirects in the same language.
   // An untranslated /hi or /gu analysis page still renders (English text, noindex), so every language redirects.
   if (moved[blog.slug]) permanentRedirect(localePath(lang, moved[blog.slug]));
   const translated = lang !== DEFAULT_LOCALE && locales.includes(lang);

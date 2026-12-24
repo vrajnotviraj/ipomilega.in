@@ -1,8 +1,9 @@
 {
   "meta": {
-    "entityTitle": "{name} IPO GMP Today{gmp}, Price, Dates, Lot Size & Allotment",
-    "quotaTitle": "{name} IPO Shareholder Quota, Record Date, GMP Today & Price",
-    "description": "{name} IPO price band, issue dates, lot size, grey market premium and allotment status.",
+    "entityTitle": "{name} IPO: Apply or Avoid? Price, Dates, Subscription & Allotment",
+    "listedTitle": "{name} IPO: Listing Price, Gain, Subscription & Analysis",
+    "quotaTitle": "{name} IPO Shareholder Quota, Record Date, Price & Dates",
+    "description": "{name} IPO price band, issue dates, lot size, subscription and allotment status.",
     "imageAlt": "{name} IPO analysis on {site}",
     "section": "IPO Analysis",
     "pendingTitle": "{name} IPO analysis in progress",
@@ -13,6 +14,7 @@
     "title": "Analysis in progress",
     "hint": "We're still working through this IPO's prospectus. The analysis shows up here once we've reviewed it."
   },
+  "otherIpos": "Other IPOs",
   "latestOn": "Latest on {name}",
   "lotSize": "Lot size",
   "freshIssue": "Fresh issue",
@@ -42,19 +44,20 @@
     "applying": "Hey, I'm applying to the {name} IPO.",
     "fullAnalysis": "Full analysis → {url}",
     "scored": "Scored {score}/10 from the RHP.",
-    "readFull": "Read the full {name} IPO analysis on {site}.",
-    "descGmp": "{name} IPO GMP today {gmp}",
+    "subscribed": "Subscribed {total}x.",
+    "figures": "{name} IPO: {figures}.",
+    "price": "price {value}",
+    "oneLot": "one lot {value}",
+    "issueSize": "issue size {value}",
     "descBusiness": "What {name} does: {blurb}"
   },
   "summary": {
-    "whatTheyDo": "What they do: ",
+    "whatTheyDo": "What {name} does: ",
     "by": "By",
     "published": "Published",
     "updated": "Updated",
     "opensInNewTab": "(opens in a new tab)",
     "ourScore": "Our score",
-    "gmpNote": "GMP is an unofficial grey market indication.",
-    "gmpUpdated": "GMP updated",
     "shares": "{count} shares",
     "minInvestment": "Min. investment",
     "issueTimeline": "Issue timeline",
@@ -62,15 +65,69 @@
       "total": "Total",
       "totalSoFar": "Total so far",
       "retailOdds": "Retail odds",
-      "onceBidsComeIn": "Once bids come in",
+      "noRetailFigure": "No retail figure",
       "listingGain": "Listing gain",
       "listedAt": "Listed at ₹{price}",
-      "gmp": "GMP (unofficial)",
-      "perShare": "₹{amount} a share",
-      "greyMarketPremium": "Grey market premium",
+      "institutions": "Institutions' part",
+      "freshAndOfs": "Fresh issue and offer for sale",
       "opens": "Opens",
       "closes": "Closes {date}",
       "oneLot": "One lot"
+    }
+  },
+  "bidCall": {
+    "title": "Bid for the listing?",
+    "why": {
+      "strong": "Subscribed {total}x so far. We look for {from}x or more, so demand is strong.",
+      "strongFinal": "Subscribed {total}x in all. We look for {from}x or more, so demand was strong.",
+      "thin": "Subscribed only {total}x by the closing day, under the {from}x we look for.",
+      "thinFinal": "Subscribed only {total}x in all, under the {from}x we look for.",
+      "building": "Subscribed {total}x so far. Most bids come in on the closing day, so it is too early to say.",
+      "noBids": "No bids are in yet, and demand is what decides this call."
+    },
+    "next": {
+      "apply": "If you want in, bid before the cut-off on {date} and approve the UPI mandate.",
+      "avoid": "Skip it if you only want the listing. If demand passes {from}x before bidding ends, this turns to Apply.",
+      "wait": "Check again on the closing day, {date}, before bidding ends.",
+      "closed": "Bidding has closed, so this call is final. If you applied, check the allotment from its date in the timeline below."
+    },
+    "scope": "The score rates the company. This call rates the bid for the listing, so a high score can sit beside Avoid.",
+    "record": "How the rule did on {ipos} IPOs that opened from 8 Sep to 17 Dec 2026: at {from}x or more, {applyUp}% listed up and the group averaged +{applyGain}%. Under {from}x, {avoidUp}% also listed up and the group averaged +{avoidGain}%. Past listings do not promise the next one.",
+    "sme": "SME listings swing harder: 3 of 13 strongly subscribed ones still fell over 5%."
+  },
+  "trapChecks": {
+    "title": "Before you hold it",
+    "scope": "These checks are about owning the company after it lists. They do not predict the listing price.",
+    "status": {
+      "flag": "Watch",
+      "clear": "Clear"
+    },
+    "titles": {
+      "sellerShare": "Who gets the money",
+      "promotersSelling": "Promoters' own shares",
+      "profitJump": "Profit jump before the IPO",
+      "lastYearResult": "Last full year's result",
+      "debt": "Debt",
+      "priceToEarnings": "Price against earnings",
+      "generalPurposes": "Money without a fixed use",
+      "cash_flow_vs_profit": "Cash against profit",
+      "receivables": "Money customers owe",
+      "related_parties": "Deals with related parties",
+      "auditor_remarks": "Auditor's remarks",
+      "pre_ipo_placement": "Shares sold just before the IPO",
+      "promoter_cost": "What promoters paid",
+      "customer_concentration": "Reliance on a few customers",
+      "peer_valuation": "Price against peers"
+    },
+    "findings": {
+      "sellerShare": "{percent}% of the issue goes to selling shareholders, not the company.",
+      "promotersSelling": "Promoters are selling shares in this IPO.",
+      "promotersNotSelling": "Promoters are not selling shares in this IPO.",
+      "profitJump": "Profit after tax went from {from} to {to} in {year}.",
+      "lastYearResult": "Profit after tax was {profit} in {year}.",
+      "debt": "Debt is {ratio} times shareholders' equity.",
+      "priceToEarnings": "The price is {times} times earnings.",
+      "generalPurposes": "{amount}, {percent}% of the issue, is for general corporate purposes."
     }
   },
   "timeline": {
@@ -90,11 +147,6 @@
     "heading": "{name} IPO allotment chances",
     "caption": "Estimated from the current subscription figures. Tap a category to work it out for your application size."
   },
-  "estimatedListing": {
-    "title": "Estimated listing",
-    "noGmp": "Grey market data isn't available for this issue, so the gains estimate uses fundamentals only and ignores listing-day sentiment.",
-    "fromGmp": "Estimated listing from GMP (unofficial)"
-  },
   "subscription": {
     "title": "Subscription by category",
     "total": "total",
@@ -102,11 +154,6 @@
     "updated": "Updated"
   },
   "signals": {
-    "gmpTitle": "{name} IPO GMP today",
-    "gmpLatest": "The latest {name} IPO GMP is {gmp} a share, which puts the expected listing at {listing}.",
-    "gmpLatestNoListing": "The latest {name} IPO GMP is {gmp} a share.",
-    "gmpNone": "No grey market quote for {name} yet.",
-    "gmpHow": "Expected listing is the top of the price band plus the GMP. GMP is an unofficial grey market figure and can swing sharply before listing day.",
     "subscriptionTitle": "{name} IPO subscription status",
     "subscriptionSoFar": "The {name} IPO is subscribed {total} times so far.",
     "subscriptionFinal": "The {name} IPO was subscribed {total} times in all.",
@@ -121,9 +168,7 @@
     "listingPrice": "Listing price",
     "listingGain": "Listing gain",
     "lastClose": "Last close",
-    "sinceListing": "{gain} since listing",
-    "gmpEstimate": "GMP estimate",
-    "vsEstimate": "{diff} vs the estimate"
+    "sinceListing": "{gain} since listing"
   },
   "money": {
     "title": "Where the money goes",
@@ -138,10 +183,8 @@
     "ofsSegment": "Offer for sale: goes to selling shareholders"
   },
   "scoreBreakdown": {
-    "outerRing": "Outer ring: estimated gain",
     "title": "How the score adds up",
-    "note": "The overall score is the average of these five, nudged by QIB demand once bidding closes.",
-    "estimatedGain": "Estimated gain (fundamentals only)",
+    "note": "The overall score is the average of these five, nudged by QIB demand from the closing day.",
     "overall": "OVERALL"
   },
   "strengthsAndConcerns": {
@@ -158,29 +201,6 @@
     "shares": "Shares",
     "amount": "Amount",
     "applicationWords": { "minimum": "Minimum", "maximum": "Maximum", "retail": "Retail", "shareholder": "Shareholder", "employee": "Employee" }
-  },
-  "gmp": {
-    "title": "GMP trend",
-    "unofficialQuotes": "Unofficial grey market quotes",
-    "asOf": ", as of",
-    "istToday": "IST today",
-    "timesInIst": ", times in IST",
-    "chart": "Chart",
-    "table": "Table",
-    "loadFailed": "GMP history couldn't be loaded right now.",
-    "noQuote": "No grey market quote for this issue yet. The trend starts with the first one.",
-    "firstPointNote": "The line builds from here: one point per day, showing that day's latest GMP.",
-    "firstDay": "First day,",
-    "since": "since",
-    "direction": { "up": "Up", "down": "Down", "flat": "Flat" },
-    "noChange": "No change",
-    "noChangeLower": "no change",
-    "liveAt": "live {time}",
-    "estGain": "Est. gain",
-    "tableCaption": "Daily GMP for {company}, newest first",
-    "thisIpo": "this IPO",
-    "date": "Date",
-    "change": "Change"
   },
   "calendar": {
     "add": "Add to calendar",
@@ -258,11 +278,11 @@
     "lots": "How many lots of {name} you can buy",
     "allotment": "Where to check {name} allotment",
     "profit": "What one lot of {name} is worth after tax",
-    "gmpAccuracy": "How often GMP got the listing right",
     "anchor": "{name} anchor lock-in: {lock} ends {date}",
     "quotaHeading": "{name} IPO shareholder quota: record date and last date to buy {parent}",
     "quotaDated": "Last date to buy {parent} for this quota: {date}, before 3:30 PM IST. Shares settle the next trading day, which is the record date.",
     "quotaDatedRecord": "Last date to buy {parent} for this quota: {date}, before 3:30 PM IST. The record date is {record}.",
+    "quotaPast": "The last day to buy {parent} for this quota was {date}. Buying now does not qualify.",
     "quotaNoDate": "There is no record date or last date to buy {parent} yet. It is set when the RHP is filed. Holding one {parent} share before then keeps you covered.",
     "quotaCheck": "Am I eligible? Check {parent}",
     "quotaList": "Upcoming shareholder quota IPOs"

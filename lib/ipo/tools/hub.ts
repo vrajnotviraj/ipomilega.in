@@ -1,8 +1,7 @@
 import type { Ipo } from '@/types/ipo';
 import type { BuyBeforeIpo, QuotaIpo } from '@/lib/ipo/quota';
 import {
-  ALLOTMENT_CATEGORIES, allotmentOddsN, daysFromToday, getAllotmentRatio, getIpoType, getMarketLotRows, gmpGainPerApplication, newestTimestamp,
-  parseEstListingPercent, parseGainValue,
+  ALLOTMENT_CATEGORIES, allotmentOddsN, daysFromToday, getAllotmentRatio, getIpoType, getMarketLotRows, newestTimestamp, parseGainValue,
 } from '@/lib/ipo/format';
 
 type Row = { ipo: Ipo; analysis?: unknown };
@@ -88,13 +87,13 @@ export const openNowOf = (live: Row[], now = new Date()) =>
         closes,
         closesIn: daysFromToday(closes, now),
         sme: getIpoType(ipo) === 'SME',
+        /** Times subscribed in all, null before the first reading. */
+        total: parseGainValue(ipo.total_sr),
         /** Retail times subscribed, null before the first reading. */
         retail: retail.subscription,
         /** The N in "about 1 in N"; null when every retail applicant gets a lot or there is no reading. */
         oddsN: retail.lottery !== null && retail.lottery > 1 ? allotmentOddsN(retail.lottery) : null,
         everyoneGetsALot: retail.lottery !== null && retail.lottery <= 1,
-        gmp: parseEstListingPercent(ipo.gmp_price_gain),
-        gmpGain: gmpGainPerApplication(ipo),
         minBid: parseGainValue(getMarketLotRows(ipo.ipo_market_lot, RETAIL.matchKeyword).min?.amount),
         hasAnalysis: Boolean(row.analysis),
       };

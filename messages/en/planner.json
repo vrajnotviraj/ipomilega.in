@@ -6,14 +6,14 @@
   "hero": {
     "before": "Plan your",
     "highlight": "IPO bids",
-    "lede": "Tell us your money and how many family accounts can bid. We pick the IPOs, the category and the accounts that give the best expected gain, and line up the dates so money freed from one IPO pays for the next."
+    "lede": "Tell us your money and how many family accounts can bid. We pick the IPOs, the category and the accounts that would have gained the most in similar past IPOs, and line up the dates so money freed from one IPO pays for the next."
   },
   "yourPlan": "Your plan",
   "bidCount": { "one": "{count} bid", "other": "{count} bids" },
   "accountCount": { "one": "{count} account", "other": "{count} accounts" },
   "plan": {
     "nothingTitle": "Nothing to plan right now",
-    "nothingHint": "No open or upcoming IPO has dates, a lot size and a positive GMP yet.",
+    "nothingHint": "No open or upcoming IPO has dates, a lot size and enough demand yet.",
     "allOutTitle": "Every IPO is left out",
     "allOutHint": "Switch on SME IPOs, or untick some IPOs under Advanced.",
     "tooLittleTitle": "Not enough for one bid",
@@ -29,8 +29,8 @@
     "accountsHint": "Each with its own PAN, demat and bank, such as a spouse or parent. One PAN bids once per IPO.",
     "planFor": "Plan for",
     "goals": {
-      "gain": { "label": "Most profit", "hint": "Expected listing gain: your odds times the gain at today's GMP." },
-      "allotments": { "label": "Most allotments", "hint": "The most allotments you can expect, from IPOs with a positive GMP." }
+      "gain": { "label": "Most profit", "hint": "Your odds times the typical listing gain of past IPOs with similar demand. Not a forecast." },
+      "allotments": { "label": "Most allotments", "hint": "The most allotments you can expect. IPOs with thin demand are still left out." }
     },
     "quotaHint": "How many of your accounts hold the parent company's shares in demat on the record date. Each can bid up to {amount} in the quota, on top of its retail bid.",
     "parentCompany": "Parent company",
@@ -47,7 +47,7 @@
   },
   "verdict": {
     "place": "Place {bids} across {ipos} from {accounts}. On average that's about",
-    "inGains": "in listing gains, with a",
+    "inGains": "in listing gains if they list like similar past IPOs, with a",
     "allotments": "allotments, with a",
     "chanceOfAny": "chance at least one bid is allotted.",
     "atMost": "At most",
@@ -74,13 +74,14 @@
     "bhniNote": "If you win the draw you get about {allotted} of shares, the S-HNI minimum, while {cost} stays blocked until the refund.",
     "quotaNote": "Quota for {parents} shareholders, in addition to the retail bid. Hold the shares in demat on the record date.",
     "theParentCompany": "the parent company",
-    "atRisk": "This uses money an earlier bid frees. If that bid is allotted, the money stays in shares until listing, so skip this one or add money."
+    "atRisk": "This uses money an earlier bid frees. If that bid is allotted, the money stays in shares until listing, so skip this one or add money.",
+    "similarIpos": "Similar IPOs, median gain"
   },
   "gain": {
     "title": "Where the {amount} comes from",
-    "lede": "Each bid's listing gain at today's GMP, times its chance of allotment. Most lottery bids miss, so the average sits well below the gain if every bid lands.",
+    "lede": "Each bid's gain is the middle listing gain of past IPOs with similar demand, times its chance of allotment. It shows what those IPOs did and is not a forecast. Most lottery bids miss, so the average sits well below the gain if every bid lands.",
     "row": "{gain} if allotted × {chance} chance",
-    "average": "Average you can expect",
+    "average": "Average after allotment odds",
     "ifAll": "If every bid is allotted"
   },
   "days": {
@@ -102,9 +103,9 @@
       "excluded": "You left this out",
       "sme": "SME: switch on SME IPOs to include",
       "noDates": "Dates not announced yet",
-      "noGmp": "No GMP yet",
-      "noGain": "GMP is {gmp}%, no listing gain expected",
-      "noLot": "Lot size not out yet"
+      "noLot": "Lot size not out yet",
+      "thin": "Avoid: under {from}x subscribed on the closing day",
+      "slow": "On course for under {from}x so far. Check again on the closing day"
     }
   },
   "how": {
@@ -114,10 +115,12 @@
       "Retail, S-HNI and shareholder-quota winners are drawn by lottery, one minimum application each, so each account bids the minimum. Your odds are about 1 in the subscription.",
       "B-HNI bids start at about ₹10 lakh, but a lottery winner gets only the S-HNI minimum, about ₹2 lakh of shares, so the gain is counted on that. Odds are 1 in the subscription times that fifth. Under about 5x, everyone is allotted, pro rata.",
       "An account bids in one of retail, S-HNI or B-HNI per IPO. The shareholder quota is extra: tell us how many accounts hold the parent's shares on the record date, and each can bid up to ₹2 lakh there as well.",
-      "On the last day the live subscription is used. Before that it is estimated from the GMP, or the live figure if that's higher. In past IPOs of about ₹300 crore, retail ended near 1.2x the GMP % and S-HNI near 4x; bigger issues draw less, smaller ones more. B-HNI (6x) and the quota (1.2x) are our guesses.",
+      "Listing gains are medians of 125 IPOs that opened from 8 Sep to 17 Dec 2026, grouped by final total subscription: 0% under 5x, 2.3% from 5x to 10x, 13.9% from 10x. Before bids come in we use the median of all of them, 2.2%. Single IPOs landed far above and below these.",
+      "On the closing day the live subscription is used, and an IPO under 5x in all is an Avoid and stays out.",
+      "Before the closing day we estimate the final subscription. In about 88 past IPOs, retail grew about 3.7x from the evening before the close and about 11x from the evening before that; S-HNI grew 7x and 24x and B-HNI 10x and 41x, both from about 42 IPOs. With no bids yet we use the usual final figure: retail 3.1x, S-HNI 9.8x, B-HNI 13x. The shareholder quota follows retail, which is our guess.",
       "Money comes back on the refund date (about T+2) and pays for later IPOs. An allotted bid's money comes back the day after listing, once you sell.",
       "Weekends are skipped, exchange holidays aren't."
     ],
-    "disclaimer": "GMP is unofficial and changes daily. This plan is an estimate and not investment advice. Investments in the securities market are subject to market risks; read the offer document before investing."
+    "disclaimer": "This plan is worked out from past IPOs. It is not a forecast and not investment advice. Investments in the securities market are subject to market risks; read the offer document before investing."
   }
 }

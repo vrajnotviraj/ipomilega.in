@@ -4,12 +4,15 @@ import type { Dictionary } from "@/messages";
 import {
   ALLOTMENT_CATEGORIES,
   allotmentOddsN,
-  getAllotmentRatio,
-  parseEstListingPercent,
+  formatIssueSize,
+  formatPriceBand,
   formatRupees,
-  signedPercent,
+  getAllotmentRatio,
+  getPriceBand,
+  ipoIssueSize,
+  parseGainValue,
 } from "@/lib/ipo/format";
-import { gmpFigure, type ShareFacts } from "@/lib/seo/share";
+import type { ShareFacts } from "@/lib/seo/share";
 
 type SectionKey = "overview" | "timing" | "financials" | "risk" | "performance" | "flexibility";
 type SectionNames = Dictionary["analysis"]["sections"];
@@ -58,17 +61,20 @@ export function getIssueDates(analysis: IpoComprehensiveAnalysis) {
   };
 }
 
+/** The price band as "₹93-99" from the IPO record, which follows revisions, or else the analysis. "Price TBA" or "N/A" without one. */
+export const priceBandText = (analysis: IpoComprehensiveAnalysis, ipo: Ipo) => formatPriceBand(getPriceBand(ipo) ?? analysis.ipo_details?.price_band);
+
 /** Cost of one lot at the cut-off (the last number in the band). */
-export function getMinInvestment(analysis: IpoComprehensiveAnalysis): number | null {
-  const bandNumbers = analysis.ipo_details?.price_band?.replace(/,/g, "").match(/\d+(?:\.\d+)?/g);
+function getMinInvestment(analysis: IpoComprehensiveAnalysis, ipo: Ipo): number | null {
+  const bandNumbers = priceBandText(analysis, ipo).replace(/,/g, "").match(/\d+(?:\.\d+)?/g);
   const cutOffPrice = bandNumbers?.length ? parseFloat(bandNumbers[bandNumbers.length - 1]) : null;
   const lotShares = getLotShares(analysis);
   return cutOffPrice && lotShares ? cutOffPrice * lotShares : null;
 }
 
 /** The cost of one lot as "₹1,49,760", or the N/A word. */
-export const formatMinInvestment = (analysis: IpoComprehensiveAnalysis, na: string) => {
-  const value = getMinInvestment(analysis);
+export const formatMinInvestment = (analysis: IpoComprehensiveAnalysis, ipo: Ipo, na: string) => {
+  const value = getMinInvestment(analysis, ipo);
   return value ? formatRupees(value) : na;
 };
 
@@ -77,20 +83,11 @@ export function getLotShares(analysis: IpoComprehensiveAnalysis): number | undef
   return analysis.ipo_details?.shares || analysis.ipo_details?.lot_size;
 }
 
-/** The estimated listing ("360 (31.25%)") when there is one, and the premium shown in the GMP figure. */
-export function getGmp(analysis: IpoComprehensiveAnalysis, ipo: Ipo) {
-  const raw = ipo.gmp_price_gain || analysis.gmp_price_gain || "";
-  // The scraper writes placeholders like "N/A" or "- (0.00%)"; only a value starting with a price is real.
-  const estimatedListing = /^\d/.test(raw.trim()) ? raw : null;
-
-  const premium = parseFloat(ipo.gmp_ipo_gmp);
-  if (isNaN(premium)) {
-    return { estimatedListing, premium: gmpFigure(estimatedListing) };
-  }
-
-  const percent = parseEstListingPercent(raw);
-  const percentLabel = percent == null ? "" : ` (${signedPercent(percent)})`;
-  return { estimatedListing, premium: `₹${ipo.gmp_ipo_gmp}${percentLabel}` };
+/** The issue size as "₹255 Cr", or as the source writes it when it has no crore amount. Null when unknown. */
+export function getIssueSize(analysis: IpoComprehensiveAnalysis, ipo: Ipo): string | null {
+  const size = ipoIssueSize(ipo) ?? formatIssueSize(analysis.ipo_details?.issue_size);
+  const crores = size?.match(/([\d,]+(?:\.\d+)?)\s*cr/i)?.[1];
+  return crores ? `${formatRupees(Number(crores.replace(/,/g, "")))} Cr` : size;
 }
 
 /** Whether any investor category has allotment odds yet. */
@@ -104,14 +101,15 @@ export function getAboutLine(analysis: IpoComprehensiveAnalysis): string | null 
 }
 
 /**
- * The first sentence of the analysis summary, as the page's one-line verdict.
- * ponytail: splits at ". " before a capital, so "Ltd. Board" cuts early; lib/seo/share has a oneLiner to export if that shows up.
+ * The first sentence of the analysis summary that quotes no figure, as the page's one-line verdict, or null without one.
+ * The figure tiles beside it are computed from the company's reports; the summary's own numbers can differ.
+ * ponytail: splits at ". " before a capital, so "Ltd. Board" cuts early.
  */
 export function getVerdict(analysis: IpoComprehensiveAnalysis): string | null {
   const summary = (analysis.fundamentals?.summary || "").replace(/\s+/g, " ").trim();
-  if (!summary) return null;
-  // A single capital before the period is an initial ("M. K. Sons"), not a sentence end.
-  return summary.split(/(?<=[.!?])(?<!\b[A-Z]\.)\s+(?=[A-Z])/)[0];
+  // A single capital before the period is an initial ("M. K. Sons"), not a sentence end. "।" ends a Hindi sentence.
+  const sentences = summary.split(/(?<=[.!?।])(?<!\b[A-Z]\.)\s+(?=[^\p{Ll}\p{Nd}])/u);
+  return sentences.find((sentence) => sentence && !/\p{Nd}/u.test(sentence)) ?? null;
 }
 
 function firstNumber(value: string): number {
@@ -132,10 +130,15 @@ export function getQuotaSplit(analysis: IpoComprehensiveAnalysis, ipo: Ipo, reta
 /** The facts a Share tap sends, taken from what the page shows. */
 export function getShareFacts(analysis: IpoComprehensiveAnalysis, ipo: Ipo): ShareFacts {
   const { opening, closing } = getIssueDates(analysis);
+  const minInvestment = getMinInvestment(analysis, ipo);
+  const priceBand = priceBandText(analysis, ipo);
   return {
     companyName: analysis.company_name,
     slug: analysis.slug || ipo.slug || "",
-    gmp: getGmp(analysis, ipo).estimatedListing,
+    priceBand: /\d/.test(priceBand) ? priceBand : null,
+    issueSize: getIssueSize(analysis, ipo),
+    minInvestment: minInvestment ? formatRupees(minInvestment) : null,
+    subscribed: parseGainValue(ipo.total_sr),
     opening,
     closing,
     businessModel: analysis.fundamentals?.business_model || analysis.fundamentals?.summary || null,

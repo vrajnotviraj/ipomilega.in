@@ -159,7 +159,7 @@ function ExclusionList({ ipos, excluded, onChange }: { ipos: PlannerIpo[]; exclu
               <span className="min-w-0 flex-1 py-1.5">
                 <span className="block truncate text-sm text-foreground">{ipo.name}</span>
                 <span className="block font-mono text-xs tabular-nums text-muted-foreground">
-                  <span className="text-score-good">GMP +{ipo.gmpPercent}%</span> · {fill(d.closes, { day: formatDay(ipo.closeDay) })}
+                  {fill(d.closes, { day: formatDay(ipo.closeDay) })}
                 </span>
               </span>
             </label>

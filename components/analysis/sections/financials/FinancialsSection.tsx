@@ -1,6 +1,7 @@
 import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis";
 import type { FinancialReport, Ipo } from "@/types/ipo";
 import { formatRupees } from "@/lib/ipo/format";
+import { withoutMisprints } from "@/lib/ipo/financial-years";
 import { t } from "@/lib/i18n/server";
 import { Prose, SectionHeading } from "@/components/analysis/primitives";
 import { FinancialTrendChart } from "@/components/analysis/sections/financials/FinancialTrendChart";
@@ -23,7 +24,7 @@ export function FinancialsSection({ analysis, ipo }: { analysis: IpoComprehensiv
     ...(typeof freshCr === "number" && { fresh_issue: `${formatRupees(freshCr)} Cr` }),
     ...(typeof ofsCr === "number" && { offer_for_sale: `${formatRupees(ofsCr)} Cr` }),
   };
-  const { reports, dated } = sortReports(analysis.financialReport ?? []);
+  const { reports, dated } = sortReports(withoutMisprints(analysis.financialReport ?? []));
   const hasCards = fundamentals.debt || offer;
 
   return (
@@ -31,7 +32,7 @@ export function FinancialsSection({ analysis, ipo }: { analysis: IpoComprehensiv
       <SectionHeading title={d.analysis.sections.financials} score={fundamentals.score ?? 0} />
 
       {reports.length > 0 && <Highlights {...getFinancialHighlights(reports, dated, d)} />}
-      <RatioList fundamentals={fundamentals} valuation={ipo.ipo_valuation} />
+      <RatioList fundamentals={fundamentals} reports={reports} valuation={ipo.ipo_valuation} />
 
       <TrendAndSummary reports={reports} summary={fundamentals.summary} />
 

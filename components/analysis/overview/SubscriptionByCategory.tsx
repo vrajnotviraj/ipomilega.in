@@ -1,5 +1,5 @@
 import type { Ipo } from "@/types/ipo";
-import { parseGainValue } from "@/lib/ipo/format";
+import { isSubscriptionMoving, parseGainValue } from "@/lib/ipo/format";
 import { UpdatedAt } from "@/components/ui/UpdatedAt";
 import { Eyebrow } from "@/components/analysis/primitives";
 import { t } from "@/lib/i18n/server";
@@ -27,7 +27,7 @@ export function SubscriptionByCategory({ ipo }: { ipo: Ipo }) {
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <Eyebrow>{d.subscription.title}</Eyebrow>
         <span className="font-mono text-sm font-medium tabular-nums">
-          {total}x <span className="text-xs font-normal text-muted-foreground">{ipo.subscription_is_provisional ? d.subscription.totalSoFar : d.subscription.total}</span>
+          {total}x <span className="text-xs font-normal text-muted-foreground">{isSubscriptionMoving(ipo) ? d.subscription.totalSoFar : d.subscription.total}</span>
         </span>
       </div>
       <dl className="reveal-stagger space-y-2.5">

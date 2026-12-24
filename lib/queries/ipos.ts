@@ -1,13 +1,15 @@
 import 'server-only';
 import { cache } from 'react';
-import { ObjectId } from 'mongodb';
+import { ObjectId, type Document } from 'mongodb';
 import { cached } from '@/lib/db/cache';
 import { getDb, toPlain } from '@/lib/db/mongo';
 import { Ipo, IpoIssue } from '@/types/ipo';
 import { IpoComprehensiveAnalysis } from '@/types/ipo-comprehensive-analysis';
 import { HomePageIpoProps } from '@/types/ipo-with-analysis';
 import { stripCitations } from '@/lib/queries/citations';
-import { daysFromToday, getIpoType, ipoIssueSize, isPastFivePmIst, parseIpoDate, subscriptionByDay, type SubscriptionDay } from '@/lib/ipo/format';
+import { textWithoutGmp } from '@/lib/without-gmp/documents';
+import { entityModifiedAt } from '@/lib/seo/entity-modified';
+import { daysFromToday, getIpoType, getPriceBand, hasListed, ipoIssueSize, isPastFivePmIst, parseIpoDate, subscriptionByDay, withPlausibleOffer, type SubscriptionDay } from '@/lib/ipo/format';
 import { localize, type Locale } from '@/lib/i18n/locales';
 import { getTranslation } from '@/lib/queries/translations';
 
@@ -22,19 +24,34 @@ const PUBLIC_IPO_FIELDS = [
   'listing_price', 'listing_gain', 'last_price',
   'total_sr', 'qib_sr', 'nii_sr', 'snii_sr', 'bnii_sr', 'rii_sr', 'shareholder_sr', 'subscription_date_range', 'subscription_status',
   'subscription_captured_at', 'subscription_is_provisional', 'retail_allotment_probability',
-  'gmp_current_ipos', 'gmp_price_gain', 'gmp_ipo_gmp', 'gmp_est_listing', 'gmp_trend', 'gmp_price_band', 'gmp_status',
-  'gmp_date', 'gmp_subject', 'gmp_type', 'gmp_updated_at',
   'issue', 'ipo_valuation',
 ] as const;
 // Card and list views skip the long-form fields; the analysis page and the API get them all.
 const CARD_SKIPS: readonly string[] = ['about', 'promoters', 'financial_report', 'issue', 'ipo_valuation'];
 const projectionOf = (fields: readonly string[]) => Object.fromEntries(fields.map((field) => [field, 1]));
-export const PUBLIC_IPO_PROJECTION = projectionOf(PUBLIC_IPO_FIELDS);
-const IPO_CARD_PROJECTION = projectionOf(PUBLIC_IPO_FIELDS.filter((field) => !CARD_SKIPS.includes(field)));
+// Older IPOs have their price band only in gmp_price_band; withPriceBand reads it and drops it.
+export const PUBLIC_IPO_PROJECTION = projectionOf([...PUBLIC_IPO_FIELDS, 'gmp_price_band']);
+const IPO_CARD_PROJECTION = projectionOf([...PUBLIC_IPO_FIELDS.filter((field) => !CARD_SKIPS.includes(field)), 'gmp_price_band']);
 
-/** The engine's `issue` block as plain values: each fact's source and capture time are dropped. */
-export const publicIssue = (issue: Record<string, { value?: unknown } | undefined> | undefined): IpoIssue =>
-  Object.fromEntries(Object.entries(issue ?? {}).map(([key, fact]) => [key, fact?.value])) as IpoIssue;
+/** The IPO with `price_band` filled from the first stored field that has it, as "93-99". */
+function withPriceBand({ gmp_price_band, ...ipo }: Document): Document {
+  return { ...ipo, price_band: getPriceBand(ipo) ?? getPriceBand({ price_band: gmp_price_band }) ?? ipo.price_band };
+}
+
+/** The IPO's `issue` block as plain values, without each fact's source and capture time or an offer for sale that cannot be right. */
+const publicIssue = (ipo: Document): IpoIssue => {
+  const facts = Object.entries<{ value?: unknown } | undefined>(ipo.issue ?? {});
+  return withPlausibleOffer(Object.fromEntries(facts.map(([key, fact]) => [key, fact?.value])) as IpoIssue, ipoIssueSize(ipo as unknown as Ipo));
+};
+
+/** An IPO read with PUBLIC_IPO_PROJECTION, as readers and the API get it. */
+export const publicIpo = (ipo: Document): Document => withPriceBand({ ...ipo, issue: publicIssue(ipo) });
+
+/** The analysis with every year's profit under `profit_after_tax`; some store it as `pat`. */
+const withProfitAfterTax = (analysis: Document): Document => ({
+  ...analysis,
+  financialReport: analysis.financialReport?.map((row: Document) => ({ ...row, profit_after_tax: row.profit_after_tax ?? row.pat })),
+});
 
 // Cards show the overall score (scoreOf), so they need each section's score from the analysis document.
 const ANALYSIS_CARD_PROJECTION = {
@@ -53,13 +70,6 @@ type RawIpo = Ipo & { _id: { toString(): string } };
 const openDateOf = (ipo: RawIpo) => ipo.ipo_dates?.ipo_open_date || ipo.open_date || '';
 const closeDateOf = (ipo: RawIpo) => ipo.ipo_dates?.ipo_close_date || ipo.closing_date || '';
 const timeOf = (date: string) => parseIpoDate(date)?.getTime() ?? 0;
-
-// A recorded listing price counts too, for rows whose listing date is missing.
-const isListed = (ipo: RawIpo) => {
-  if (ipo.listing_price) return true;
-  const toListing = daysFromToday(ipo.ipo_dates?.ipo_listing_date);
-  return toListing !== null && toListing <= 0;
-};
 
 /** Splits IPOs into upcoming, live, closed (not listed yet) and past (listed), each sorted. IPOs without both dates are left out. */
 function bucketIpos(ipoList: RawIpo[]) {
@@ -81,12 +91,12 @@ function bucketIpos(ipoList: RawIpo[]) {
   live.sort((a, b) => timeOf(closeDateOf(a)) - timeOf(closeDateOf(b))); // closing soonest first
   past.sort((a, b) => timeOf(closeDateOf(b)) - timeOf(closeDateOf(a))); // most recently closed first
 
-  const listed = past.filter(isListed);
+  const listed = past.filter(hasListed);
   return {
     upcoming,
     live,
     past: listed,
-    closed: past.filter((ipo) => !isListed(ipo)),
+    closed: past.filter((ipo) => !hasListed(ipo)),
   };
 }
 
@@ -97,7 +107,7 @@ const readCardIpoDocs = cached(async () => {
     db.collection('ipos').find({}, { projection: IPO_CARD_PROJECTION }).toArray(),
     db.collection('ipo_comprehensive_analysis').find({}, { projection: ANALYSIS_CARD_PROJECTION }).toArray(),
   ]);
-  return toPlain({ ipos, analyses });
+  return toPlain({ ipos: ipos.map(withPriceBand), analyses });
 }, 'ipo-card-docs');
 
 /** Buckets the card documents and attaches each IPO's analysis. */
@@ -128,6 +138,20 @@ async function loadIpoBuckets() {
 /** IPO buckets for public pages. `analysis` holds only ANALYSIS_CARD_PROJECTION fields; consumers read just the section scores, via scoreOf. */
 export const getIpoBuckets = cache(loadIpoBuckets);
 
+const NEIGHBOURS = 6;
+
+/** Slug and name of the analysed IPOs that opened closest before and after this one, newest first. */
+export async function getNeighbourIpos(slug: string): Promise<{ slug: string; name: string }[]> {
+  const { upcoming, live, closed, past } = await getIpoBuckets();
+  const ipos = [...upcoming, ...live, ...closed, ...past]
+    .filter(({ ipo, analysis }) => analysis && ipo.slug && ipo.upcoming_ipo_2025)
+    .map(({ ipo }) => ({ slug: ipo.slug!, name: ipo.upcoming_ipo_2025!.replace(/\s+IPO$/i, ''), opened: timeOf(openDateOf(ipo as RawIpo)) }))
+    .sort((a, b) => b.opened - a.opened);
+  const position = ipos.findIndex((ipo) => ipo.slug === slug);
+  const start = Math.max(0, Math.min(position - NEIGHBOURS / 2, ipos.length - NEIGHBOURS - 1));
+  return ipos.slice(start, start + NEIGHBOURS + 1).filter((ipo) => ipo.slug !== slug).slice(0, NEIGHBOURS);
+}
+
 type AnalysisPage = { ipos_analysis: IpoComprehensiveAnalysis; ipo: Ipo };
 
 /** Analysis + its parent IPO for /analysis/[slug], with the analysis text in `lang` where translated. */
@@ -137,19 +161,19 @@ export const getAnalysisBySlug = cache(cached(
 
     const ipo = await db.collection('ipos').findOne({ slug }, { projection: PUBLIC_IPO_PROJECTION });
     if (!ipo) return null;
-    ipo.issue = publicIssue(ipo.issue);
 
     const analysis = await db
       .collection('ipo_comprehensive_analysis')
-      .findOne({ ipo_table_id: ipo._id.toString() });
+      .findOne({ ipo_table_id: ipo._id.toString() }, { projection: { gmp_price_gain: 0 } });
     if (!analysis) return null;
 
-    const plain = toPlain({ analysis, ipo });
+    analysis.updated_at = entityModifiedAt(analysis.updated_at ?? analysis.created_at, ipo as unknown as Ipo);
+    const plain = toPlain({ analysis: withProfitAfterTax(analysis), ipo: publicIpo(ipo) });
     const [translation, ipoTranslation] = await Promise.all([
       getTranslation('analysis', String(plain.analysis._id), lang),
       getTranslation('ipo', String(plain.ipo._id), lang),
     ]);
-    return { ipos_analysis: stripCitations(localize(plain.analysis, translation)), ipo: localize(plain.ipo, ipoTranslation) } as unknown as AnalysisPage;
+    return { ipos_analysis: textWithoutGmp(stripCitations(localize(plain.analysis, translation))), ipo: localize(plain.ipo, ipoTranslation) } as unknown as AnalysisPage;
   },
   'analysis-by-slug'
 ));
@@ -170,14 +194,20 @@ export const getMergedIpoSlug = cache(cached(async (slug: string): Promise<strin
 
 type AnalysisSlug = { _id: string; slug: string; ipo_table_id: string; updated_at?: string };
 
-/** Every analysis id, IPO id and slug with its last edit, for the sitemap and the blogs that moved onto analysis pages. */
+/** Every analysis id, IPO id and slug with when its page last changed, for the sitemap and the blogs that moved onto analysis pages. */
 export const getAnalysisSlugs = cache(cached(async (): Promise<AnalysisSlug[]> => {
   const db = await getDb();
-  const docs = await db
-    .collection('ipo_comprehensive_analysis')
-    .find({ slug: { $nin: [null, ''] } }, { projection: { slug: 1, ipo_table_id: 1, updated_at: 1 } })
-    .toArray();
-  return toPlain(docs) as unknown as AnalysisSlug[];
+  const [docs, ipos] = await Promise.all([
+    db
+      .collection('ipo_comprehensive_analysis')
+      .find({ slug: { $nin: [null, ''] } }, { projection: { slug: 1, ipo_table_id: 1, updated_at: 1, created_at: 1 } })
+      .toArray(),
+    db.collection('ipos').find({}, { projection: { subscription_captured_at: 1, listing_price: 1, 'ipo_dates.ipo_listing_date': 1 } }).toArray(),
+  ]);
+  const ipoById = new Map(ipos.map((ipo) => [String(ipo._id), ipo as unknown as Ipo]));
+  return toPlain(
+    docs.map(({ created_at, ...doc }) => ({ ...doc, updated_at: entityModifiedAt(doc.updated_at ?? created_at, ipoById.get(doc.ipo_table_id)) }))
+  ) as unknown as AnalysisSlug[];
 }, 'analysis-slugs-by-ipo'));
 
 /** The IPO's subscription by IST day, last reading each day, from the engine's snapshots: figures and times only, never the source. */

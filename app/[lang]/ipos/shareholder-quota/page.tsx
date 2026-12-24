@@ -28,7 +28,7 @@ const pageTitle = () => fill(t().quota.meta.title, { year: new Date().getFullYea
 /** The IPOs on the list, then the rule in one line: the page text and the JSON-LD. */
 const listDescription = (ipos: QuotaIpo[], lang: Locale) => `${listSummary(ipos, t(), lang)} ${t().quota.hero.lede}`;
 
-/** The snippet, kept under about 155 characters: the nearest last date to buy when one is set, else the count and three names. */
+/** The snippet: the nearest last date to buy when one is set, else the count, three names and how many more there are. */
 function metaDescription(ipos: QuotaIpo[], buyBefore: BuyBeforeIpo[], lang: Locale) {
   const d = t().quota.meta;
   if (ipos.length === 0) return t().quota.summary.none;
@@ -38,7 +38,9 @@ function metaDescription(ipos: QuotaIpo[], buyBefore: BuyBeforeIpo[], lang: Loca
       parent: shortName(next.parents[0] ?? ""), ipo: shortName(next.name), date: formatIpoDate(next.lastBuyDate, true) ?? "",
     });
   }
-  const names = new Intl.ListFormat(LANG_TAG[lang], { type: "conjunction" }).format(ipos.slice(0, 3).map((ipo) => shortName(ipo.name)));
+  const firstThree = ipos.slice(0, 3).map((ipo) => shortName(ipo.name));
+  const more = ipos.length > 3 ? [fill(d.more, { count: ipos.length - 3 })] : [];
+  const names = new Intl.ListFormat(LANG_TAG[lang], { type: "conjunction" }).format([...firstThree, ...more]);
   return fill(plural(d.descriptionList, ipos.length), { year: new Date().getFullYear(), names });
 }
 

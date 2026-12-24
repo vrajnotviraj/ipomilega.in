@@ -8,7 +8,7 @@ import { categoriesFor, isCertain, oddsFor, oddsText, type ChanceIpo } from "@/l
 import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 
-/** Every open and upcoming IPO with 1 in N and the subscription per category, server-rendered for crawlers. */
+/** Every open, just closed and upcoming IPO with 1 in N and the subscription per category, server-rendered for crawlers. */
 export function ChancesTable({ ipos }: { ipos: ChanceIpo[] }) {
   const { common: c, ipo: words, toolAllotmentChances: d } = t();
   // The shareholder column only when some IPO on the list has a quota.
@@ -21,7 +21,7 @@ export function ChancesTable({ ipos }: { ipos: ChanceIpo[] }) {
       {ipos.length === 0 ? (
         <EmptyState icon={CalendarClock} title={d.table.empty} hint={d.table.emptyHint} />
       ) : (
-        <div className="mt-4 overflow-x-auto rounded-xl border border-border bg-card">
+        <div className="relative mt-4 overflow-x-auto rounded-xl border border-border bg-card">
           <table className="w-full min-w-[560px] text-left text-sm">
             <caption className="px-4 pt-3 text-left text-xs text-pretty text-muted-foreground">{d.table.caption}</caption>
             <thead>
@@ -33,8 +33,8 @@ export function ChancesTable({ ipos }: { ipos: ChanceIpo[] }) {
             </thead>
             <tbody>
               {ipos.map((ipo) => {
-                const live = ipo.stage === "live";
-                const date = formatIpoDate(live ? ipo.closes : ipo.opens);
+                const date = formatIpoDate(ipo.stage === "upcoming" ? ipo.opens : ipo.closes);
+                const dateLine = { live: d.table.closes, closed: d.table.closed, upcoming: d.table.opens }[ipo.stage];
                 return (
                   <tr key={ipo.slug} className="border-b border-border transition-colors duration-200 last:border-0 hover:bg-primary/[0.04]">
                     <th scope="row" className="px-4 py-3 font-normal">
@@ -42,7 +42,7 @@ export function ChancesTable({ ipos }: { ipos: ChanceIpo[] }) {
                         {ipo.hasAnalysis ? <ProgressLink href={`/analysis/${ipo.slug}`} className="underline-grow">{ipo.name}</ProgressLink> : ipo.name}
                       </span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">
-                        {[date && fill(live ? d.table.closes : d.table.opens, { date }), board(ipo.board)].filter(Boolean).join(", ")}
+                        {[date && fill(dateLine, { date }), board(ipo.board)].filter(Boolean).join(", ")}
                       </span>
                     </th>
                     {keys.map((key) => {

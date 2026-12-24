@@ -7,7 +7,7 @@ import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { useBrowserValue } from "@/lib/hooks/useBrowserValue";
 import { fill, localePath } from "@/lib/i18n/locales";
-import { formatIstTimestamp, formatRupees } from "@/lib/ipo/format";
+import { formatRupees } from "@/lib/ipo/format";
 import { parseFields, PROFIT_RULES, profitOf, type ProfitFields, type ProfitRow, type ProfitStage } from "@/lib/ipo/tools/ipo-profit-calculator";
 import { SITE_URL } from "@/lib/seo/share";
 import { TOOL_PATH } from "@/components/layout/nav-links";
@@ -26,10 +26,10 @@ type Fields = ProfitFields & { slug: string | null };
 const fromRow = (row: ProfitRow) => ({ slug: row.slug, issue: String(row.issue), lotShares: String(row.lotShares), lots: row.lots, sell: String(row.sell) });
 const readSearch = () => window.location.search;
 
-/** The starting inputs: the IPO and lots from a copied link (?ipo=<slug>&lots=<n>), else the first row. */
+/** The starting inputs: the IPO and lots from a copied link (?ipo=<slug>&lots=<n>), else the latest listing, whose sell price is real. */
 function startFields(rows: ProfitRow[], search: string | null): Fields {
   const params = new URLSearchParams(search ?? "");
-  const row = rows.find((candidate) => candidate.slug && candidate.slug === params.get("ipo")) ?? rows[0];
+  const row = rows.find((candidate) => candidate.slug && candidate.slug === params.get("ipo")) ?? rows.find((candidate) => candidate.stage === "listed") ?? rows[0];
   const lots = Number(params.get("lots"));
   return {
     ...(row ? fromRow(row) : { slug: null, issue: "", lotShares: "", lots: 1, sell: "" }),
@@ -38,15 +38,7 @@ function startFields(rows: ProfitRow[], search: string | null): Fields {
   };
 }
 
-/** Where the IPO's own sell price came from, for the note under the receipt. */
-function priceNote(row: ProfitRow, words: { listingNote: string; gmpNote: string }) {
-  if (row.source === "listing") return fill(words.listingNote, { price: formatRupees(row.sell) });
-  const date = formatIstTimestamp(row.gmpAt);
-  if (row.gmp === null || !date) return null;
-  return fill(words.gmpNote, { gmp: formatRupees(row.gmp), date });
-}
-
-/** Inputs on the left, the receipt on the right from lg. The server renders the first row, so the default result is in the HTML. */
+/** Inputs on the left, the receipt on the right from lg. The server renders the latest listing, so the default result is in the HTML. */
 export function ProfitCalculator({ rows }: { rows: ProfitRow[] }) {
   const { toolProfitCalculator: d } = useT();
   const f = d.form;
@@ -59,7 +51,9 @@ export function ProfitCalculator({ rows }: { rows: ProfitRow[] }) {
 
   const { invalid, sell, input } = parseFields(fields);
   const result = input && profitOf(input);
-  const sellFromIpo = row !== null && sell === row.sell;
+  const soldAtListing = row?.stage === "listed" && sell === row.sell;
+  const isUnlisted = row !== null && row.stage !== "listed";
+  const priceNote = soldAtListing ? d.receipt.listingNote : isUnlisted ? d.receipt.ownNote : null;
 
   const pick = (slug: string) => {
     const next = rows.find((candidate) => candidate.slug === slug);
@@ -107,7 +101,7 @@ export function ProfitCalculator({ rows }: { rows: ProfitRow[] }) {
 
           <div className="mt-5">
             <NumberField id="pc-sell" label={f.sell} rupee value={fields.sell} invalid={invalid.sell} error={f.invalid} onChange={(sell) => set({ sell })}
-              hint={sellFromIpo ? (row.source === "listing" ? f.sellListing : f.sellGmp) : undefined} />
+              hint={soldAtListing ? f.sellListing : isUnlisted ? f.sellOwn : undefined} />
           </div>
 
           <details className="mt-5 border-t border-border pt-4">
@@ -140,7 +134,7 @@ export function ProfitCalculator({ rows }: { rows: ProfitRow[] }) {
         </form>
 
         <div aria-live="polite" className="rounded-[18px] border border-border bg-card p-5 lg:sticky lg:top-24">
-          <Receipt result={result} lots={fields.lots} longTerm={fields.longTerm} note={sellFromIpo ? priceNote(row, d.receipt) : null} />
+          <Receipt result={result} lots={fields.lots} longTerm={fields.longTerm} note={priceNote && fill(priceNote, { price: formatRupees(sell) })} />
           <CopyLinkButton
             url={shareUrl}
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground press hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

@@ -43,6 +43,16 @@ const nextConfig: NextConfig = {
       // /analysis has no index page, so it redirects to /ipos. Each IPO keeps its page at /analysis/[slug].
       { source: "/analysis", destination: "/ipos", permanent: true },
       { source: "/:lang(hi|gu)/analysis", destination: "/:lang/ipos", permanent: true },
+      // Old addresses of IPOs that now live at /analysis/<slug>.
+      { source: "/analysis/:slug(dove-soft|vishal-nirmiti)-o", destination: "/analysis/:slug", permanent: true },
+      { source: "/analysis/rkfashion-u", destination: "/analysis/rkfashion", permanent: true },
+      { source: "/ipo/:slug(raksan-transformers|vama-wovenfab)-limited", destination: "/analysis/:slug", permanent: true },
+      // The GMP accuracy tool has no replacement, so it goes to the tools hub.
+      { source: "/tools/gmp-accuracy", destination: "/tools", permanent: true },
+      { source: "/:lang(hi|gu)/tools/gmp-accuracy", destination: "/:lang/tools", permanent: true },
+      // Each page has one preview image, in English at the bare path, so crawlers find one image URL per page.
+      { source: "/:lang(en|hi|gu)?/:path*/twitter-image", destination: "/:path*/opengraph-image", permanent: true },
+      { source: "/:lang(hi|gu)/:path*/opengraph-image", destination: "/:path*/opengraph-image", permanent: true },
       // English lives at the bare path; /en is only the internal route name.
       { source: "/en", destination: "/", permanent: true },
       { source: "/en/:path*", destination: "/:path*", permanent: true },
