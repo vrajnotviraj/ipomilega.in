@@ -42,7 +42,7 @@ Each IPO has one entity page and a few articles. Each article owns a different q
 
 Subscription and listing are sections of the entity page (`#subscription`, `#listing`) once the IPO has an analysis document. Their old article URLs redirect permanently to that section (`lib/blog/merge.ts`), lists and sitemaps leave them out, and the engine no longer writes them. Only an IPO with no analysis document gets them as articles.
 
-The site shows no grey market premium (GMP) and does not target GMP searches. Old `-ipo-gmp` articles redirect to the entity page, or to `/ipos` when there is none, and `/tools/gmp-accuracy` redirects to `/tools`.
+The site shows no grey market premium (GMP) figures anywhere. The word appears only in the questions section of each entity page (`components/analysis/questions/`), which answers "<company> IPO GMP" searches by saying we publish no figure and linking to our call or the listing result. It stays out of titles, descriptions, other headings, JSON-LD, sitemaps, articles and every other page, and the section has no FAQPage markup. Old `-ipo-gmp` articles redirect to the entity page, or to `/ipos` when there is none, and `/tools/gmp-accuracy` redirects to `/tools`.
 
 There are no per-day or per-hour pages. A new subscription figure updates the entity page or the existing subscription article.
 

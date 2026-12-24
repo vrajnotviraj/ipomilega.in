@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { TOOL_H2 } from "@/components/tools/styles";
 
-/** A tool's questions, every answer in visible text (no FAQPage markup). */
-export function ToolFaq({ id, title, items, className = "mt-12" }: { id: string; title: string; items: { q: string; a: string }[]; className?: string }) {
+/** A page's questions, every answer in visible text (no FAQPage markup). */
+export function ToolFaq({ id, title, items, className = "mt-12" }: { id: string; title: string; items: { q: string; a: ReactNode }[]; className?: string }) {
   return (
     <section aria-labelledby={id} className={className}>
       <h2 id={id} className={TOOL_H2}>{title}</h2>

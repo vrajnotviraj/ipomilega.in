@@ -74,6 +74,15 @@ export async function SubscriptionDayWise({ ipo, name }: { ipo: Ipo; name: strin
   );
 }
 
+/** The listing price, and the gain when known, in a sentence. Null with no listing price. */
+export function listingSentence(ipo: Ipo, name: string) {
+  const s = t().analysis.signals;
+  const price = parseGainValue(ipo.listing_price);
+  const gain = parseGainValue(String(ipo.listing_gain ?? ""));
+  if (price === null) return null;
+  return gain === null ? fill(s.listedNoGain, { name, price: formatRupees(price) }) : fill(s.listed, { name, price: formatRupees(price), gain: signedPercent(round2(gain)) });
+}
+
 /** Once listed: the listing price and gain in a sentence, then the listing date, price and last close. */
 export function ListingSection({ ipo, name }: { ipo: Ipo; name: string }) {
   const s = t().analysis.signals;
@@ -97,9 +106,7 @@ export function ListingSection({ ipo, name }: { ipo: Ipo; name: string }) {
   return (
     <section id="listing" aria-labelledby="listing-title" className="rounded-xl border border-border bg-card p-4 sm:p-5">
       <h2 id="listing-title" className={SIGNAL_HEADING}>{fill(s.listingTitle, { name })}</h2>
-      <p className="mt-2 max-w-[65ch] text-pretty">
-        {gain === null ? fill(s.listedNoGain, { name, price: formatRupees(price) }) : fill(s.listed, { name, price: formatRupees(price), gain: signedPercent(round2(gain)) })}
-      </p>
+      <p className="mt-2 max-w-[65ch] text-pretty">{listingSentence(ipo, name)}</p>
       <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-4 sm:grid-cols-4">
         {figures.map((figure) => (
           <div key={figure.label}>

@@ -5,8 +5,8 @@ import SiteChrome from "@/components/layout/SiteChrome";
 import { LocaleProvider } from "@/lib/i18n/client";
 import { notFound } from "next/navigation";
 import { isLocale, LANG_TAG } from "@/lib/i18n/locales";
-import { setLocale, t } from "@/lib/i18n/server";
-import { DICTIONARIES, type Dictionary } from "@/messages";
+import { clientDictionary, setLocale, t } from "@/lib/i18n/server";
+import type { Dictionary } from "@/messages";
 import { openGraphBase, SITE_NAME, SITE_URL } from "@/lib/seo/share";
 import { JsonLd, siteJsonLd } from "@/lib/seo/json-ld";
 
@@ -48,7 +48,7 @@ export default async function RootLayout({ children, params }: Params & { childr
   if (!isLocale(lang)) notFound();
   setLocale(lang);
   // Each tool's own copy (toolLotCalculator, ...) ships only on /tools pages, through app/[lang]/tools/layout.tsx; `tools` stays for the Footer.
-  const shared = Object.fromEntries(Object.entries(DICTIONARIES[lang]).filter(([area]) => !/^tool[A-Z]/.test(area))) as Dictionary;
+  const shared = Object.fromEntries(Object.entries(clientDictionary(lang)).filter(([area]) => !/^tool[A-Z]/.test(area))) as Dictionary;
   return (
     <html lang={LANG_TAG[lang]} className={FONT_CLASSES}>
       <body className="min-h-screen">

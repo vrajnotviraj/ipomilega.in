@@ -10,18 +10,24 @@ import { cn } from "@/lib/utils";
 
 type Row = { id: string; status: "flag" | "clear"; title: string; finding: string };
 
-/** "Before you hold it": what each check on the company found, flags first. Checks with nothing to go on are left out. */
-export async function TrapChecks({ analysis, ipo }: { analysis: IpoComprehensiveAnalysis; ipo: Ipo }) {
+/** What each check on the company found. Checks with nothing to go on are left out. */
+export async function checkRowsOf(analysis: IpoComprehensiveAnalysis, ipo: Ipo): Promise<Row[]> {
   const d = t().analysis.trapChecks;
   // The checks match English words, so they read the untranslated documents.
   const english = await getAnalysisBySlug(ipo.slug ?? "", "en");
   const fromFigures = english ? getTrapChecks(english.ipo, english.ipos_analysis) : [];
-  const rows: Row[] = [
+  return [
     ...fromFigures.map((check) => ({ id: check.id, status: check.status, title: d.titles[check.id], finding: fill(d.findings[check.finding], figuresOf(check)) })),
     ...(analysis.trap_checks ?? []).flatMap(({ id, status, finding }) =>
       (status === "flag" || status === "clear") && finding && d.titles[id] ? [{ id, status, title: d.titles[id], finding }] : []
     ),
   ];
+}
+
+/** "Before you hold it": the checks on the company, flags first. */
+export async function TrapChecks({ analysis, ipo }: { analysis: IpoComprehensiveAnalysis; ipo: Ipo }) {
+  const d = t().analysis.trapChecks;
+  const rows = await checkRowsOf(analysis, ipo);
   if (rows.length === 0) return null;
 
   const flagsFirst = [...rows.filter((row) => row.status === "flag"), ...rows.filter((row) => row.status === "clear")];

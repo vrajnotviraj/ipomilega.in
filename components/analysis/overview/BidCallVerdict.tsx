@@ -26,7 +26,7 @@ export function BidCallVerdict({ result, ipo }: { result: BidCallResult; ipo: Ip
           {ipoWords.bidCall[result.call]}
         </span>
       </h2>
-      <p className="mt-4 max-w-[56ch] text-pretty text-base font-medium">{fill(whyOf(result, d.why), { total: result.total ?? "", from: APPLY_FROM })}</p>
+      <p className="mt-4 max-w-[56ch] text-pretty text-base font-medium">{whyOf(result, d.why)}</p>
       <p className="mt-1 max-w-[56ch] text-pretty text-base">{fill(result.final ? d.next.closed : d.next[result.call], { date: closing, from: APPLY_FROM })}</p>
       <div className="mt-4 max-w-[65ch] space-y-1.5 text-pretty text-xs text-muted-foreground">
         <p>{d.scope}</p>
@@ -42,8 +42,7 @@ export function BidCallVerdict({ result, ipo }: { result: BidCallResult; ipo: Ip
 }
 
 /** The sentence for the call's reason, worded as so far or in all for the figures that can still move. */
-function whyOf({ reason, final }: BidCallResult, why: Dictionary["analysis"]["bidCall"]["why"]) {
-  if (final && reason === "strong") return why.strongFinal;
-  if (final && reason === "thin") return why.thinFinal;
-  return why[reason];
+export function whyOf({ reason, final, total }: BidCallResult, why: Dictionary["analysis"]["bidCall"]["why"]) {
+  const template = final && reason === "strong" ? why.strongFinal : final && reason === "thin" ? why.thinFinal : why[reason];
+  return fill(template, { total: total ?? "", from: APPLY_FROM });
 }

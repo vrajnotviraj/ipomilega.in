@@ -95,6 +95,29 @@
     "record": "How the rule did on {ipos} IPOs that opened from 8 Sep to 17 Dec 2026: at {from}x or more, {applyUp}% listed up and the group averaged +{applyGain}%. Under {from}x, {avoidUp}% also listed up and the group averaged +{avoidGain}%. Past listings do not promise the next one.",
     "sme": "SME listings swing harder: 3 of 13 strongly subscribed ones still fell over 5%."
   },
+  "gmpQuestions": {
+    "title": "People ask about {name} IPO",
+    "gmp": {
+      "question": "What is the GMP of {name} IPO?",
+      "answer": "We do not publish a GMP figure for {name} IPO. GMP, or grey market premium, is an unofficial quote from private dealers for how far above the issue price a share trades before listing, and no exchange or regulator reports it.",
+      "next": {
+        "call": "This IPO's own total subscription decides {link}. {why}",
+        "listed": "{listing} See {link} on this page.",
+        "priceAwaited": "The shares have listed, and the listing price goes on this page once we have it. Until then, read {link}.",
+        "noDates": "Our Apply, Avoid or Wait call starts once we have the closing date. Until then, read {link}.",
+        "noFigure": "Bidding has closed and we have no final subscription figure, so there is no call. You can still read {link}."
+      },
+      "links": {
+        "call": "our {call} call",
+        "listed": "the listing details",
+        "analysis": "our analysis of the company"
+      }
+    },
+    "checks": {
+      "question": "What should I check before bidding for {name} IPO?",
+      "answer": "For the listing, check total subscription on the closing day, when most bids come in. If you plan to keep the shares, also read \"{link}\". Those checks look at the company's own figures and do not predict the listing price."
+    }
+  },
   "trapChecks": {
     "title": "Before you hold it",
     "scope": "These checks are about owning the company after it lists. They do not predict the listing price.",

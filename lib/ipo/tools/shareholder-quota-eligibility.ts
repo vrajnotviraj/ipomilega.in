@@ -13,11 +13,11 @@ type Lists = { buyBefore: BuyBeforeIpo[]; approved: QuotaIpo[]; filed: QuotaIpo[
 const STATUS_ORDER: QuotaStatus[] = ['buy', 'tooLate', 'noDate', 'closed', 'listed'];
 const STAGE_ORDER = ['dates', 'approved', 'filed', 'announced']; // QUOTA_STAGES, kept here so this file has no runtime imports
 
-/** A company name for headings, "Jsw Steel Ltd." -> "JSW Steel": the legal suffix dropped, and a short word with no vowel (a scraped acronym) in capitals. */
+/** A company name for headings, "Jsw Steel Ltd." -> "JSW Steel": the legal suffix and a trailing "IPO" dropped, and a short word with no vowel (a scraped acronym) in capitals. */
 export const shortName = (name: string) =>
   name
     .trim()
-    .replace(/[\s,]+(ltd\.?|limited)$/i, '')
+    .replace(/([\s,]+(ltd\.?|limited|ipo))+$/i, '')
     .replace(/\b[a-z]{2,4}\b/gi, (word) => (/[aeiouy]/i.test(word) ? word : word.toUpperCase()));
 
 /** "Coal India Ltd." -> "coal-india", the anchor and the ?parent= value. */
