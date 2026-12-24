@@ -89,5 +89,6 @@
   "company": "Company",
   "checkAllotment": "Check allotment",
   "all": "All",
-  "or": "or"
+  "or": "or",
+  "festive": { "christmas": "Merry Christmas", "newYear": "Happy New Year 2027" }
 }

@@ -11,6 +11,7 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { NAV_LINKS } from "@/components/layout/nav-links";
 import { Footer } from "@/components/layout/Footer";
+import { Festive } from "@/components/festive/Festive";
 import { useT } from "@/lib/i18n/client";
 import { bareSitePath } from "@/lib/i18n/locales";
 
@@ -74,6 +75,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         {d.skipToContent}
       </a>
       <Header pathname={pathname} onOpenMenu={() => setIsMenuOpen(true)} />
+      {!pathname.startsWith("/analysis") && <Festive part="string" />}
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} pathname={pathname} />
       <main id="main">
         {children}

@@ -1,11 +1,12 @@
 import { Walkthrough } from '@/components/home/Walkthrough';
+import { Festive } from '@/components/festive/Festive';
 import { t } from '@/lib/i18n/server';
 
 /** Home opener: the tagline, what the site shows and the tour button. */
 export function Hero() {
   const d = t().home.hero;
   return (
-    <section className="py-6 sm:py-8">
+    <section className="relative py-6 sm:py-8">
       <h1 className="type-hero text-[32px] sm:text-[40px]">
         {d.milega} <span className="highlight">{d.checkFirst}</span>
       </h1>
@@ -13,6 +14,7 @@ export function Hero() {
         {d.lead}
       </p>
       <Walkthrough />
+      <Festive part="window" />
     </section>
   );
 }
