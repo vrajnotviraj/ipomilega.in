@@ -12,6 +12,9 @@ const CALL_FIGURES = {
   avoidIpos: avoid.ipos, avoidUp: avoid.listedUp, avoidGain: avoid.averageGain,
 };
 
+// Without it Next lets the CDN keep the page for a year.
+export const revalidate = 600;
+
 type Params = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
