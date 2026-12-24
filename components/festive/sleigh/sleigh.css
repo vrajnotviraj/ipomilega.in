@@ -1,0 +1,125 @@
+/* The strip Santa flies through, under the site header. */
+.sleigh-lane {
+  position: absolute;
+  z-index: -1;
+  inset: 64px 0 auto;
+  height: 208px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A 40 second lap: 16 seconds to cross, then an empty sky. */
+.sleigh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 380px;
+  overflow: visible;
+  animation: sleigh-cross 40s linear 1s infinite both, sleigh-climb 40s ease-in-out 1s infinite both;
+}
+
+/* One faint crossing. Multiply tints the page without covering text. */
+.sleigh-once {
+  position: fixed;
+  z-index: 10;
+  inset: 160px 0 auto;
+  mix-blend-mode: multiply;
+}
+
+.sleigh-once .sleigh {
+  animation-name: sleigh-cross-faint, sleigh-climb;
+  animation-iteration-count: 1;
+}
+
+/* Faint and small behind the title, then near and clear past it. */
+@keyframes sleigh-cross {
+  from { translate: -100% 0; opacity: 0.2; }
+  16% { opacity: 0.25; }
+  24% { opacity: 0.9; }
+  40%, to { translate: 100vw 0; opacity: 0.9; }
+}
+
+@keyframes sleigh-cross-faint {
+  from { translate: -100% 0; opacity: 0.3; }
+  40%, to { translate: 100vw 0; opacity: 0.3; }
+}
+
+@keyframes sleigh-climb {
+  from { transform: translateY(96px) rotate(-3deg) scale(0.7); }
+  22% { transform: translateY(56px) rotate(-6deg) scale(0.9); }
+  40%, to { transform: translateY(4px) rotate(-2deg); }
+}
+
+/* The sled and the reindeer bob. */
+.sled,
+.deer {
+  animation: sleigh-bob 1.4s ease-in-out infinite alternate;
+}
+
+.deer {
+  animation-duration: 340ms;
+  animation-delay: var(--beat);
+}
+
+@keyframes sleigh-bob {
+  from { transform: translateY(-1.5px) rotate(-1deg); }
+  to { transform: translateY(1.5px) rotate(1deg); }
+}
+
+/* Legs swing from the hip and shins fold at the knee. */
+.hind,
+.fore,
+.shin {
+  animation: 680ms ease-in-out var(--beat) infinite;
+}
+
+.hind {
+  transform-origin: 25px 44px;
+  animation-name: leg-hind;
+}
+
+.fore {
+  transform-origin: 67px 45px;
+  animation-name: leg-fore;
+}
+
+.shin {
+  transform-origin: 25px 61px;
+  animation-name: leg-fold;
+}
+
+.fore .shin {
+  transform-origin: 67px 61px;
+}
+
+.far :is(.hind, .fore, .shin) {
+  animation-delay: calc(var(--beat) - 90ms);
+}
+
+@keyframes leg-hind {
+  from, to { transform: rotate(-42deg); }
+  50% { transform: rotate(48deg); }
+}
+
+@keyframes leg-fore {
+  from, to { transform: rotate(38deg); }
+  50% { transform: rotate(-62deg); }
+}
+
+@keyframes leg-fold {
+  from, 50%, to { transform: rotate(8deg); }
+  25% { transform: rotate(4deg); }
+  75% { transform: rotate(62deg); }
+}
+
+/* The title fills a phone's width, so Santa stays faint all the way. */
+@media (max-width: 767px) {
+  .sleigh {
+    width: 240px;
+    animation-name: sleigh-cross-faint, sleigh-climb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sleigh-lane { display: none; }
+}

@@ -22,7 +22,7 @@ export function AnalysisDetail({ analysis, ipo, articles, otherIpos }: Props) {
   const d = t();
   const name = `${shortName(analysis.company_name)} IPO`;
   return (
-    <div className="min-h-screen bg-background pt-16">
+    <div className="min-h-screen pt-16">
       <StickyHeader
         companyName={analysis.company_name}
         logoUrl={ipo.image_url}

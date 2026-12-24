@@ -1,0 +1,45 @@
+.snow {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: snow-in 1s var(--ease-out);
+}
+
+/* A shade darker than the page, so the flakes show on it. */
+.snow i {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #BCD0C7 50%, transparent);
+  animation: snow-fall linear infinite, snow-sway ease-in-out infinite alternate;
+}
+
+/* New Year: every tenth flake is gold. */
+.snow[data-season="newYear"] i:nth-child(10n + 4) {
+  background: radial-gradient(closest-side, var(--brand-accent) 60%, transparent);
+}
+
+@keyframes snow-in {
+  from { opacity: 0; }
+}
+
+@keyframes snow-fall {
+  80% { opacity: 1; }
+  to { opacity: 0; translate: 0 100vh; }
+}
+
+@keyframes snow-sway {
+  from { transform: translateX(calc(var(--sway) * -1)); }
+  to { transform: translateX(var(--sway)); }
+}
+
+/* Phones show 18 flakes. */
+@media (max-width: 767px) {
+  .snow i:nth-child(n + 19) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}

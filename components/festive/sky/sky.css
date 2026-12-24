@@ -1,0 +1,37 @@
+/* The top colour keeps the menu text at 4.5:1 contrast. */
+.sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 272px;
+  background: linear-gradient(#DFEAE6, #E4ECE7 45%, #EFF3EE 72%, var(--background));
+}
+
+/* The site header matches the sky. */
+body:has(.sky) > header {
+  background: #DFEAE6;
+  border-color: transparent;
+}
+
+/* Where scroll timelines work, the header is clear at the top and solid after 32px of scroll. */
+@supports (animation-timeline: scroll()) {
+  body:has(.sky) > header {
+    background: none;
+  }
+
+  body:has(.sky) > header::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -1px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+    animation: header-solid linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 32px;
+  }
+}
+
+@keyframes header-solid {
+  from { opacity: 0; }
+}

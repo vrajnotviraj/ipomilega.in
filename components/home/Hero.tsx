@@ -1,5 +1,6 @@
 import { Walkthrough } from '@/components/home/Walkthrough';
 import { Festive } from '@/components/festive/Festive';
+import { Sky } from '@/components/festive/sky/Sky';
 import { t } from '@/lib/i18n/server';
 
 /** Home opener: the tagline, what the site shows and the tour button. */
@@ -14,7 +15,8 @@ export function Hero() {
         {d.lead}
       </p>
       <Walkthrough />
-      <Festive />
+      <Sky />
+      <Festive loopSleigh />
     </section>
   );
 }
