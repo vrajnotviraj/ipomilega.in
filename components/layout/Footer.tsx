@@ -5,7 +5,6 @@ import { ProgressLink } from "@/components/progress/ProgressLink";
 import { Disclaimer } from "@/components/ui/Disclaimer";
 import { TOOL_LINKS } from "@/components/layout/nav-links";
 import { useT } from "@/lib/i18n/client";
-import { Festive } from "@/components/festive/Festive";
 
 // The site index: every IPO list view, the tools, then the reading pages. Keys name labels in common.footer, common.nav and tools.cards.
 const FOOTER_GROUPS = [
@@ -36,8 +35,7 @@ export function Footer() {
   const toolNames = Object.fromEntries(Object.entries(tools.cards).map(([key, card]) => [key, card.name])) as Record<keyof typeof tools.cards, string>;
   const label = { ...d.footer, ...toolNames, ipos: d.nav.ipos, tools: d.nav.tools, blogs: d.nav.blogs };
   return (
-    <footer className="app-container relative mt-16">
-      <Festive part="greeting" />
+    <footer className="app-container mt-16">
       <div className="grid gap-8 border-t border-border py-12 sm:grid-cols-3 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-16">
         <div className="space-y-2 sm:col-span-3 lg:col-span-1">
           <Logo size="lg" />

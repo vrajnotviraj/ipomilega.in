@@ -90,5 +90,5 @@
   "checkAllotment": "Check allotment",
   "all": "All",
   "or": "or",
-  "festive": { "christmas": "Merry Christmas", "newYear": "Happy New Year 2027" }
+  "festive": { "christmas": "Merry Christmas", "newYear": "Happy New Year", "stopSnow": "Stop the snow", "startSnow": "Start the snow" }
 }

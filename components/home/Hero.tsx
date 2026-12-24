@@ -6,7 +6,7 @@ import { t } from '@/lib/i18n/server';
 export function Hero() {
   const d = t().home.hero;
   return (
-    <section className="relative py-6 sm:py-8">
+    <section className="py-6 sm:py-8">
       <h1 className="type-hero text-[32px] sm:text-[40px]">
         {d.milega} <span className="highlight">{d.checkFirst}</span>
       </h1>
@@ -14,7 +14,7 @@ export function Hero() {
         {d.lead}
       </p>
       <Walkthrough />
-      <Festive part="window" />
+      <Festive />
     </section>
   );
 }
