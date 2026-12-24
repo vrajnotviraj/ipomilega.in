@@ -21,8 +21,20 @@ export const alternatesFor = (lang: Locale, path: string, locales: readonly Loca
   languages: languageAlternates(path, SITE_URL, locales),
 });
 
-/** Keeps the layout's " | IPO Milega" suffix only while the whole title fits Google's ~60 characters; otherwise the suffix would push the page's own words off the end. */
-export const titleFor = (title: string) => (title.length + " | IPO Milega".length > 60 ? { absolute: title } : title);
+/** Bing warns on a title over 70 characters, so a longer one drops "Limited", then its last comma or colon part, until it fits. */
+export const fitTitle = (title: string, max = 70): string => {
+  if (title.length <= max) return title;
+  const named = title.replace(/ (Limited|Ltd\.?)(?= )/, "");
+  if (named !== title) return fitTitle(named, max);
+  const cut = Math.max(title.lastIndexOf(", "), title.lastIndexOf(": "));
+  return cut < 0 ? title : fitTitle(title.slice(0, cut), max);
+};
+
+/** Fits the title, and keeps the layout's " | IPO Milega" suffix only while the whole title fits Google's ~60 characters; otherwise the suffix would push the page's own words off the end. */
+export const titleFor = (title: string) => {
+  const fitted = fitTitle(title);
+  return fitted.length + " | IPO Milega".length > 60 ? { absolute: fitted } : fitted;
+};
 
 /** A /tools page's metadata: title, description, canonical with hreflang, and Open Graph. */
 export const toolMetadata = (lang: Locale, path: string, title: string, description: string): Metadata => ({

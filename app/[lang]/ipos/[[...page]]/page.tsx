@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { alternatesFor, openGraphBase } from "@/lib/seo/share";
+import { alternatesFor, fitTitle, openGraphBase, titleFor } from "@/lib/seo/share";
 import { setLocale, t } from "@/lib/i18n/server";
 import { fill, localePath } from "@/lib/i18n/locales";
 import { getIpoBuckets } from "@/lib/queries/ipos";
@@ -24,10 +24,11 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   const lang = setLocale((await props.params).lang);
   const page = (await pageOf(props)) ?? 1;
   const meta = t().ipos.meta;
-  const title = page > 1 ? fill(meta.pagedTitle, { title: meta.title, page }) : meta.title;
+  // A later page shortens the list's title first, so the page number survives the 70-character fit.
+  const title = page > 1 ? fill(meta.pagedTitle, { title: fitTitle(meta.title, 60), page }) : meta.title;
   const url = ipoPagePath(page);
   return {
-    title,
+    title: titleFor(title),
     description: meta.description,
     alternates: alternatesFor(lang, url),
     openGraph: { ...openGraphBase(lang), title, description: meta.description, url: localePath(lang, url) },
