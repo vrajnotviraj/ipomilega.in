@@ -11,6 +11,7 @@ It's built on Next.js 15 (App Router), TypeScript, MongoDB and Tailwind CSS. The
 - Calls each IPO Apply, Avoid or Wait for the listing, from total subscription (`lib/ipo/bid-call.ts`, which also holds the rule's record on 345 IPOs that opened in 2026). It is not investment advice.
 - Gives SME IPOs an early read while the call is still Wait, from anchor investors, lead managers, company value and share sold (`lib/ipo/early-read.ts`). It shows how similar past IPOs did on listing day.
 - Checks each company for the usual reasons a share disappoints its owners (`lib/ipo/trap-checks.ts`). These describe the company and do not predict the listing.
+- Shows what each prospectus states as plain facts with page numbers (`lib/ipo/prospectus-facts.ts`). They do not feed the call or the score.
 - Charts financials with Recharts.
 - Serves published blog posts.
 - Serves every page in English, Hindi (`/hi`) and Gujarati (`/gu`). UI words live in `messages/`; the engine translates analyses and posts once into the `translations` collection.

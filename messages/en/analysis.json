@@ -218,6 +218,246 @@
       "generalPurposes": "{amount}, {percent}% of the issue, is for general corporate purposes."
     }
   },
+  "prospectus": {
+    "title": "What the prospectus says",
+    "intro": "Our system searched the {pages}-page prospectus for answers to {questions} set questions. It can misread, so each answer shows its page in the PDF for you to check.",
+    "counts": {
+      "look": {
+        "one": "{count} point to look at",
+        "other": "{count} points to look at"
+      },
+      "clear": "{count} clear",
+      "note": "{count} good to know",
+      "missing": "{count} unclear"
+    },
+    "strip": "Where the facts sit in the prospectus. Taller marks are points to look at.",
+    "page": "p. {page}",
+    "lookFirst": "Look at these first",
+    "lookNone": "Nothing we checked stood out as a point to look at. That alone does not make it a good IPO.",
+    "more": {
+      "one": "{count} more point to look at",
+      "other": "{count} more points to look at"
+    },
+    "rest": "The rest, by topic",
+    "groups": {
+      "people": "People and promoters",
+      "accounts": "The accounts",
+      "money": "The money and the price",
+      "business": "What the business depends on",
+      "legal": "Cases, licences and dues"
+    },
+    "tones": {
+      "clear": "Clear",
+      "note": "Good to know"
+    },
+    "missing": "Questions without a clear answer: {count}. We do not count these as clear.",
+    "limits": "These facts do not change our call or score. In our tests they did not predict listing gains or one-year returns, so we make no long-term call. Use them for your own judgement.",
+    "facts": {
+      "criminal_case_people": {
+        "yes": "At least one pending criminal case is linked to a promoter or director.",
+        "no": "No pending criminal case is listed against a promoter or director.",
+        "why": "A case is an accusation, not a verdict, and it can be against another company where they are a director. Read what it is about."
+      },
+      "criminal_case_company": {
+        "yes": "The company or a subsidiary faces at least one pending criminal case.",
+        "no": "No pending criminal case is listed against the company or a subsidiary.",
+        "why": "This can be as small as a bounced-cheque complaint or as serious as fraud, so read what the case is about."
+      },
+      "sebi_action_promoter": {
+        "yes": "SEBI or a stock exchange acted against a promoter in the last five financial years.",
+        "no": "No action by SEBI or a stock exchange against a promoter is listed for the last five financial years.",
+        "why": "SEBI is the market regulator. A past order or penalty shows whether a promoter has broken market rules before."
+      },
+      "audit_qualified": {
+        "yes": "An auditor did not give the accounts a clean opinion for at least one year.",
+        "no": "Auditors gave a clean opinion on the accounts for the reported years.",
+        "why": "Auditors check the accounts. When they hold back a clean opinion, some of the numbers may not be reliable."
+      },
+      "loan_payment_missed": {
+        "yes": "The company missed or delayed a loan payment in the last three years.",
+        "no": "No missed or late loan payment is reported for the last three years.",
+        "why": "Missing a payment to a lender can be an early sign of money trouble."
+      },
+      "negative_net_worth": {
+        "yes": "The company owed more than it owned at the end of at least one of the last three years.",
+        "no": "The company owned more than it owed at the end of each of the last three years.",
+        "why": "When a company owes more than it owns, it is usually because past losses used up the owners' money."
+      },
+      "negative_operating_cash": {
+        "yes": "Day-to-day business used up more cash than it brought in, in at least two of the last three years.",
+        "no": "Day-to-day business brought in more cash than it used in most of the last three years.",
+        "why": "A company can report a profit while its cash runs out. Cash is what pays salaries, suppliers and loans."
+      },
+      "promoter_selling": {
+        "yes": "Promoters are selling some of their own shares in this IPO.",
+        "no": "Promoters are not selling their own shares in this IPO.",
+        "why": "Promoters are the people who control the company. Money from shares they sell goes to them, not to the business."
+      },
+      "promoter_pledge": {
+        "yes": "A promoter has pledged some of the company's shares.",
+        "no": "No promoter is shown to have pledged the company's shares.",
+        "why": "Pledged shares are security for a loan. If the loan goes bad, the lender can sell them, which can push the price down."
+      },
+      "proceeds_to_related": {
+        "yes": "Some of the new money will go to a promoter, a director or a company connected to them.",
+        "no": "None of the new money is marked for promoters, directors or companies connected to them.",
+        "why": "When a company pays people close to it, check that the price is fair and the reason is clear."
+      },
+      "main_use": {
+        "no_fresh_issue": "All the IPO money goes to shareholders who are selling. The company gets none.",
+        "general_purposes": "The largest part of the new money is for general company purposes, with no exact use named.",
+        "new_capacity": "The largest part of the new money is to build or expand a plant, store, office or project.",
+        "working_capital": "The largest part of the new money is for day-to-day running, such as stock and supplier payments.",
+        "bank_guarantees": "The largest part of the new money is for deposits that banks ask for before they guarantee its contracts.",
+        "repay_debt": "The largest part of the new money will repay loans.",
+        "buy_business": "The largest part of the new money is to buy another business or a stake in one.",
+        "other": "The largest part of the new money is for another named purpose. The page says which.",
+        "why": "This tells you what your money would be used for, and whether the company gets any of it."
+      },
+      "unidentified_acquisition": {
+        "yes": "Part of the new money is to buy another business that has not been chosen yet.",
+        "no": "None of the new money is set aside to buy a business that has not been chosen yet.",
+        "why": "You cannot judge the price or quality of a business nobody has named."
+      },
+      "operating_licence_missing": {
+        "yes": "A licence the business needs today has expired or has not come through yet.",
+        "no": "No licence the business needs today is shown as expired or still awaited.",
+        "why": "Working without a required licence can bring a fine, or stop work at a site."
+      },
+      "top_customer": {
+        "over_25_percent": "One customer brought in more than a quarter of sales.",
+        "10_to_25_percent": "The biggest customer brought in between a tenth and a quarter of sales.",
+        "under_10_percent": "The biggest customer brought in less than a tenth of sales.",
+        "why": "If one big customer leaves, sales can fall sharply."
+      },
+      "top_ten_customers": {
+        "over_70_percent": "Ten customers together brought in more than ₹70 of every ₹100 of sales.",
+        "40_to_70_percent": "Ten customers together brought in ₹40 to ₹70 of every ₹100 of sales.",
+        "under_40_percent": "The ten biggest customers together brought in less than ₹40 of every ₹100 of sales.",
+        "why": "The fewer customers a company leans on, the more each one matters."
+      },
+      "supplier_over_25": {
+        "yes": "One supplier provided more than a quarter of what the company bought.",
+        "no": "No single supplier provided more than a quarter of what the company bought.",
+        "why": "If a main supplier stops or raises prices, work can slow down until another is found."
+      },
+      "single_site": {
+        "yes": "The main business runs from a single location.",
+        "no": "The main business does not depend on a single location.",
+        "why": "When all the work is in one place, a fire, a flood or a local problem can stop everything."
+      },
+      "low_capacity_use": {
+        "yes": "The main plant made less than 60 of every 100 units it could have made.",
+        "no": "The main plant made at least 60 of every 100 units it could have made.",
+        "why": "Idle machines still cost money. If the IPO money is for a new plant, ask why the old one is not full."
+      },
+      "loans_to_related_parties": {
+        "yes": "A promoter, director or connected company still owed the company a loan at the end of the latest full year.",
+        "no": "No promoter, director or connected company owed the company a loan at the end of the latest full year.",
+        "why": "Money lent to insiders is not working for the business, and it may be slow to come back."
+      },
+      "auditor_left_early": {
+        "yes": "An auditor left before finishing the full term in the last three years.",
+        "no": "No auditor left before finishing the full term in the last three years.",
+        "why": "About half of the prospectuses we have read report an early exit. The reason given is what matters."
+      },
+      "audit_emphasis": {
+        "yes": "An auditor drew special attention to something in the accounts.",
+        "no": "Auditors did not single out anything in the accounts for special attention.",
+        "why": "The accounts can still be fair. The auditor wants readers to notice this point, so read it on the page."
+      },
+      "one_off_gain": {
+        "yes": "One-time gains made up more than a tenth of the latest full year's profit before tax.",
+        "no": "One-time gains were not a big part of the latest full year's profit.",
+        "why": "A one-time gain, such as selling a property, may not come again, so that part of the profit may not repeat."
+      },
+      "cheap_shares_last_year": {
+        "yes": "In the past year the company issued shares at a price that is, or may be, below the IPO price.",
+        "no": "No shares issued below the IPO price are listed for the past year, leaving out bonus shares.",
+        "why": "Someone may have paid less than you would, not long ago. The page says who got the shares and at what price."
+      },
+      "promoter_experience": {
+        "yes": "At least one promoter has ten or more years of experience in this industry.",
+        "no": "No promoter is shown with ten or more years of experience in this industry.",
+        "why": "Promoters usually run the company, so it helps to know how long they have done this work."
+      },
+      "investor_selling": {
+        "yes": "A shareholder who is not a promoter is selling shares in this IPO.",
+        "no": "No outside shareholder is selling shares in this IPO.",
+        "why": "Early investors often use an IPO to cash out. That money goes to them, not to the company."
+      },
+      "promoter_same_business": {
+        "yes": "A business linked to the promoters works in the same or a similar line.",
+        "no": "No business linked to the promoters is shown in the same line.",
+        "why": "Two such businesses can end up chasing the same customers. More than half of the prospectuses we have read report one."
+      },
+      "group_company_loss": {
+        "yes": "A subsidiary or connected company made a loss in at least one of the last three years.",
+        "no": "No subsidiary or connected company is shown with a loss in the last three years.",
+        "why": "The company may have to support a connected business that keeps losing money."
+      },
+      "volume_growth": {
+        "yes": "Sales grew in the latest full year because the company sold more or served more customers.",
+        "no": "The prospectus does not say that selling more, or serving more customers, raised sales in the latest full year.",
+        "why": "Selling more points to real demand. Growth from higher prices alone may not last."
+      },
+      "related_party_sales": {
+        "yes": "The company sold goods or services to a connected person or company in the latest full year.",
+        "no": "No sales to connected people or companies are shown for the latest full year.",
+        "why": "Sales to insiders may not be at market prices, so they say less about real demand."
+      },
+      "restatement_raised_profit": {
+        "yes": "Profit for at least one past year went up when the accounts were redone for the IPO.",
+        "no": "Redoing the accounts for the IPO did not raise profit in any past year.",
+        "why": "Accounts are redone to one standard before an IPO, so small changes are normal. A big jump needs a reason."
+      },
+      "contingent_liabilities_reported": {
+        "yes": "The accounts list possible future bills, such as tax claims or guarantees.",
+        "no": "The accounts list no possible future bills, such as tax claims or guarantees.",
+        "why": "These are not counted as debt, because they may never fall due. Compare their size with a year's profit."
+      },
+      "debt_repayment_planned": {
+        "yes": "The company plans to repay loans with part of the new money.",
+        "no": "Repaying loans is not a named use of the new money.",
+        "why": "Less debt means less interest to pay. Money used this way does not go into growth."
+      },
+      "capex_orders_pending": {
+        "yes": "Some machines or building work the new money will pay for have not been ordered yet.",
+        "no": "No machines or building work for the new money are shown as still to be ordered.",
+        "why": "Until orders are placed, the cost and the finish date can still change."
+      },
+      "monitoring_agency": {
+        "yes": "An outside rating agency will track how the new money is spent.",
+        "no": "No outside agency is named to track how the new money is spent.",
+        "why": "An outside check makes it harder to use the money for something else. Smaller issues do not always need one."
+      },
+      "listed_peer_named": {
+        "yes": "The prospectus compares the company with at least one listed company.",
+        "no": "The prospectus names no listed company to compare it with.",
+        "why": "A similar listed company gives you a price to hold the IPO price against."
+      },
+      "recent_share_deal_cost": {
+        "yes": "Shares were issued or sold in the last 18 months, and the prospectus gives the price paid.",
+        "no": "The prospectus gives no price for shares issued or sold in the last 18 months.",
+        "why": "What others paid recently is a useful number to hold against the IPO price."
+      },
+      "convertibles_outstanding": {
+        "yes": "Some staff options or other rights can still turn into new shares.",
+        "no": "No staff options or other rights are waiting to turn into new shares.",
+        "why": "New shares make each existing share a smaller slice of the company."
+      },
+      "sourced_top_five": {
+        "yes": "An outside report ranks the company among the five largest in its market.",
+        "no": "No outside report is quoted that ranks the company among the five largest in its market.",
+        "why": "Check which market the report means. A narrow one is easier to lead."
+      },
+      "statutory_dues_late": {
+        "yes": "Some tax or staff dues, such as GST or provident fund, were paid or filed late in the last three years.",
+        "no": "No late tax or staff dues are shown for the last three years.",
+        "why": "Most prospectuses we have read report some delay. Long or repeated ones can mean cash is tight."
+      }
+    }
+  },
   "timeline": {
     "unavailable": "Timeline will be available once opening and listing dates are confirmed.",
     "open": "Open",

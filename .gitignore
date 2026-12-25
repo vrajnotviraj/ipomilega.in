@@ -76,3 +76,6 @@ skills-lock.json
 
 # Hallmark design runs (screenshots, before/after records)
 .hallmark/
+
+# private research notes
+LEARNINGS.md

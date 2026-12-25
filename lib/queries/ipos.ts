@@ -10,6 +10,7 @@ import { stripCitations } from '@/lib/queries/citations';
 import { textWithoutGmp } from '@/lib/without-gmp/documents';
 import { entityModifiedAt } from '@/lib/seo/entity-modified';
 import { daysFromToday, getIpoType, getPriceBand, hasListed, ipoIssueSize, isPastFivePmIst, parseIpoDate, subscriptionByDay, withPlausibleOffer, type SubscriptionDay } from '@/lib/ipo/format';
+import { readProspectus } from '@/lib/ipo/prospectus-facts';
 import { localize, type Locale } from '@/lib/i18n/locales';
 import { getTranslation } from '@/lib/queries/translations';
 
@@ -27,6 +28,7 @@ const PUBLIC_IPO_FIELDS = [
   'issue', 'ipo_valuation',
   'early_read_inputs.board', 'early_read_inputs.anchor_state', 'early_read_inputs.lm_n', 'early_read_inputs.lm_wins',
   'early_read_inputs.market_cap_cr', 'early_read_inputs.float_pct',
+  'prospectus_facts.pages', 'prospectus_facts.answers.name', 'prospectus_facts.answers.answer', 'prospectus_facts.answers.page',
 ] as const;
 // Card and list views skip the long-form fields; the analysis page and the API get them all.
 const CARD_SKIPS: readonly string[] = ['about', 'promoters', 'financial_report', 'issue', 'ipo_valuation'];
@@ -48,6 +50,9 @@ const publicIssue = (ipo: Document): IpoIssue => {
 
 /** An IPO read with PUBLIC_IPO_PROJECTION, as readers and the API get it. */
 export const publicIpo = (ipo: Document): Document => withPriceBand({ ...ipo, issue: publicIssue(ipo) });
+
+/** A card's IPO with only the number of points to look at, so the cached card list does not hold every prospectus answer. */
+const withProspectusPoints = ({ prospectus_facts, ...ipo }: Document): Document => ({ ...ipo, prospectus_points: readProspectus(prospectus_facts)?.counts.look });
 
 /** The analysis with every year's profit under `profit_after_tax`; some store it as `pat`. */
 const withProfitAfterTax = (analysis: Document): Document => ({
@@ -109,7 +114,7 @@ const readCardIpoDocs = cached(async () => {
     db.collection('ipos').find({}, { projection: IPO_CARD_PROJECTION }).toArray(),
     db.collection('ipo_comprehensive_analysis').find({}, { projection: ANALYSIS_CARD_PROJECTION }).toArray(),
   ]);
-  return toPlain({ ipos: ipos.map(withPriceBand), analyses });
+  return toPlain({ ipos: ipos.map((ipo) => withProspectusPoints(withPriceBand(ipo))), analyses });
 }, 'ipo-card-docs');
 
 /** Buckets the card documents and attaches each IPO's analysis. */

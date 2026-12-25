@@ -4,6 +4,7 @@ import { getUseOfProceeds, parseGainValue } from "@/lib/ipo/format";
 import { t } from "@/lib/i18n/server";
 import { AllotmentOddsTiles } from "@/components/ipo-shared/AllotmentOddsTiles";
 import { getQuotaSplit, hasAllotmentOdds, nonBlank } from "@/components/analysis/analysis-facts";
+import { ProspectusPanel } from "@/components/analysis/overview/prospectus/ProspectusPanel";
 import { ScoreBreakdown } from "@/components/analysis/overview/ScoreBreakdown";
 import { StrengthsAndConcerns } from "@/components/analysis/overview/StrengthsAndConcerns";
 import { SubscriptionByCategory } from "@/components/analysis/overview/SubscriptionByCategory";
@@ -16,7 +17,7 @@ import { ShareholderQuotaCard } from "@/components/analysis/overview/Shareholder
 import { ListingSection, SIGNAL_HEADING, SubscriptionDayWise, SubscriptionLead } from "@/components/analysis/overview/SignalSections";
 import { fill } from "@/lib/i18n/locales";
 
-/** The top of the page: summary and dates, the listing once listed, subscription and odds, where the money goes, the checks on the company, the score breakdown, strengths and concerns, and who gets shares. */
+/** The top of the page: summary and dates, the listing once listed, subscription and odds, where the money goes, the checks on the company, what the prospectus says, the score breakdown, strengths and concerns, and who gets shares. */
 export function OverviewSection({ analysis, ipo }: { analysis: IpoComprehensiveAnalysis; ipo: Ipo }) {
   const applicationRows = analysis.investorSplit?.filter((row) => row.application.toLowerCase() !== "application") ?? [];
   const proceeds = getUseOfProceeds(ipo);
@@ -32,6 +33,7 @@ export function OverviewSection({ analysis, ipo }: { analysis: IpoComprehensiveA
       <ShareholderQuotaCard name={analysis.company_name} ipo={ipo} />
       {proceeds && <WhereTheMoneyGoes proceeds={proceeds} />}
       <TrapChecks analysis={analysis} ipo={ipo} />
+      <ProspectusPanel facts={ipo.prospectus_facts} />
 
       {/* Owns the h3 titles of the blocks below. */}
       <h2 className="sr-only">{d.sections.overview}</h2>

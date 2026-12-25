@@ -69,6 +69,17 @@ export interface Ipo {
   // Valuation ratios by normalised label ("roe", "roce", "price_to_book_value"); keys vary by IPO.
   ipo_valuation?: Record<string, string>;
   early_read_inputs?: EarlyReadInputs;
+  // Absent until the prospectus has been read. Card and list reads carry only prospectus_points, the number of points to look at.
+  prospectus_facts?: ProspectusFacts;
+  prospectus_points?: number;
+}
+
+/** The engine's answers to its fixed questions on the prospectus, read by lib/ipo/prospectus-facts.ts. */
+export interface ProspectusFacts {
+  /** Pages in the prospectus PDF. */
+  pages: number;
+  /** `answer` is yes, no, not_stated, unknown (the text was cut or unreadable) or one of the question's own values. */
+  answers: { name: string; answer: string; page: number | null }[];
 }
 
 /** What the engine knows about an IPO before bids come in, scored by getEarlyRead. Its lead_managers, as_of and sources stay in the database. */

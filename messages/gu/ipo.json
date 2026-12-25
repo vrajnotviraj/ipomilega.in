@@ -39,6 +39,7 @@
       }
     }
   },
+  "prospectusPoints": {"one": "પ્રોસ્પેક્ટસમાં {count} વાત જોવા જેવી", "other": "પ્રોસ્પેક્ટસમાં {count} વાતો જોવા જેવી"},
   "lifecycle": {
     "open": { "name": "ઓપન", "next": "{when} ખૂલે છે", "today": "આજે ખૂલે છે", "past": "{date} ખૂલ્યો" },
     "close": { "name": "બંધ", "next": "{when} બંધ થાય છે", "today": "આજે બંધ થાય છે", "past": "{date} બંધ થયો" },

@@ -9,8 +9,10 @@ import {
   getAllotmentCheckUrl,
   parseGainValue,
 } from '@/lib/ipo/format';
+import { scoreOf } from '@/lib/ipo/score';
 import { cn } from '@/lib/utils';
 import { useT } from '@/lib/i18n/client';
+import { ProspectusPoints } from '@/components/ipo-shared/ProspectusPoints';
 import { LifecycleTrack } from '@/components/ipo-shared/LifecycleTrack';
 import { afterCloseSteps } from '@/components/ipo-shared/lifecycle';
 import { CardHeader, IpoCardProps } from './CardParts';
@@ -32,6 +34,7 @@ export function ClosedIpoCard({ ipo, analysis }: IpoCardProps) {
     >
       <CardHeader ipo={ipo} analysis={analysis} aside={<Subscribed times={parseGainValue(ipo?.total_sr)} />} />
       <LifecycleTrack steps={afterCloseSteps(ipo)} className="border-y border-primary/10 py-3.5" />
+      <ProspectusPoints ipo={ipo} hasAnalysis={scoreOf({ analysis }) > 0} />
 
       <AllotmentAction ipo={ipo} allotmentDays={allotmentDays} />
     </article>

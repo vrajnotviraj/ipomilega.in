@@ -13,9 +13,9 @@ export const setLocale = (param: string): Locale => {
   return locale;
 };
 
-/** The dictionary for client components. Leaves out the server-only GMP questions, which would put the word in every page's source. */
+/** The dictionary for client components. Leaves out two server-only parts of the IPO page: the GMP questions, which would put the word in every page's source, and the prospectus facts, for their size. */
 export const clientDictionary = (lang: Locale) =>
-  ({ ...DICTIONARIES[lang], analysis: { ...DICTIONARIES[lang].analysis, gmpQuestions: undefined } }) as unknown as Dictionary;
+  ({ ...DICTIONARIES[lang], analysis: { ...DICTIONARIES[lang].analysis, gmpQuestions: undefined, prospectus: undefined } }) as unknown as Dictionary;
 
 export const locale = () => requestLocale().current;
 
