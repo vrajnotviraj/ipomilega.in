@@ -12,6 +12,9 @@ const CALL_FIGURES = {
   avoidIpos: avoid.ipos, avoidUp: avoid.listedUp, avoidGain: avoid.averageGain,
 };
 
+// The same two columns as the "What we do" cards, so the text lines up with them.
+const COLUMNS = "grid gap-x-6 lg:grid-cols-2";
+
 // Without it Next lets the CDN keep the page for a year.
 export const revalidate = 600;
 
@@ -34,22 +37,22 @@ export default async function AboutPage({ params }: Params) {
   const d = t().about;
   return (
     <div className="app-container pt-24 sm:pt-28">
-      <section className="max-w-3xl py-8">
-        <h1 className="type-hero mb-5 text-[44px] sm:text-[72px]">
+      <section className={`${COLUMNS} gap-y-5 py-8 lg:items-end`}>
+        <h1 className="type-hero text-balance text-[44px] sm:text-[72px]">
           {d.titleStart} <span className="highlight">{d.titleHighlight}</span>
         </h1>
-        <p className="max-w-[65ch] text-lg text-muted-foreground">{d.intro}</p>
+        <p className="max-w-[65ch] text-pretty text-lg text-muted-foreground">{d.intro}</p>
       </section>
 
-      <section className="py-16">
+      <section className="py-8 sm:py-12">
         <h2 className="type-h2">{d.whatWeDo.heading}</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">{d.whatWeDo.lead}</p>
+        <p className="mt-3 max-w-[65ch] text-pretty text-muted-foreground">{d.whatWeDo.lead}</p>
 
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
           {d.whatWeDo.items.map((item) => (
             <div key={item.title} className="rounded-xl border border-border bg-card p-5 sm:p-6">
               <h3 className="mb-2 text-lg font-bold tracking-[-0.015em] sm:text-xl">{item.title}</h3>
-              <p className="text-sm text-muted-foreground">{item.body}</p>
+              <p className="text-pretty text-sm text-muted-foreground">{item.body}</p>
             </div>
           ))}
         </div>
@@ -57,37 +60,44 @@ export default async function AboutPage({ params }: Params) {
 
       <ScoreMethodology />
 
-      <section className="max-w-3xl py-16">
-        <h2 id="how-we-call" className="type-h2 mb-4 scroll-mt-24">{d.call.heading}</h2>
-        {d.call.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="mb-4 max-w-[65ch] text-muted-foreground">{fill(paragraph, CALL_FIGURES)}</p>
-        ))}
-
-        <h2 className="type-h2 mt-12 mb-4">{d.data.heading}</h2>
-        <p className="mb-4 max-w-[65ch] text-muted-foreground">{d.data.body}</p>
-
-        <h2 id="how-content-is-made" className="type-h2 mt-12 mb-4 scroll-mt-24">{d.content.heading}</h2>
-        {d.content.paragraphs.map((paragraph) => (
-          <p key={paragraph} className="mb-4 max-w-[65ch] text-muted-foreground">{paragraph}</p>
-        ))}
-
-        <h2 className="type-h2 mt-12 mb-4">{d.corrections.heading}</h2>
-        <p className="mb-4 max-w-[65ch] text-muted-foreground">
-          {d.corrections.before}{" "}
-          <a
-            href="https://x.com/ipomilega"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-          >
-            @ipomilega
-          </a>{" "}
-          {d.corrections.after}
-        </p>
-
-        <h2 className="type-h2 mt-12 mb-4">{d.notAdvice.heading}</h2>
-        <p className="max-w-[65ch] text-muted-foreground">{d.notAdvice.body}</p>
-      </section>
+      <div className="divide-y divide-border py-4 sm:py-6">
+        <Topic id="how-we-call" heading={d.call.heading}>
+          {d.call.paragraphs.map((paragraph) => <p key={paragraph}>{fill(paragraph, CALL_FIGURES)}</p>)}
+        </Topic>
+        <Topic heading={d.data.heading}>
+          <p>{d.data.body}</p>
+        </Topic>
+        <Topic id="how-content-is-made" heading={d.content.heading}>
+          {d.content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </Topic>
+        <Topic heading={d.corrections.heading}>
+          <p>
+            {d.corrections.before}{" "}
+            <a
+              href="https://x.com/ipomilega"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+            >
+              @ipomilega
+            </a>{" "}
+            {d.corrections.after}
+          </p>
+        </Topic>
+        <Topic heading={d.notAdvice.heading}>
+          <p>{d.notAdvice.body}</p>
+        </Topic>
+      </div>
     </div>
+  );
+}
+
+/** A heading with its text beside it from lg, under it below. */
+function Topic({ id, heading, children }: { id?: string; heading: string; children: React.ReactNode }) {
+  return (
+    <section className={`${COLUMNS} gap-y-4 py-8 sm:py-12`}>
+      <h2 id={id} className="type-h2 scroll-mt-24 text-balance">{heading}</h2>
+      <div className="max-w-[65ch] space-y-4 text-pretty text-muted-foreground">{children}</div>
+    </section>
   );
 }

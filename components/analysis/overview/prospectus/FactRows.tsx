@@ -20,7 +20,7 @@ export function FactRows({ facts, className }: { facts: ProspectusFact[]; classN
               label={
                 <span className="flex items-start gap-3">
                   <Icon aria-hidden className={cn("mt-0.5 size-4 shrink-0", text)} strokeWidth={2} />
-                  <span className="grid min-w-0 flex-1 gap-1 sm:grid-cols-[1fr_auto] sm:gap-4">
+                  <span className="grid min-w-0 flex-1 gap-1 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-4">
                     <span className="text-pretty">
                       {tone !== "look" && <span className="sr-only">{d.tones[tone]}: </span>}
                       {copy[name][answer]}

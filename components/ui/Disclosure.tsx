@@ -15,10 +15,10 @@ export function Disclosure({ label, children, className }: { label: React.ReactN
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
-        className="group flex min-h-11 w-full items-center gap-3 rounded-lg py-2 text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="group flex min-h-11 w-full items-start gap-3 rounded-lg py-3 text-left text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <span className="min-w-0 flex-1">{label}</span>
-        <ChevronDown aria-hidden className={cn("size-4 shrink-0 text-muted-foreground transition-transform group-hover:text-foreground", open && "rotate-180")} strokeWidth={2} />
+        <ChevronDown aria-hidden className={cn("mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-hover:text-foreground", open && "rotate-180")} strokeWidth={2} />
       </button>
       <div id={id} hidden={!open} className="pb-4">{children}</div>
     </div>

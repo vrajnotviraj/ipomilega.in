@@ -27,10 +27,10 @@ export function BidCallVerdict({ result, ipo }: { result: BidCallResult; ipo: Ip
           {ipoWords.bidCall[result.call]}
         </span>
       </h2>
-      <p className="mt-4 max-w-[56ch] text-pretty text-base font-medium">{whyOf(result, d.why)}</p>
-      <p className="mt-1 max-w-[56ch] text-pretty text-base">{fill(result.final ? d.next.closed : d.next[result.call], { date: closing, from: APPLY_FROM })}</p>
+      <p className="mt-4 max-w-[65ch] text-pretty text-base font-medium">{whyOf(result, d.why)}</p>
+      <p className="mt-1 max-w-[65ch] text-pretty text-base">{fill(result.final ? d.next.closed : d.next[result.call], { date: closing, from: APPLY_FROM })}</p>
       {result.call !== "wait" && <BoardRecord call={result.call} ipo={ipo} />}
-      <div className="mt-4 max-w-[65ch] space-y-1.5 text-pretty text-xs text-muted-foreground">
+      <div className="mt-4 max-w-[90ch] space-y-1.5 text-pretty text-xs text-muted-foreground">
         <p>{d.scope}</p>
         <p>
           {result.call !== "wait"
@@ -50,12 +50,14 @@ function BoardRecord({ call, ipo }: { call: "apply" | "avoid"; ipo: Ipo }) {
   const d = t().analysis.bidCall;
   const { board, year2026, allYears, since } = getBoardRecord(ipo, call);
   return (
-    <p className="mt-4 max-w-[56ch] border-t border-primary/15 pt-4 text-pretty text-base">
-      <Filled
-        template={d.boardRecord[call]}
-        values={{ board: d.boards[board], from: APPLY_FROM, ipos: year2026.ipos, winners: year2026.winners, allIpos: allYears.ipos, allWinners: allYears.winners, since }}
-      />
-    </p>
+    <div className="mt-4 border-t border-primary/15 pt-4">
+      <p className="max-w-[65ch] text-pretty text-base">
+        <Filled
+          template={d.boardRecord[call]}
+          values={{ board: d.boards[board], from: APPLY_FROM, ipos: year2026.ipos, winners: year2026.winners, allIpos: allYears.ipos, allWinners: allYears.winners, since }}
+        />
+      </p>
+    </div>
   );
 }
 
