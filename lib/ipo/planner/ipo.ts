@@ -8,7 +8,7 @@ import {
   parseGainValue,
   type AllotmentCategoryDef,
 } from '@/lib/ipo/format';
-import { getBidCall } from '@/lib/ipo/bid-call';
+import { getBidCall } from '@/lib/ipo/listing-call/bid-call';
 import { addWorkingDays, dayOf } from '@/lib/ipo/planner/days';
 import { finalSubscription, typicalGain, type DaysLeft } from '@/lib/ipo/planner/demand';
 

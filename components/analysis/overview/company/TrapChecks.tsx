@@ -4,7 +4,7 @@ import type { Ipo } from "@/types/ipo";
 import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { getAnalysisBySlug } from "@/lib/queries/ipos";
-import { getTrapChecks, type TrapCheck } from "@/lib/ipo/trap-checks";
+import { getTrapChecks, type TrapCheck } from "@/lib/ipo/company/trap-checks";
 import { formatCrores } from "@/components/analysis/sections/financials/financial-figures";
 import { cn } from "@/lib/utils";
 

@@ -16,8 +16,8 @@ import { useT } from '@/lib/i18n/client';
 import { fill } from '@/lib/i18n/locales';
 import type { Dictionary } from '@/messages';
 import { cn } from '@/lib/utils';
-import { whenOf } from '@/components/ipo-shared/lifecycle';
-import { whenText } from '@/components/ipo-shared/LifecycleTrack';
+import { whenOf } from '@/components/ipo-shared/lifecycle/lifecycle';
+import { whenText } from '@/components/ipo-shared/lifecycle/LifecycleTrack';
 
 const closingGroupLabel = (days: number, d: Dictionary) =>
   days === Infinity ? d.home.live.closeDateTba : days === 0 ? d.ipo.lifecycle.close.today : fill(d.ipo.lifecycle.close.next, { when: whenText(whenOf(days), d) });

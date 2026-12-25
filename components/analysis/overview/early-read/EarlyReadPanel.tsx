@@ -1,11 +1,11 @@
 import type { Ipo } from "@/types/ipo";
-import type { BidCall } from "@/lib/ipo/bid-call";
-import { EARLY_READ_RECORD, getEarlyRead, type EarlyRead } from "@/lib/ipo/early-read";
+import type { BidCall } from "@/lib/ipo/listing-call/bid-call";
+import { EARLY_READ_RECORD, getEarlyRead, type EarlyRead } from "@/lib/ipo/listing-call/early-read";
 import { daysFromToday, getIpoType } from "@/lib/ipo/format";
 import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
-import { EARLY_READ_LOOK } from "@/components/ipo-shared/early-read-look";
+import { EARLY_READ_LOOK } from "@/components/ipo-shared/listing-call/early-read-look";
 import { Eyebrow } from "@/components/analysis/primitives";
 import { Filled } from "@/components/tools/Filled";
 import { Disclosure } from "@/components/ui/Disclosure";

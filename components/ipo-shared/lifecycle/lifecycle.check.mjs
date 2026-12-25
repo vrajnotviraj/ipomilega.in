@@ -1,16 +1,9 @@
-// Self-check: the timeline caption picked from lifecycle steps. Run with: node components/ipo-shared/lifecycle.check.mjs
+// Self-check: the timeline caption picked from lifecycle steps. Run with: node components/ipo-shared/lifecycle/lifecycle.check.mjs
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) specifier = new URL(`../../${specifier.slice(2)}.ts`, import.meta.url).href;
-    return nextResolve(specifier, context);
-  },
-});
+import "../../../lib/at-paths.mjs";
 
 const { ipoLifecycleSteps, lifecycleCaption } = await import("./lifecycle.ts");
-const { isPastFivePmIst } = await import("../../lib/ipo/format.ts");
+const { isPastFivePmIst } = await import("../../../lib/ipo/format.ts");
 
 const step = (name, days, state, date = "12 Oct") => ({ name, date, days, state });
 

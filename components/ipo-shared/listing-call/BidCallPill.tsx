@@ -1,9 +1,9 @@
 "use client";
 
-import { getBidCall } from "@/lib/ipo/bid-call";
+import { getBidCall } from "@/lib/ipo/listing-call/bid-call";
 import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
-import { BID_CALL_LOOK } from "@/components/ipo-shared/bid-call-look";
+import { BID_CALL_LOOK } from "@/components/ipo-shared/listing-call/bid-call-look";
 
 type BidCallPillProps = { ipo: Parameters<typeof getBidCall>[0]; className?: string };
 

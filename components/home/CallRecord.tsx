@@ -1,6 +1,6 @@
 'use client';
 
-import { APPLY_FROM, BID_CALL_RECORD } from '@/lib/ipo/bid-call';
+import { APPLY_FROM, BID_CALL_RECORD } from '@/lib/ipo/listing-call/bid-call';
 import { useT } from '@/lib/i18n/client';
 import { ProgressLink } from '@/components/progress/ProgressLink';
 import { Filled } from '@/components/tools/Filled';

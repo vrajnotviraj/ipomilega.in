@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { alternatesFor, openGraphBase } from "@/lib/seo/share";
 import { setLocale, t } from "@/lib/i18n/server";
 import { fill, localePath } from "@/lib/i18n/locales";
-import { APPLY_FROM, BID_CALL_RECORD } from "@/lib/ipo/bid-call";
+import { APPLY_FROM, BID_CALL_RECORD } from "@/lib/ipo/listing-call/bid-call";
 import { ScoreMethodology } from "@/components/home/ScoreMethodology";
 
 const { ipos, apply, avoid } = BID_CALL_RECORD;

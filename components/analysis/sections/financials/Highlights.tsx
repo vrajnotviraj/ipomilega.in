@@ -1,7 +1,7 @@
 import type { FinancialReport } from "@/types/ipo";
 import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis";
 import { gainColor, gainMotion, parseGainValue } from "@/lib/ipo/format";
-import { debtToEquity, returnsOnNetWorth, revenueCagr } from "@/lib/ipo/financial-years";
+import { debtToEquity, returnsOnNetWorth, revenueCagr } from "@/lib/ipo/company/financial-years";
 import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/analysis/primitives";
 import { t } from "@/lib/i18n/server";

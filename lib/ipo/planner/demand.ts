@@ -1,4 +1,4 @@
-import { APPLY_FROM } from '@/lib/ipo/bid-call';
+import { APPLY_FROM } from '@/lib/ipo/listing-call/bid-call';
 import type { AllotmentCategoryDef } from '@/lib/ipo/format';
 
 const RETAIL = { typical: 3.1, dayBefore: 3.7, earlier: 11 };

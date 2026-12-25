@@ -1,6 +1,6 @@
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/locales";
-import { APPLY_FROM } from "@/lib/ipo/bid-call";
+import { APPLY_FROM } from "@/lib/ipo/listing-call/bid-call";
 import type { PlannerIpo, SkipReason } from "@/lib/ipo/planner/ipo";
 import { SectionTitle } from "@/components/planner/format";
 

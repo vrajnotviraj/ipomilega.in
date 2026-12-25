@@ -1,6 +1,6 @@
 import type { HomePageIpoProps } from "@/types/ipo-with-analysis";
 import type { Board } from "@/lib/ipo/format";
-import type { Step } from "@/components/ipo-shared/lifecycle";
+import type { Step } from "@/components/ipo-shared/lifecycle/lifecycle";
 
 export type Status = "Upcoming" | "Open" | "Closed" | "Listed";
 

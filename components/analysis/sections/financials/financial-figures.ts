@@ -1,7 +1,7 @@
 import type { FinancialReport } from "@/types/ipo";
 import type { Dictionary } from "@/messages";
 import { DAY_MS, parseGainValue } from "@/lib/ipo/format";
-import { fullYears, isSameBasis, periodTime } from "@/lib/ipo/financial-years";
+import { fullYears, isSameBasis, periodTime } from "@/lib/ipo/company/financial-years";
 
 export interface FinancialHighlight {
   label: string;

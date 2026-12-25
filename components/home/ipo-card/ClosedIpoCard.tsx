@@ -13,8 +13,8 @@ import { scoreOf } from '@/lib/ipo/score';
 import { cn } from '@/lib/utils';
 import { useT } from '@/lib/i18n/client';
 import { ProspectusPoints } from '@/components/ipo-shared/ProspectusPoints';
-import { LifecycleTrack } from '@/components/ipo-shared/LifecycleTrack';
-import { afterCloseSteps } from '@/components/ipo-shared/lifecycle';
+import { LifecycleTrack } from '@/components/ipo-shared/lifecycle/LifecycleTrack';
+import { afterCloseSteps } from '@/components/ipo-shared/lifecycle/lifecycle';
 import { CardHeader, IpoCardProps } from './CardParts';
 
 /**

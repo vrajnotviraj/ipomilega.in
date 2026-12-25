@@ -10,7 +10,7 @@ import { stripCitations } from '@/lib/queries/citations';
 import { textWithoutGmp } from '@/lib/without-gmp/documents';
 import { entityModifiedAt } from '@/lib/seo/entity-modified';
 import { daysFromToday, getIpoType, getPriceBand, hasListed, ipoIssueSize, isPastFivePmIst, parseIpoDate, subscriptionByDay, withPlausibleOffer, type SubscriptionDay } from '@/lib/ipo/format';
-import { readProspectus } from '@/lib/ipo/prospectus-facts';
+import { readProspectus } from '@/lib/ipo/company/prospectus-facts';
 import { localize, type Locale } from '@/lib/i18n/locales';
 import { getTranslation } from '@/lib/queries/translations';
 

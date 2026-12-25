@@ -2,7 +2,7 @@
 
 import { Ipo } from '@/types/ipo';
 import { IpoComprehensiveAnalysis } from '@/types/ipo-comprehensive-analysis';
-import { BidCallPill } from '@/components/ipo-shared/BidCallPill';
+import { BidCallPill } from '@/components/ipo-shared/listing-call/BidCallPill';
 import { IpoLogo } from '@/components/ipo-shared/IpoLogo';
 import { IpoTitleLink } from '@/components/ipo-shared/IpoTitleLink';
 import { Score } from '@/components/ui/Score';

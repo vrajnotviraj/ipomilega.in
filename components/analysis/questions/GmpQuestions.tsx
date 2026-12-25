@@ -1,11 +1,11 @@
 import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis";
 import type { Ipo } from "@/types/ipo";
-import { getBidCall } from "@/lib/ipo/bid-call";
+import { getBidCall } from "@/lib/ipo/listing-call/bid-call";
 import { shortName } from "@/lib/ipo/tools/shareholder-quota-eligibility";
 import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
-import { whyOf } from "@/components/analysis/overview/BidCallVerdict";
-import { checkRowsOf } from "@/components/analysis/overview/TrapChecks";
+import { whyOf } from "@/components/analysis/overview/summary/BidCallVerdict";
+import { checkRowsOf } from "@/components/analysis/overview/company/TrapChecks";
 import { listingSentence } from "@/components/analysis/overview/SignalSections";
 import { canStillBid, gmpAnswerOf } from "@/components/analysis/questions/gmp-answer";
 import { ToolFaq } from "@/components/tools/ToolFaq";

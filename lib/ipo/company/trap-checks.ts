@@ -1,7 +1,7 @@
 import type { Ipo } from '@/types/ipo';
 import type { IpoComprehensiveAnalysis } from '@/types/ipo-comprehensive-analysis';
 import { parseGainValue } from '@/lib/ipo/format';
-import { debtToEquity, fullYears, withoutMisprints } from '@/lib/ipo/financial-years';
+import { debtToEquity, fullYears, withoutMisprints } from '@/lib/ipo/company/financial-years';
 
 type CheckId = 'sellerShare' | 'promotersSelling' | 'profitJump' | 'lastYearResult' | 'debt' | 'priceToEarnings' | 'generalPurposes';
 

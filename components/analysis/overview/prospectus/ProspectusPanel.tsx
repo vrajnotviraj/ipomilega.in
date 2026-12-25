@@ -1,6 +1,6 @@
 import { CircleHelp } from "lucide-react";
 import type { ProspectusFacts } from "@/types/ipo";
-import { QUESTIONS, readProspectus, type FactTone, type ProspectusFact } from "@/lib/ipo/prospectus-facts";
+import { QUESTIONS, readProspectus, type FactTone, type ProspectusFact } from "@/lib/ipo/company/prospectus-facts";
 import { fill, plural } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";

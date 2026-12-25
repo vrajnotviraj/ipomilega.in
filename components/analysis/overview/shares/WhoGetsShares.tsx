@@ -1,5 +1,5 @@
 import type { IpoMarketLot } from "@/types/ipo";
-import { QuotaDonut } from "@/components/analysis/overview/QuotaDonut";
+import { QuotaDonut } from "@/components/analysis/overview/shares/QuotaDonut";
 import { t } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/locales";
 import { applicationLabel } from "@/lib/ipo/format";

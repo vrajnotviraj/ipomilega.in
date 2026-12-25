@@ -1,4 +1,4 @@
-import type { ProspectusFact } from "@/lib/ipo/prospectus-facts";
+import type { ProspectusFact } from "@/lib/ipo/company/prospectus-facts";
 import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";

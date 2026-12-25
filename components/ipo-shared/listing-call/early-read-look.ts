@@ -1,5 +1,5 @@
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
-import type { EarlyReadCall, EarlyReadReason } from "@/lib/ipo/early-read";
+import type { EarlyReadCall, EarlyReadReason } from "@/lib/ipo/listing-call/early-read";
 import type { Dictionary } from "@/messages";
 
 /** Each read's icon and colour. None is shared with the bid call's Apply, Avoid and Wait, and Weak is amber because red means Avoid. */

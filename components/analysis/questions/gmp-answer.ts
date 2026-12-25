@@ -1,5 +1,5 @@
 import type { Ipo } from "@/types/ipo";
-import { getBidCall } from "@/lib/ipo/bid-call";
+import { getBidCall } from "@/lib/ipo/listing-call/bid-call";
 import { getDaysUntilClosing, hasListed, isPastFivePmIst, parseGainValue } from "@/lib/ipo/format";
 
 /** What the page has to show in place of a GMP figure. Each names its sentence in messages/<lang>/analysis.json. */

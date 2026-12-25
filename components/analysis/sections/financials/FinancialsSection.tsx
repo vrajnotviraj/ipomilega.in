@@ -1,7 +1,7 @@
 import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis";
 import type { FinancialReport, Ipo } from "@/types/ipo";
 import { formatRupees } from "@/lib/ipo/format";
-import { withoutMisprints } from "@/lib/ipo/financial-years";
+import { withoutMisprints } from "@/lib/ipo/company/financial-years";
 import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { Prose, SectionHeading } from "@/components/analysis/primitives";

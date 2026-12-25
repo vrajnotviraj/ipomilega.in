@@ -1,13 +1,6 @@
 // Self-check: quick filters and sorting on /ipos. Run with: node components/ipos/model/views.check.mjs
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) specifier = new URL(`../../../${specifier.slice(2)}.ts`, import.meta.url).href;
-    return nextResolve(specifier, context);
-  },
-});
+import "../../../lib/at-paths.mjs";
 
 const { compareBy, matchesQuick, clickSort } = await import("./views.ts");
 const { filtersFromQuery } = await import("./url.ts");

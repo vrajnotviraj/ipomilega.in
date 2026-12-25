@@ -1,7 +1,7 @@
-import { getBidCall } from "@/lib/ipo/bid-call";
+import { getBidCall } from "@/lib/ipo/listing-call/bid-call";
 import { formatTimes, ipoIssueSize, getPriceBand, lastListing, parseListingGain, parseGainValue } from "@/lib/ipo/format";
 import { scoreOf } from "@/lib/ipo/score";
-import type { StepName } from "@/components/ipo-shared/lifecycle";
+import type { StepName } from "@/components/ipo-shared/lifecycle/lifecycle";
 import type { Row, Status } from "@/components/ipos/model/types";
 import type { Dictionary } from "@/messages";
 

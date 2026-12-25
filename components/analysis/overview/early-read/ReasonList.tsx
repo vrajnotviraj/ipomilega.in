@@ -1,10 +1,10 @@
 import { Check, TriangleAlert } from "lucide-react";
 import type { EarlyReadInputs } from "@/types/ipo";
-import type { EarlyReadReason } from "@/lib/ipo/early-read";
+import type { EarlyReadReason } from "@/lib/ipo/listing-call/early-read";
 import { t } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
 import { formatCrores } from "@/components/analysis/sections/financials/financial-figures";
-import { wordingOf } from "@/components/ipo-shared/early-read-look";
+import { wordingOf } from "@/components/ipo-shared/listing-call/early-read-look";
 import { Filled } from "@/components/tools/Filled";
 import { Disclosure } from "@/components/ui/Disclosure";
 

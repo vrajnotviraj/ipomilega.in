@@ -1,5 +1,5 @@
 import { getIpoType } from "@/lib/ipo/format";
-import { ipoLifecycleSteps } from "@/components/ipo-shared/lifecycle";
+import { ipoLifecycleSteps } from "@/components/ipo-shared/lifecycle/lifecycle";
 import type { HomePageIpoProps } from "@/types/ipo-with-analysis";
 import { nameOf } from "@/components/ipos/model/cells";
 import { compareBy, matchesQuick } from "@/components/ipos/model/views";

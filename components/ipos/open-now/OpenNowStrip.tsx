@@ -1,4 +1,4 @@
-import { BidCallPill } from "@/components/ipo-shared/BidCallPill";
+import { BidCallPill } from "@/components/ipo-shared/listing-call/BidCallPill";
 import { IpoLogo } from "@/components/ipo-shared/IpoLogo";
 import { IpoTitleLink } from "@/components/ipo-shared/IpoTitleLink";
 import { LiveLabel } from "@/components/ui/LiveLabel";

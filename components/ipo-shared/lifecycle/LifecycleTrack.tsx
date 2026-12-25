@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/client";
 import { fill } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/messages";
-import { Step, StepName, StepState, When, lifecycleCaption } from "@/components/ipo-shared/lifecycle";
+import { Step, StepName, StepState, When, lifecycleCaption } from "@/components/ipo-shared/lifecycle/lifecycle";
 
 const DOT: Record<StepState, string> = {
   done: "bg-primary",

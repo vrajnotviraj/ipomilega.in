@@ -1,5 +1,5 @@
 import { Check, Clock, X } from "lucide-react";
-import type { BidCall } from "@/lib/ipo/bid-call";
+import type { BidCall } from "@/lib/ipo/listing-call/bid-call";
 
 /** Each call's icon and colours. The tints are opaque, so the text keeps its contrast on any background. */
 export const BID_CALL_LOOK: Record<BidCall, { Icon: typeof Check; text: string; tint: string }> = {

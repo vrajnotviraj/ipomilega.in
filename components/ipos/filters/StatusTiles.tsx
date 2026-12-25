@@ -6,8 +6,8 @@ import type { Dictionary } from "@/messages";
 import { matchesStatus } from "@/components/ipos/model/query";
 import { statusWordOf } from "@/components/ipos/model/cells";
 import type { Filters, Row } from "@/components/ipos/model/types";
-import { Step, StepName, whenOf } from "@/components/ipo-shared/lifecycle";
-import { whenText } from "@/components/ipo-shared/LifecycleTrack";
+import { Step, StepName, whenOf } from "@/components/ipo-shared/lifecycle/lifecycle";
+import { whenText } from "@/components/ipo-shared/lifecycle/LifecycleTrack";
 
 type TileValue = Filters["status"];
 

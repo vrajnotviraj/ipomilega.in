@@ -1,7 +1,7 @@
 import { gainColor, gainMotion, signedPercent } from "@/lib/ipo/format";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/client";
-import { LifecycleTrack } from "@/components/ipo-shared/LifecycleTrack";
+import { LifecycleTrack } from "@/components/ipo-shared/lifecycle/LifecycleTrack";
 import { heldGainOf, isListed, listingGainOf } from "@/components/ipos/model/cells";
 import type { Row } from "@/components/ipos/model/types";
 

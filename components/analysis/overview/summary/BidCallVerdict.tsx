@@ -1,11 +1,11 @@
 import type { Ipo } from "@/types/ipo";
-import { APPLY_FROM, BID_CALL_RECORD, getBoardRecord, type BidCallResult } from "@/lib/ipo/bid-call";
+import { APPLY_FROM, BID_CALL_RECORD, getBoardRecord, type BidCallResult } from "@/lib/ipo/listing-call/bid-call";
 import { formatIpoDate, getIpoType } from "@/lib/ipo/format";
 import { locale, t } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/messages";
 import { cn } from "@/lib/utils";
-import { BID_CALL_LOOK } from "@/components/ipo-shared/bid-call-look";
+import { BID_CALL_LOOK } from "@/components/ipo-shared/listing-call/bid-call-look";
 import { Eyebrow } from "@/components/analysis/primitives";
 import { Filled } from "@/components/tools/Filled";
 

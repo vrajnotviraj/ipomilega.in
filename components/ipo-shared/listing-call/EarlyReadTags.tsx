@@ -1,11 +1,11 @@
 "use client";
 
 import type { Ipo } from "@/types/ipo";
-import { getBidCall } from "@/lib/ipo/bid-call";
-import { getEarlyRead } from "@/lib/ipo/early-read";
+import { getBidCall } from "@/lib/ipo/listing-call/bid-call";
+import { getEarlyRead } from "@/lib/ipo/listing-call/early-read";
 import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
-import { EARLY_READ_LOOK, wordingOf } from "@/components/ipo-shared/early-read-look";
+import { EARLY_READ_LOOK, wordingOf } from "@/components/ipo-shared/listing-call/early-read-look";
 
 const PILL = "inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 text-xs";
 

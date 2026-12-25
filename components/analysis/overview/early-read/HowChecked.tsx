@@ -1,4 +1,4 @@
-import { EARLY_READ_RECORD } from "@/lib/ipo/early-read";
+import { EARLY_READ_RECORD } from "@/lib/ipo/listing-call/early-read";
 import { t } from "@/lib/i18n/server";
 import { Filled } from "@/components/tools/Filled";
 import { Disclosure } from "@/components/ui/Disclosure";

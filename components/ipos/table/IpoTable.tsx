@@ -4,7 +4,7 @@ import { useProgressRouter } from "@/components/progress/useProgressRouter";
 import { scoreOf } from "@/lib/ipo/score";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n/client";
-import { BidCallPill } from "@/components/ipo-shared/BidCallPill";
+import { BidCallPill } from "@/components/ipo-shared/listing-call/BidCallPill";
 import { ScorePill } from "@/components/ipos/table/ScorePill";
 import { callOf, hasAnalysis, isListed, isPastBidding, issueSizeOf, listingDateOf, priceBandOf, subscribedOf } from "@/components/ipos/model/cells";
 import { VIEWS } from "@/components/ipos/model/views";

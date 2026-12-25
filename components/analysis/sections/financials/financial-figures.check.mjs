@@ -1,13 +1,6 @@
 // Self-check: the headline year and its label. Run with: node components/analysis/sections/financials/financial-figures.check.mjs
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
-
-registerHooks({
-  resolve(specifier, context, nextResolve) {
-    if (specifier.startsWith("@/")) specifier = new URL(`../../../../${specifier.slice(2)}.ts`, import.meta.url).href;
-    return nextResolve(specifier, context);
-  },
-});
+import "../../../../lib/at-paths.mjs";
 
 const { getFinancialHighlights, partYear, sortReports } = await import("./financial-figures.ts");
 

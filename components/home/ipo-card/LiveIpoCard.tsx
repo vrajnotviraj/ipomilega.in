@@ -2,7 +2,7 @@
 
 import { ArrowRight, Clock, FileText } from 'lucide-react';
 import { AllotmentOddsTiles } from '@/components/ipo-shared/AllotmentOddsTiles';
-import { EarlyReadTags } from '@/components/ipo-shared/EarlyReadTags';
+import { EarlyReadTags } from '@/components/ipo-shared/listing-call/EarlyReadTags';
 import { ProspectusPoints } from '@/components/ipo-shared/ProspectusPoints';
 import { ProgressLink } from '@/components/progress/ProgressLink';
 import { cn } from '@/lib/utils';
