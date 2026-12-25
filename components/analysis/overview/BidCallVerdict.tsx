@@ -1,5 +1,5 @@
 import type { Ipo } from "@/types/ipo";
-import { APPLY_FROM, BID_CALL_RECORD, type BidCallResult } from "@/lib/ipo/bid-call";
+import { APPLY_FROM, BID_CALL_RECORD, getBoardRecord, type BidCallResult } from "@/lib/ipo/bid-call";
 import { formatIpoDate, getIpoType } from "@/lib/ipo/format";
 import { locale, t } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/locales";
@@ -7,6 +7,7 @@ import type { Dictionary } from "@/messages";
 import { cn } from "@/lib/utils";
 import { BID_CALL_LOOK } from "@/components/ipo-shared/bid-call-look";
 import { Eyebrow } from "@/components/analysis/primitives";
+import { Filled } from "@/components/tools/Filled";
 
 /** Apply, Avoid or Wait in large type, why, what to do next, what it covers and how the rule has done. */
 export function BidCallVerdict({ result, ipo }: { result: BidCallResult; ipo: Ipo }) {
@@ -28,16 +29,33 @@ export function BidCallVerdict({ result, ipo }: { result: BidCallResult; ipo: Ip
       </h2>
       <p className="mt-4 max-w-[56ch] text-pretty text-base font-medium">{whyOf(result, d.why)}</p>
       <p className="mt-1 max-w-[56ch] text-pretty text-base">{fill(result.final ? d.next.closed : d.next[result.call], { date: closing, from: APPLY_FROM })}</p>
+      {result.call !== "wait" && <BoardRecord call={result.call} ipo={ipo} />}
       <div className="mt-4 max-w-[65ch] space-y-1.5 text-pretty text-xs text-muted-foreground">
         <p>{d.scope}</p>
         <p>
-          {fill(d.record, {
-            ipos, from: APPLY_FROM, applyUp: apply.listedUp, applyGain: apply.averageGain, avoidUp: avoid.listedUp, avoidGain: avoid.averageGain,
-          })}
+          {result.call !== "wait"
+            ? d.boardRecord.limits
+            : fill(d.record, {
+                ipos, from: APPLY_FROM, applyUp: apply.listedUp, applyGain: apply.averageGain, avoidUp: avoid.listedUp, avoidGain: avoid.averageGain,
+              })}
         </p>
         {/sme/i.test(getIpoType(ipo)) && <p>{d.sme}</p>}
       </div>
     </section>
+  );
+}
+
+/** How IPOs with the same call did on this IPO's board, as counts. */
+function BoardRecord({ call, ipo }: { call: "apply" | "avoid"; ipo: Ipo }) {
+  const d = t().analysis.bidCall;
+  const { board, year2026, allYears, since } = getBoardRecord(ipo, call);
+  return (
+    <p className="mt-4 max-w-[56ch] border-t border-primary/15 pt-4 text-pretty text-base">
+      <Filled
+        template={d.boardRecord[call]}
+        values={{ board: d.boards[board], from: APPLY_FROM, ipos: year2026.ipos, winners: year2026.winners, allIpos: allYears.ipos, allWinners: allYears.winners, since }}
+      />
+    </p>
   );
 }
 

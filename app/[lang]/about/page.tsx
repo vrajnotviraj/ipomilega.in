@@ -58,7 +58,7 @@ export default async function AboutPage({ params }: Params) {
       <ScoreMethodology />
 
       <section className="max-w-3xl py-16">
-        <h2 className="type-h2 mb-4">{d.call.heading}</h2>
+        <h2 id="how-we-call" className="type-h2 mb-4 scroll-mt-24">{d.call.heading}</h2>
         {d.call.paragraphs.map((paragraph) => (
           <p key={paragraph} className="mb-4 max-w-[65ch] text-muted-foreground">{fill(paragraph, CALL_FIGURES)}</p>
         ))}

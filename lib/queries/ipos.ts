@@ -25,6 +25,8 @@ const PUBLIC_IPO_FIELDS = [
   'total_sr', 'qib_sr', 'nii_sr', 'snii_sr', 'bnii_sr', 'rii_sr', 'shareholder_sr', 'subscription_date_range', 'subscription_status',
   'subscription_captured_at', 'subscription_is_provisional', 'retail_allotment_probability',
   'issue', 'ipo_valuation',
+  'early_read_inputs.board', 'early_read_inputs.anchor_state', 'early_read_inputs.lm_n', 'early_read_inputs.lm_wins',
+  'early_read_inputs.market_cap_cr', 'early_read_inputs.float_pct',
 ] as const;
 // Card and list views skip the long-form fields; the analysis page and the API get them all.
 const CARD_SKIPS: readonly string[] = ['about', 'promoters', 'financial_report', 'issue', 'ipo_valuation'];

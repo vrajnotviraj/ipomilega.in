@@ -92,8 +92,73 @@
       "closed": "Bidding has closed, so this call is final. If you applied, check the allotment from its date in the timeline below."
     },
     "scope": "The score rates the company. This call rates the bid for the listing, so a high score can sit beside Avoid.",
-    "record": "How the rule did on {ipos} IPOs that opened from 8 Sep to 17 Dec 2026: at {from}x or more, {applyUp}% listed up and the group averaged +{applyGain}%. Under {from}x, {avoidUp}% also listed up and the group averaged +{avoidGain}%. Past listings do not promise the next one.",
-    "sme": "SME listings swing harder: 3 of 13 strongly subscribed ones still fell over 5%."
+    "record": "How the rule did on {ipos} IPOs that opened in 2026: at {from}x or more, {applyUp}% closed above the issue price on listing day and the group averaged +{applyGain}%. Under {from}x, {avoidUp}% did too and the group averaged {avoidGain}%. Past listings do not promise the next one.",
+    "sme": "SME listings swing harder: in 2026, 10 of 96 strongly subscribed ones still fell over 5%.",
+    "boardRecord": {
+      "apply": "{winners} of {ipos} {board} IPOs subscribed {from}x or more closed above their issue price in 2026, and {allWinners} of {allIpos} since {since}.",
+      "avoid": "{winners} of {ipos} {board} IPOs subscribed under {from}x closed above their issue price in 2026, and {allWinners} of {allIpos} since {since}.",
+      "limits": "These counts use the listing-day close. Withdrawn IPOs are not counted, and past listings do not promise the next one."
+    },
+    "boards": {
+      "mainboard": "mainboard",
+      "nse_sme": "NSE SME",
+      "bse_sme": "BSE SME",
+      "overall": ""
+    }
+  },
+  "earlyRead": {
+    "group": "{winners} of {ipos} SME IPOs with this read closed above their issue price in 2026.",
+    "scope": "This is how similar past IPOs did on listing day. It is separate from our call, which comes from bids.",
+    "collapsed": "Early read before bidding: {call}",
+    "why": "Why",
+    "whyHint": "Strongest first. A longer bar counted for more.",
+    "for": "For",
+    "against": "Against",
+    "facts": {
+      "anchor": "Anchor investors bought shares before bidding opened.",
+      "book_no_anchor": "Bids set the price, and we found no anchor investors.",
+      "fixed": "The issue has one fixed price, not a band.",
+      "lead_managers": "Lead managers: {wins} of their {count} past IPOs closed above the issue price.",
+      "market_cap_cr": "Company value at the top issue price: {value}.",
+      "float_pct": "{percent}% of the company is being sold."
+    },
+    "reasons": {
+      "anchor": "Anchor investors are large funds that buy the day before bidding opens, and past SME IPOs that had them closed above their issue price more often.",
+      "book_no_anchor": "Large funds can buy the day before bidding opens, and past SME IPOs where none did closed above their issue price less often.",
+      "fixed": "Investors do not help set the price, and past SME IPOs like this closed above it less often than those with anchor investors.",
+      "lead_managers": {
+        "for": "Lead managers run the IPO, and past SME IPOs run by firms with a strong record closed above their issue price more often.",
+        "against": "Lead managers run the IPO, and past SME IPOs run by firms with a weaker record closed above their issue price less often."
+      },
+      "market_cap_cr": {
+        "for": "This is the price put on the whole company, and smaller SME companies closed above their issue price a little more often.",
+        "against": "This is the price put on the whole company, and larger SME companies closed above their issue price a little less often."
+      },
+      "float_pct": {
+        "for": "This is the part of the company on offer, and past SME IPOs that sold a smaller part closed above their issue price more often.",
+        "against": "This is the part of the company on offer, and past SME IPOs that sold a larger part closed above their issue price less often."
+      }
+    },
+    "missing": "We could not find enough on: {inputs}. The read uses a typical SME value instead.",
+    "inputs": {
+      "anchor_state": "anchor investors",
+      "lead_managers": "the lead managers' past IPOs",
+      "market_cap_cr": "company value",
+      "float_pct": "share being sold"
+    },
+    "checked": {
+      "title": "How this is checked",
+      "body": "Our model learned from IPOs up to 2025. We then ran it on {ipos} SME IPOs that opened in 2026, and {winners} of them closed above their issue price.",
+      "read": "Early read",
+      "result": "Closed above issue price",
+      "count": "{winners} of {ipos}",
+      "limits": "2026 was a weak market, and this is a back-test, not a live record. We had seen some 2026 results before settling on the anchor and lead manager checks. It says nothing about holding after listing day, and withdrawn IPOs are not counted."
+    },
+    "none": {
+      "mainboard": "Before bidding we found nothing that predicts a mainboard listing. The call comes from closing-day demand.",
+      "sme": "Early read appears on the opening day, once anchor investors are known.",
+      "anchorNotFound": "We could not find out if anchor investors bought in, so there is no early read."
+    }
   },
   "gmpQuestions": {
     "title": "People ask about {name} IPO",

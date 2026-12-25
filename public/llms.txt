@@ -7,8 +7,8 @@ Data is refreshed several times a day. Scores and calls are an analytical opinio
 ## How the Apply, Avoid or Wait call works
 
 - It covers bidding for the listing only, and comes from total subscription: Apply at 5x or more; below that, Wait until the closing day and Avoid from that day on.
-- Record: 125 IPOs that opened from 8 Sep to 17 Dec 2026, by final subscription. At 5x or more, 61 IPOs averaged a 21.6% listing gain and 77% listed up. Below 5x, 64 IPOs averaged 2% and 47% listed up.
-- Limits: one window of just over three months; past listings do not promise the next one.
+- Record: 345 IPOs that opened in 2026, by final subscription. At 5x or more, 151 of 178 (85%) closed above the issue price on listing day. Below 5x, 67 of 167 (40%) did.
+- Limits: one year; past listings do not promise the next one.
 - The score and the "Before you hold it" checks (who gets the money, debt, profit jumps, price against earnings and similar) describe the company. They do not predict the listing price.
 
 ## Pages

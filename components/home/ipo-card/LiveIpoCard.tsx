@@ -2,6 +2,7 @@
 
 import { ArrowRight, Clock, FileText } from 'lucide-react';
 import { AllotmentOddsTiles } from '@/components/ipo-shared/AllotmentOddsTiles';
+import { EarlyReadTags } from '@/components/ipo-shared/EarlyReadTags';
 import { ProgressLink } from '@/components/progress/ProgressLink';
 import { cn } from '@/lib/utils';
 import { formatTimes, ipoIssueSize, parseGainValue } from '@/lib/ipo/format';
@@ -16,6 +17,7 @@ export function LiveIpoCard({ ipo, analysis }: IpoCardProps) {
   return (
     <article className="card-lift flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-5">
       <CardHeader ipo={ipo} analysis={analysis} />
+      <EarlyReadTags ipo={ipo} />
       {hasBids ? <BidStats ipo={ipo} /> : <PreBidStats ipo={ipo} hasAnalysis={scoreOf({ analysis }) > 0} />}
     </article>
   );

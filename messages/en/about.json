@@ -32,9 +32,9 @@
     "heading": "How we call Apply, Avoid or Wait",
     "paragraphs": [
       "The call is about one thing: bidding for the listing. It comes from total subscription, meaning how many times over the shares on offer have been bid for. At {from}x or more it says Apply. Below that it says Wait until the closing day, since most bids come in then, and Avoid from that day on.",
-      "We tested the rule on {ipos} IPOs that opened from 8 Sep to 17 Dec 2026, using their final subscription. At {from}x or more, {applyIpos} IPOs averaged a listing gain of {applyGain}% and {applyUp}% of them listed up. Below {from}x, {avoidIpos} IPOs averaged {avoidGain}% and {avoidUp}% listed up.",
-      "That is one stretch of just over three months, and a different market could turn out differently. Some Apply IPOs listed down and many Avoid ones listed up. Subscription also moves until bidding closes, so the call can change on the last day.",
-      "In the same test our score had little link to the listing gain, and the red flags in the prospectus had none we could measure. So the score and the \"Before you hold it\" checks describe the company: who gets the money, debt, profit jumps, price against earnings and similar points. Read them if you plan to keep the shares."
+      "We tested the rule on {ipos} IPOs that opened in 2026, using their final subscription. At {from}x or more, {applyIpos} IPOs averaged a listing-day return of {applyGain}% and {applyUp}% of them closed above the issue price. Below {from}x, {avoidIpos} IPOs averaged {avoidGain}% and {avoidUp}% closed above it.",
+      "That is one year, and a different market could turn out differently. Some Apply IPOs listed down and many Avoid ones listed up. Subscription also moves until bidding closes, so the call can change on the last day.",
+      "In an earlier test on 125 IPOs, our score had little link to the listing gain, and the red flags in the prospectus had none we could measure. So the score and the \"Before you hold it\" checks describe the company: who gets the money, debt, profit jumps, price against earnings and similar points. Read them if you plan to keep the shares."
     ]
   },
   "data": {

@@ -1,0 +1,167 @@
+{
+  "fitted_to": "2025-12-31",
+  "thresholds": {
+    "strong": 0.8703417633065864,
+    "weak": 0.5342590572924916
+  },
+  "intercept": 1.3331810258343952,
+  "board_base_rate": {
+    "mainboard": 0.7324675324675325,
+    "nse_sme": 0.810546875,
+    "bse_sme": 0.7292161520190024
+  },
+  "null_anchor_state_becomes": {
+    "mainboard": "book_no_anchor",
+    "nse_sme": "fixed",
+    "bse_sme": "fixed"
+  },
+  "inputs": [
+    {
+      "name": "board_nse_sme",
+      "clip": null,
+      "impute": {
+        "mainboard": 0,
+        "nse_sme": 1,
+        "bse_sme": 0
+      },
+      "mean": 0.3884673748103187,
+      "sd": 0.48740175781207634,
+      "coefficient": -0.13909172680961795,
+      "board_mean_z": {
+        "mainboard": -0.7970167702187418,
+        "nse_sme": 1.2546787437427867,
+        "bse_sme": -0.7970167702187435
+      }
+    },
+    {
+      "name": "board_bse_sme",
+      "clip": null,
+      "impute": {
+        "mainboard": 0,
+        "nse_sme": 0,
+        "bse_sme": 1
+      },
+      "mean": 0.3194233687405159,
+      "sd": 0.4662532361742619,
+      "coefficient": -0.1704778932450065,
+      "board_mean_z": {
+        "mainboard": -0.6850855800197188,
+        "nse_sme": -0.6850855800197253,
+        "bse_sme": 1.459671651490946
+      }
+    },
+    {
+      "name": "book_no_anchor",
+      "clip": null,
+      "impute": {
+        "mainboard": 0,
+        "nse_sme": 0,
+        "bse_sme": 0
+      },
+      "mean": 0.05690440060698027,
+      "sd": 0.23165985797833039,
+      "coefficient": -0.45546781046695073,
+      "board_mean_z": {
+        "mainboard": -0.09987991464153792,
+        "nse_sme": 0.007292369976233974,
+        "bse_sme": 0.08247048386974011
+      }
+    },
+    {
+      "name": "fixed_price",
+      "clip": null,
+      "impute": {
+        "mainboard": 0,
+        "nse_sme": 0,
+        "bse_sme": 1
+      },
+      "mean": 0.3490136570561457,
+      "sd": 0.47665828876087213,
+      "coefficient": -0.4642930184614506,
+      "board_mean_z": {
+        "mainboard": -0.732209352665299,
+        "nse_sme": 0.10778574327830041,
+        "bse_sme": 0.5385137772390677
+      }
+    },
+    {
+      "name": "sme_lm_win_rate",
+      "clip": [
+        0.6087640290973871,
+        0.9409279302040816
+      ],
+      "impute": {
+        "mainboard": 0.810546875,
+        "nse_sme": 0.810546875,
+        "bse_sme": 0.7292161520190024
+      },
+      "mean": 0.7959585589975986,
+      "sd": 0.0795218243827286,
+      "coefficient": 0.5358798243262233,
+      "board_mean_z": {
+        "mainboard": 0,
+        "nse_sme": 0.30666697281722344,
+        "bse_sme": -0.37295365815308656
+      }
+    },
+    {
+      "name": "log_market_cap",
+      "clip": [
+        2.1269322479999997,
+        10.340509360000004
+      ],
+      "impute": {
+        "mainboard": 8.0383573,
+        "nse_sme": 4.68325685,
+        "bse_sme": 4.1145883
+      },
+      "mean": 5.451792304564498,
+      "sd": 2.0216369890268475,
+      "coefficient": -0.8869616976656725,
+      "board_mean_z": {
+        "mainboard": 1.3276058937827309,
+        "nse_sme": -0.42365055958248476,
+        "bse_sme": -0.6988579159147821
+      }
+    },
+    {
+      "name": "float_pct",
+      "clip": [
+        11.1396541,
+        40.06853148
+      ],
+      "impute": {
+        "mainboard": 24.978315000000002,
+        "nse_sme": 26.944505,
+        "bse_sme": 27.05203
+      },
+      "mean": 26.66882589036409,
+      "sd": 5.3241904836837,
+      "coefficient": -0.4383216937386015,
+      "board_mean_z": {
+        "mainboard": -0.6926423415653998,
+        "nse_sme": 0.19389487480881964,
+        "bse_sme": 0.3976083743481878
+      }
+    }
+  ],
+  "record_2026_sme": {
+    "ipos": 211,
+    "winners": 122,
+    "strong": {
+      "ipos": 58,
+      "winners": 49,
+      "median_return": 0.1473
+    },
+    "unclear": {
+      "ipos": 84,
+      "winners": 55,
+      "median_return": 0.0433
+    },
+    "weak": {
+      "ipos": 69,
+      "winners": 18,
+      "median_return": -0.0567
+    }
+  }
+}

@@ -14,6 +14,31 @@
     "avoid": "Avoid",
     "wait": "Wait"
   },
+  "earlyRead": {
+    "label": "Early read",
+    "calls": {
+      "strong": "Strong start",
+      "unclear": "Not clear yet",
+      "weak": "Weak start"
+    },
+    "tags": {
+      "anchor": "Anchor investors in",
+      "book_no_anchor": "No anchor investors",
+      "fixed": "Fixed-price issue",
+      "lead_managers": {
+        "for": "Lead managers with a strong record",
+        "against": "Lead managers with a weaker record"
+      },
+      "market_cap_cr": {
+        "for": "Small company",
+        "against": "Larger company"
+      },
+      "float_pct": {
+        "for": "Small share being sold",
+        "against": "Large share being sold"
+      }
+    }
+  },
   "lifecycle": {
     "open": { "name": "Open", "next": "Opens {when}", "today": "Opens today", "past": "Opened {date}" },
     "close": { "name": "Close", "next": "Closes {when}", "today": "Closes today", "past": "Closed {date}" },

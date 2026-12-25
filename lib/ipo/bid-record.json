@@ -1,0 +1,138 @@
+{
+  "all_years": {
+    "opened_from": "2019-01-23",
+    "opened_to": "2026-12-17",
+    "overall": {
+      "apply": {
+        "ipos": 1029,
+        "winners": 882,
+        "win_share": 0.8571,
+        "median_return": 0.2438,
+        "mean_return": 0.3545
+      },
+      "avoid": {
+        "ipos": 464,
+        "winners": 216,
+        "win_share": 0.4655,
+        "median_return": -0.0076,
+        "mean_return": -0.0085
+      }
+    },
+    "mainboard": {
+      "apply": {
+        "ipos": 355,
+        "winners": 309,
+        "win_share": 0.8704,
+        "median_return": 0.2113,
+        "mean_return": 0.2996
+      },
+      "avoid": {
+        "ipos": 153,
+        "winners": 61,
+        "win_share": 0.3987,
+        "median_return": -0.0227,
+        "mean_return": -0.0199
+      }
+    },
+    "nse_sme": {
+      "apply": {
+        "ipos": 420,
+        "winners": 359,
+        "win_share": 0.8548,
+        "median_return": 0.2952,
+        "mean_return": 0.3978
+      },
+      "avoid": {
+        "ipos": 134,
+        "winners": 71,
+        "win_share": 0.5299,
+        "median_return": 0.0026,
+        "mean_return": 0.0138
+      }
+    },
+    "bse_sme": {
+      "apply": {
+        "ipos": 254,
+        "winners": 214,
+        "win_share": 0.8425,
+        "median_return": 0.2383,
+        "mean_return": 0.3597
+      },
+      "avoid": {
+        "ipos": 177,
+        "winners": 84,
+        "win_share": 0.4746,
+        "median_return": -0.0091,
+        "mean_return": -0.0155
+      }
+    }
+  },
+  "year_2026": {
+    "opened_from": "2026-01-06",
+    "opened_to": "2026-12-17",
+    "overall": {
+      "apply": {
+        "ipos": 178,
+        "winners": 151,
+        "win_share": 0.8483,
+        "median_return": 0.1659,
+        "mean_return": 0.2562
+      },
+      "avoid": {
+        "ipos": 167,
+        "winners": 67,
+        "win_share": 0.4012,
+        "median_return": -0.0405,
+        "mean_return": -0.0202
+      }
+    },
+    "mainboard": {
+      "apply": {
+        "ipos": 82,
+        "winners": 74,
+        "win_share": 0.9024,
+        "median_return": 0.1872,
+        "mean_return": 0.2423
+      },
+      "avoid": {
+        "ipos": 52,
+        "winners": 22,
+        "win_share": 0.4231,
+        "median_return": -0.0114,
+        "mean_return": -0.0234
+      }
+    },
+    "nse_sme": {
+      "apply": {
+        "ipos": 36,
+        "winners": 30,
+        "win_share": 0.8333,
+        "median_return": 0.1501,
+        "mean_return": 0.2861
+      },
+      "avoid": {
+        "ipos": 41,
+        "winners": 14,
+        "win_share": 0.3415,
+        "median_return": -0.05,
+        "mean_return": -0.0281
+      }
+    },
+    "bse_sme": {
+      "apply": {
+        "ipos": 60,
+        "winners": 47,
+        "win_share": 0.7833,
+        "median_return": 0.1523,
+        "mean_return": 0.2573
+      },
+      "avoid": {
+        "ipos": 74,
+        "winners": 31,
+        "win_share": 0.4189,
+        "median_return": -0.0473,
+        "mean_return": -0.0136
+      }
+    }
+  }
+}

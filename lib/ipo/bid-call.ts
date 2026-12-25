@@ -1,5 +1,6 @@
 import type { Ipo } from '@/types/ipo';
-import { getDaysUntilClosing, hasListed, isPastFivePmIst, parseGainValue } from '@/lib/ipo/format';
+import { getDaysUntilClosing, getIpoType, hasListed, isPastFivePmIst, parseGainValue } from '@/lib/ipo/format';
+import record from './bid-record.json' with { type: 'json' };
 
 export type BidCall = 'apply' | 'avoid' | 'wait';
 
@@ -18,12 +19,30 @@ export interface BidCallResult {
 /** Times subscribed from which the call is Apply. */
 export const APPLY_FROM = 5;
 
-/** How the rule did on the 125 analysed IPOs that opened from 8 Sep to 17 Dec 2026, by final subscription. */
-export const BID_CALL_RECORD = {
-  ipos: 125,
-  apply: { ipos: 61, listedUp: 77, averageGain: 21.6 },
-  avoid: { ipos: 64, listedUp: 47, averageGain: 2 },
-} as const;
+const { apply, avoid } = record.year_2026.overall;
+const inPercent = ({ ipos, winners, win_share, mean_return }: typeof apply) => ({ ipos, winners, listedUp: Math.round(win_share * 100), averageGain: Math.round(mean_return * 1000) / 10 });
+
+/**
+ * How the rule did on the IPOs that opened in 2026 and listed, by final subscription: the percent that closed above the issue price on
+ * listing day, and the average return at that close, with each SME return held between -25% and +100%.
+ */
+export const BID_CALL_RECORD = { ipos: apply.ipos + avoid.ipos, apply: inPercent(apply), avoid: inPercent(avoid) };
+
+type BoardFields = Partial<Pick<Ipo, 'ipo_type' | 'subscription_date_range' | 'ipo_details' | 'early_read_inputs'>>;
+
+function recordBoardOf(ipo: BoardFields): 'mainboard' | 'nse_sme' | 'bse_sme' | 'overall' {
+  const type = getIpoType(ipo);
+  if (type === 'Mainboard') return 'mainboard';
+  if (ipo.early_read_inputs) return ipo.early_read_inputs.board;
+  const exchange = /sme/i.test(type) ? (ipo.ipo_details?.ipo_listing ?? '') : '';
+  return /nse/i.test(exchange) ? 'nse_sme' : /bse/i.test(exchange) ? 'bse_sme' : 'overall';
+}
+
+/** How IPOs with this call did on the IPO's own board, in 2026 and in all years, or on all boards when its board is unknown. */
+export function getBoardRecord(ipo: BoardFields, call: 'apply' | 'avoid') {
+  const board = recordBoardOf(ipo);
+  return { board, year2026: record.year_2026[board][call], allYears: record.all_years[board][call], since: record.all_years.opened_from.slice(0, 4) };
+}
 
 type BidCallFields = Partial<Pick<Ipo, 'total_sr' | 'listing_price' | 'closing_date' | 'ipo_dates'>>;
 

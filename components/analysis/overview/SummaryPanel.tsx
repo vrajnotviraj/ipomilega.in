@@ -15,6 +15,7 @@ import { IpoLogo } from "@/components/ipo-shared/IpoLogo";
 import { LiveLabel } from "@/components/ui/LiveLabel";
 import { getAboutLine, getIssueDates, getIssueSize, getLotShares, formatMinInvestment, getVerdict, priceBandText } from "@/components/analysis/analysis-facts";
 import { BidCallVerdict } from "@/components/analysis/overview/BidCallVerdict";
+import { EarlyReadPanel } from "@/components/analysis/overview/early-read/EarlyReadPanel";
 import { getHeadlineFigures, type HeadlineFigure } from "@/components/analysis/overview/headline-figures";
 import { IssueTimeline } from "@/components/analysis/overview/IssueTimeline";
 import { AddToCalendar } from "@/components/analysis/overview/add-to-calendar/AddToCalendar";
@@ -51,6 +52,7 @@ export function SummaryPanel({ analysis, ipo }: { analysis: IpoComprehensiveAnal
 
       <div className={cn("mt-8 grid items-start gap-8 lg:gap-12", bidCall && "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]")}>
         {bidCall && <BidCallVerdict result={bidCall} ipo={ipo} />}
+        {bidCall && <EarlyReadPanel ipo={ipo} call={bidCall.call} />}
         <ScoreVerdict baseScore={scoreOf({ analysis })} qibSignal={getQibSignal(ipo)} verdict={getVerdict(analysis)} />
       </div>
 

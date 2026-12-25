@@ -8,7 +8,8 @@ It's built on Next.js 15 (App Router), TypeScript, MongoDB and Tailwind CSS. The
 
 - Lists live, upcoming, closed and past IPOs, split by mainboard and SME.
 - Shows each IPO's score on fundamentals, risk, flexibility, performance and timing.
-- Calls each IPO Apply, Avoid or Wait for the listing, from total subscription (`lib/ipo/bid-call.ts`, which also holds the rule's record on 125 IPOs from one window of just over three months). It is not investment advice.
+- Calls each IPO Apply, Avoid or Wait for the listing, from total subscription (`lib/ipo/bid-call.ts`, which also holds the rule's record on 345 IPOs that opened in 2026). It is not investment advice.
+- Gives SME IPOs an early read while the call is still Wait, from anchor investors, lead managers, company value and share sold (`lib/ipo/early-read.ts`). It shows how similar past IPOs did on listing day.
 - Checks each company for the usual reasons a share disappoints its owners (`lib/ipo/trap-checks.ts`). These describe the company and do not predict the listing.
 - Charts financials with Recharts.
 - Serves published blog posts.

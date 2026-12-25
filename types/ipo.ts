@@ -68,6 +68,20 @@ export interface Ipo {
   issue?: IpoIssue;
   // Valuation ratios by normalised label ("roe", "roce", "price_to_book_value"); keys vary by IPO.
   ipo_valuation?: Record<string, string>;
+  early_read_inputs?: EarlyReadInputs;
+}
+
+/** What the engine knows about an IPO before bids come in, scored by getEarlyRead. Its lead_managers, as_of and sources stay in the database. */
+export interface EarlyReadInputs {
+  board: "mainboard" | "nse_sme" | "bse_sme";
+  anchor_state: "anchor" | "book_no_anchor" | "fixed" | null;
+  // Past IPOs with a known listing result by any of this issue's lead managers, and how many closed above the issue price.
+  lm_n: number | null;
+  lm_wins: number | null;
+  // Post-issue shares at the top of the price band, in crore.
+  market_cap_cr: number | null;
+  // Issue shares as percent of post-issue shares.
+  float_pct: number | null;
 }
 
 export interface UseOfProceedsItem {

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Clock } from 'lucide-react';
 import { IpoSectionProps, HomePageIpoProps } from '@/types/ipo-with-analysis';
 import { LiveIpoCard } from '@/components/home/ipo-card/LiveIpoCard';
+import { CallRecord } from '@/components/home/CallRecord';
 import { SectionHeading } from '@/components/home/SectionHeading';
 import { useBoard } from '@/components/home/BoardContext';
 import { bySubscription } from '@/components/home/by-subscription';
@@ -58,6 +59,7 @@ export function LiveIposSection({ ipos, upcoming, closed }: IpoSectionProps & { 
         linkLabel={fill(d.viewAllLabel, { count: ipos.length })}
         linkText={c.viewAll}
       />
+      <CallRecord />
       <SegmentedControl
         label={d.board}
         options={BOARDS.map((b) => ({ value: b, label: boardLabel(c.board, b) }))}
