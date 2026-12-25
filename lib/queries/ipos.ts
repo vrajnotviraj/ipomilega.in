@@ -98,13 +98,7 @@ function bucketIpos(ipoList: RawIpo[]) {
   live.sort((a, b) => timeOf(closeDateOf(a)) - timeOf(closeDateOf(b))); // closing soonest first
   past.sort((a, b) => timeOf(closeDateOf(b)) - timeOf(closeDateOf(a))); // most recently closed first
 
-  const listed = past.filter(hasListed);
-  return {
-    upcoming,
-    live,
-    past: listed,
-    closed: past.filter((ipo) => !hasListed(ipo)),
-  };
+  return { upcoming, live, closed: past.filter((ipo) => !hasListed(ipo)), past: past.filter(hasListed) };
 }
 
 /** Raw card documents. Only these are cached, since bucketing depends on today's date. */
@@ -180,7 +174,10 @@ export const getAnalysisBySlug = cache(cached(
       getTranslation('analysis', String(plain.analysis._id), lang),
       getTranslation('ipo', String(plain.ipo._id), lang),
     ]);
-    return { ipos_analysis: textWithoutGmp(stripCitations(localize(plain.analysis, translation))), ipo: localize(plain.ipo, ipoTranslation) } as unknown as AnalysisPage;
+    return {
+      ipos_analysis: textWithoutGmp(stripCitations(localize(plain.analysis, translation))),
+      ipo: localize(plain.ipo, ipoTranslation),
+    } as unknown as AnalysisPage;
   },
   'analysis-by-slug'
 ));

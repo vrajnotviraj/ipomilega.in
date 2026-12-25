@@ -1,4 +1,4 @@
-// Share copy for one IPO. The Share dialog and the link-preview metadata both read from here so they match.
+// Titles, canonical links and Open Graph for every page, and the share copy for one IPO, which the Share dialog and its link preview both use.
 import type { Metadata } from "next";
 import { daysFromToday, formatIpoDate, isPastFivePmIst } from "@/lib/ipo/format";
 import { fill, languageAlternates, type Locale, localePath, LOCALES, OG_LOCALE } from "@/lib/i18n/locales";
@@ -30,7 +30,7 @@ export const fitTitle = (title: string, max = 70): string => {
   return cut < 0 ? title : fitTitle(title.slice(0, cut), max);
 };
 
-/** Fits the title, and keeps the layout's " | IPO Milega" suffix only while the whole title fits Google's ~60 characters; otherwise the suffix would push the page's own words off the end. */
+/** The fitted title, without the layout's " | IPO Milega" suffix when the two together pass the ~60 characters Google shows. */
 export const titleFor = (title: string) => {
   const fitted = fitTitle(title);
   return fitted.length + " | IPO Milega".length > 60 ? { absolute: fitted } : fitted;

@@ -1,7 +1,7 @@
 import type { Ipo } from "@/types/ipo";
 import type { BidCall } from "@/lib/ipo/listing-call/bid-call";
 import { EARLY_READ_RECORD, getEarlyRead, type EarlyRead } from "@/lib/ipo/listing-call/early-read";
-import { daysFromToday, getIpoType } from "@/lib/ipo/format";
+import { daysFromToday, getIpoType, isSme } from "@/lib/ipo/format";
 import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
@@ -73,11 +73,11 @@ function ReadBody({ read, ipo, children }: { read: EarlyRead; ipo: Ipo; children
   );
 }
 
+/** Why there is no early read: a mainboard IPO, or an SME one whose anchor state is still to come or was not found. */
 function noReadNote(ipo: Ipo): string | null {
   const { none } = t().analysis.earlyRead;
-  const board = getIpoType(ipo);
-  if (board === "Mainboard") return none.mainboard;
-  if (!/sme/i.test(board)) return null;
+  if (getIpoType(ipo) === "Mainboard") return none.mainboard;
+  if (!isSme(ipo)) return null;
   // Past the opening day the anchor state is no longer on its way, so the line must not promise it.
   return (daysFromToday(ipo.ipo_dates?.ipo_open_date || ipo.open_date) ?? 0) >= 0 ? none.sme : none.anchorNotFound;
 }

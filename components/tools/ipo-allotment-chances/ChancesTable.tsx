@@ -11,8 +11,8 @@ import { t } from "@/lib/i18n/server";
 /** Every open, just closed and upcoming IPO with 1 in N and the subscription per category, server-rendered for crawlers. */
 export function ChancesTable({ ipos }: { ipos: ChanceIpo[] }) {
   const { common: c, ipo: words, toolAllotmentChances: d } = t();
-  // The shareholder column only when some IPO on the list has a quota.
   const board = (value: string) => (value === "SME" || value === "Mainboard" ? boardLabel(c.board, value) : null);
+  // The shareholder column only when some IPO on the list has a quota.
   const keys = categoriesFor(null).filter((key) => key !== "shareholder" || ipos.some((ipo) => categoriesFor(ipo).includes("shareholder")));
 
   return (

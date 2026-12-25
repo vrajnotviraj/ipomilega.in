@@ -4,11 +4,12 @@ import { QUESTIONS, readProspectus, type FactTone, type ProspectusFact } from "@
 import { fill, plural } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
+import { PANEL, PANEL_TITLE } from "@/components/analysis/primitives";
 import { Filled } from "@/components/tools/Filled";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { FactRows } from "./FactRows";
 import { PageStrip } from "./PageStrip";
-import { TONE_LOOK } from "./tone-look";
+import { TONE_LOOK } from "../tone-look";
 
 // A handful is as much as a reader takes in at once; the rest open on request.
 const POINTS_SHOWN = 5;
@@ -23,8 +24,8 @@ export function ProspectusPanel({ facts }: { facts?: ProspectusFacts }) {
   const more = points.slice(POINTS_SHOWN);
   // The home cards link here, and the browser jumps before the sticky header has set the page's scroll padding.
   return (
-    <section id="prospectus" aria-labelledby="prospectus-title" className="scroll-mt-48 rounded-[18px] border border-border bg-card p-5 sm:p-8">
-      <h2 id="prospectus-title" className="font-display text-2xl font-bold tracking-[-0.02em] text-balance sm:text-3xl">{d.title}</h2>
+    <section id="prospectus" aria-labelledby="prospectus-title" className={cn("scroll-mt-48", PANEL)}>
+      <h2 id="prospectus-title" className={PANEL_TITLE}>{d.title}</h2>
       <p className="mt-2 max-w-[65ch] text-pretty text-muted-foreground"><Filled template={d.intro} values={{ pages: facts.pages, questions: Object.keys(QUESTIONS).length }} /></p>
 
       <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">

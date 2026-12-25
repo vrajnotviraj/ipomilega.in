@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { CopyLinkButton } from "@/components/ui/CopyLinkButton";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
@@ -10,7 +10,9 @@ import { fill, localePath } from "@/lib/i18n/locales";
 import { formatRupees } from "@/lib/ipo/format";
 import { parseFields, PROFIT_RULES, profitOf, type ProfitFields, type ProfitRow, type ProfitStage } from "@/lib/ipo/tools/ipo-profit-calculator";
 import { SITE_URL } from "@/lib/seo/share";
+import type { Dictionary } from "@/messages";
 import { TOOL_PATH } from "@/components/layout/nav-links";
+import { StepButton } from "@/components/tools/StepButton";
 import { TOOL_H2 } from "@/components/tools/styles";
 import { Receipt } from "@/components/tools/ipo-profit-calculator/Receipt";
 
@@ -29,13 +31,22 @@ const readSearch = () => window.location.search;
 /** The starting inputs: the IPO and lots from a copied link (?ipo=<slug>&lots=<n>), else the latest listing, whose sell price is real. */
 function startFields(rows: ProfitRow[], search: string | null): Fields {
   const params = new URLSearchParams(search ?? "");
-  const row = rows.find((candidate) => candidate.slug && candidate.slug === params.get("ipo")) ?? rows.find((candidate) => candidate.stage === "listed") ?? rows[0];
+  const fromLink = rows.find((candidate) => candidate.slug && candidate.slug === params.get("ipo"));
+  const latestListing = rows.find((candidate) => candidate.stage === "listed");
+  const row = fromLink ?? latestListing ?? rows[0];
   const lots = Number(params.get("lots"));
   return {
     ...(row ? fromRow(row) : { slug: null, issue: "", lotShares: "", lots: 1, sell: "" }),
     ...(Number.isInteger(lots) && lots >= 1 && lots <= MAX_LOTS && { lots }),
     longTerm: false, brokerage: "0", dp: String(PROFIT_RULES.dpCharge), exempt: false, otherIncome: "0",
   };
+}
+
+/** The words for the sell price: the IPO's listing price, or the reader's own guess before it lists. Null for any other price. */
+function sellPriceWords(row: ProfitRow | null, sell: number, { form, receipt }: Dictionary["toolProfitCalculator"]) {
+  if (!row) return null;
+  if (row.stage !== "listed") return { hint: form.sellOwn, note: receipt.ownNote };
+  return sell === row.sell ? { hint: form.sellListing, note: receipt.listingNote } : null;
 }
 
 /** Inputs on the left, the receipt on the right from lg. The server renders the latest listing, so the default result is in the HTML. */
@@ -51,9 +62,7 @@ export function ProfitCalculator({ rows }: { rows: ProfitRow[] }) {
 
   const { invalid, sell, input } = parseFields(fields);
   const result = input && profitOf(input);
-  const soldAtListing = row?.stage === "listed" && sell === row.sell;
-  const isUnlisted = row !== null && row.stage !== "listed";
-  const priceNote = soldAtListing ? d.receipt.listingNote : isUnlisted ? d.receipt.ownNote : null;
+  const sellWords = sellPriceWords(row, sell, d);
 
   const pick = (slug: string) => {
     const next = rows.find((candidate) => candidate.slug === slug);
@@ -101,7 +110,7 @@ export function ProfitCalculator({ rows }: { rows: ProfitRow[] }) {
 
           <div className="mt-5">
             <NumberField id="pc-sell" label={f.sell} rupee value={fields.sell} invalid={invalid.sell} error={f.invalid} onChange={(sell) => set({ sell })}
-              hint={soldAtListing ? f.sellListing : isUnlisted ? f.sellOwn : undefined} />
+              hint={sellWords?.hint} />
           </div>
 
           <details className="mt-5 border-t border-border pt-4">
@@ -134,7 +143,7 @@ export function ProfitCalculator({ rows }: { rows: ProfitRow[] }) {
         </form>
 
         <div aria-live="polite" className="rounded-[18px] border border-border bg-card p-5 lg:sticky lg:top-24">
-          <Receipt result={result} lots={fields.lots} longTerm={fields.longTerm} note={priceNote && fill(priceNote, { price: formatRupees(sell) })} />
+          <Receipt result={result} lots={fields.lots} longTerm={fields.longTerm} note={sellWords && fill(sellWords.note, { price: formatRupees(sell) })} />
           <CopyLinkButton
             url={shareUrl}
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground press hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -171,19 +180,5 @@ function NumberField({ id, label, value, onChange, invalid, error, hint, rupee, 
       {hint && <p id={`${id}-hint`} className={HINT}>{hint}</p>}
       {showError && <p id={`${id}-error`} className="mt-1.5 text-xs text-destructive">{error}</p>}
     </div>
-  );
-}
-
-function StepButton({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      className="grid size-11 place-items-center rounded-full border border-border bg-card text-foreground press hover:bg-secondary disabled:pointer-events-none disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-    >
-      {children}
-    </button>
   );
 }

@@ -83,11 +83,17 @@ export function getLotShares(analysis: IpoComprehensiveAnalysis): number | undef
   return analysis.ipo_details?.shares || analysis.ipo_details?.lot_size;
 }
 
+/** To two decimals: 12.346 as 12.35. */
+export const round2 = (value: number) => Math.round(value * 100) / 100;
+
+/** An amount in crores with every digit it has: 1255.5 as "₹1,255.5 Cr". */
+export const croreText = (crores: number) => `${formatRupees(crores)} Cr`;
+
 /** The issue size as "₹255 Cr", or as the source writes it when it has no crore amount. Null when unknown. */
 export function getIssueSize(analysis: IpoComprehensiveAnalysis, ipo: Ipo): string | null {
   const size = ipoIssueSize(ipo) ?? formatIssueSize(analysis.ipo_details?.issue_size);
   const crores = size?.match(/([\d,]+(?:\.\d+)?)\s*cr/i)?.[1];
-  return crores ? `${formatRupees(Number(crores.replace(/,/g, "")))} Cr` : size;
+  return crores ? croreText(Number(crores.replace(/,/g, ""))) : size;
 }
 
 /** Whether any investor category has allotment odds yet. */
@@ -145,4 +151,5 @@ export function getShareFacts(analysis: IpoComprehensiveAnalysis, ipo: Ipo): Sha
   };
 }
 
+/** The entries with text in them. */
 export const nonBlank = (items: string[] | undefined) => (items ?? []).filter((item) => item.trim() !== "");

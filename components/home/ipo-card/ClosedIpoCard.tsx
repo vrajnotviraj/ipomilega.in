@@ -1,14 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Clock } from 'lucide-react';
-import { Ipo } from '@/types/ipo';
-import {
-  daysFromToday,
-  formatIpoDate,
-  formatTimes,
-  getAllotmentCheckUrl,
-  parseGainValue,
-} from '@/lib/ipo/format';
+import { daysFromToday, formatIpoDate, formatTimes, getAllotmentCheckUrl, parseGainValue } from '@/lib/ipo/format';
 import { scoreOf } from '@/lib/ipo/score';
 import { cn } from '@/lib/utils';
 import { useT } from '@/lib/i18n/client';
@@ -23,13 +16,12 @@ import { CardHeader, IpoCardProps } from './CardParts';
  */
 export function ClosedIpoCard({ ipo, analysis }: IpoCardProps) {
   const allotmentDays = daysFromToday(ipo?.ipo_dates?.basis_of_allotment);
-  const allotmentToday = allotmentDays === 0;
 
   return (
     <article
       className={cn(
         'flex flex-col gap-4 rounded-xl border p-4 sm:p-5',
-        allotmentToday ? 'card-lift border-primary bg-card' : 'border-transparent bg-secondary'
+        allotmentDays === 0 ? 'card-lift border-primary bg-card' : 'border-transparent bg-secondary'
       )}
     >
       <CardHeader ipo={ipo} analysis={analysis} aside={<Subscribed times={parseGainValue(ipo?.total_sr)} />} />
@@ -52,25 +44,18 @@ function Subscribed({ times }: { times: number | null }) {
   );
 }
 
+type AllotmentProps = { ipo: IpoCardProps['ipo']; allotmentDays: number | null };
+
 /** "Check allotment" pill once the basis of allotment is out (solid on the day), else "out soon" on the day, else the allotment date. */
-function AllotmentAction({ ipo, allotmentDays }: { ipo: Ipo | null; allotmentDays: number | null }) {
-  const { common: c, home } = useT();
-  const d = home.closedCard;
+function AllotmentAction({ ipo, allotmentDays }: AllotmentProps) {
+  const c = useT().common;
   const checkUrl = getAllotmentCheckUrl(ipo);
 
   if (!checkUrl) {
     return (
       <div className="inline-flex items-center justify-center gap-1.5 rounded-full border border-dashed border-primary/20 py-2 text-xs text-muted-foreground">
         <Clock className="size-3.5" strokeWidth={2} />
-        {allotmentDays === null ? (
-          d.allotmentDateTba
-        ) : allotmentDays === 0 ? (
-          d.allotmentOutSoon
-        ) : (
-          <span>
-            {d.allotment} <span className="font-mono tabular-nums">{formatIpoDate(ipo?.ipo_dates?.basis_of_allotment) ?? c.tba}</span>
-          </span>
-        )}
+        <AllotmentWait ipo={ipo} allotmentDays={allotmentDays} />
       </div>
     );
   }
@@ -91,5 +76,18 @@ function AllotmentAction({ ipo, allotmentDays }: { ipo: Ipo | null; allotmentDay
       {c.checkAllotment}
       <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
     </a>
+  );
+}
+
+/** When the allotment is due: "out soon" on the day, else its date. */
+function AllotmentWait({ ipo, allotmentDays }: AllotmentProps) {
+  const { common: c, home } = useT();
+  const d = home.closedCard;
+  if (allotmentDays === null) return d.allotmentDateTba;
+  if (allotmentDays === 0) return d.allotmentOutSoon;
+  return (
+    <span>
+      {d.allotment} <span className="font-mono tabular-nums">{formatIpoDate(ipo?.ipo_dates?.basis_of_allotment) ?? c.tba}</span>
+    </span>
   );
 }

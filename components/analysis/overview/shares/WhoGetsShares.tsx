@@ -1,10 +1,8 @@
 import type { IpoMarketLot } from "@/types/ipo";
-import { QuotaDonut } from "@/components/analysis/overview/shares/QuotaDonut";
+import { QuotaDonut, type Slice } from "@/components/analysis/overview/shares/QuotaDonut";
 import { t } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/locales";
 import { applicationLabel } from "@/lib/ipo/format";
-
-type Slice = { name: string; value: number; color: string };
 
 /** The quota split beside the minimum and maximum application per category. */
 export function WhoGetsShares({ slices, applicationRows }: { slices: Slice[]; applicationRows: IpoMarketLot[] }) {

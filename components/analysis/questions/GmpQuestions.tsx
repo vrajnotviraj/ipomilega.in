@@ -6,7 +6,7 @@ import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { whyOf } from "@/components/analysis/overview/summary/BidCallVerdict";
 import { checkRowsOf } from "@/components/analysis/overview/company/TrapChecks";
-import { listingSentence } from "@/components/analysis/overview/SignalSections";
+import { listingSentence } from "@/components/analysis/overview/ListingSection";
 import { canStillBid, gmpAnswerOf } from "@/components/analysis/questions/gmp-answer";
 import { ToolFaq } from "@/components/tools/ToolFaq";
 

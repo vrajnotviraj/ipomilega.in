@@ -1,6 +1,6 @@
 // Self-check: quick filters and sorting on /ipos. Run with: node components/ipos/model/views.check.mjs
 import assert from "node:assert/strict";
-import "../../../lib/at-paths.mjs";
+import "#lib/at-paths.mjs";
 
 const { compareBy, matchesQuick, clickSort } = await import("./views.ts");
 const { filtersFromQuery } = await import("./url.ts");

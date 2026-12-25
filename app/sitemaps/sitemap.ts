@@ -14,7 +14,11 @@ export const dynamic = 'force-dynamic';
 
 /** One <url> per language the page exists in, each listing every language as an alternate. */
 const entries = (path: string, lastModified?: string, locales: readonly Locale[] = LOCALES): MetadataRoute.Sitemap =>
-  locales.map((locale) => ({ url: `${SITE_URL}${localePath(locale, path)}`, lastModified, alternates: { languages: languageAlternates(path, SITE_URL, locales) } }));
+  locales.map((locale) => ({
+    url: `${SITE_URL}${localePath(locale, path)}`,
+    lastModified,
+    alternates: { languages: languageAlternates(path, SITE_URL, locales) },
+  }));
 
 /** The languages a translated page exists in. */
 async function translatedLocales() {

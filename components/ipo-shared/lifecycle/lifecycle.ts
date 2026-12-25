@@ -50,11 +50,11 @@ function stepsOf(raw: [StepName, string | undefined][]): Step[] {
 /** When a step happens, for the component showing it to word: today, tomorrow, within a week (or with no date), or on the date itself. */
 export type When = { kind: "today" | "tomorrow" | "inDays" | "onDate"; days: number; date: string };
 
-export const whenOf = (days: number, date = ""): When => ({
-  kind: days === 0 ? "today" : days === 1 ? "tomorrow" : days <= 7 || !date ? "inDays" : "onDate",
-  days,
-  date,
-});
+export function whenOf(days: number, date = ""): When {
+  if (days === 0) return { kind: "today", days, date };
+  if (days === 1) return { kind: "tomorrow", days, date };
+  return { kind: days <= 7 || !date ? "inDays" : "onDate", days, date };
+}
 
 /** The step a timeline is on: due today, else the next dated one, else the last one done. */
 export type Caption =

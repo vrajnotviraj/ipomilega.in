@@ -3,7 +3,7 @@ import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { cn } from "@/lib/utils";
 import { Disclosure } from "@/components/ui/Disclosure";
-import { TONE_LOOK } from "./tone-look";
+import { TONE_LOOK } from "../tone-look";
 
 /** One fact per row: what the prospectus states and its page. Each opens to why it matters. */
 export function FactRows({ facts, className }: { facts: ProspectusFact[]; className?: string }) {

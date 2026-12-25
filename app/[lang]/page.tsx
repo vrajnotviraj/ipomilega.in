@@ -3,7 +3,7 @@ import { LiveIposSection } from '@/components/home/LiveIposSection';
 import { ClosedIposSection } from '@/components/home/ClosedIposSection';
 import { IpoTicker } from '@/components/home/IpoTicker';
 import { PastIposSection } from '@/components/home/PastIposSection';
-import { UpcomingIposSection } from '@/components/home/UpcomingIpos';
+import { UpcomingIposSection } from '@/components/home/UpcomingIposSection';
 import { ScoreMethodology } from '@/components/home/ScoreMethodology';
 import { getIpoBuckets } from '@/lib/queries/ipos';
 import { QuotaTeaser } from '@/components/shareholder-quota/QuotaTeaser';
@@ -25,23 +25,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const lang = setLocale((await params).lang);
   const d = t().home.meta;
   return {
-  title: {
-    absolute: d.title,
-  },
-  description: d.description,
-  openGraph: {
-    ...openGraphBase(lang),
-    url: localePath(lang, '/'),
-    title: d.ogTitle,
-    description: d.ogDescription,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: d.ogTitle,
-    description: d.ogDescription,
-    creator: '@ipomilega',
-  },
-  alternates: alternatesFor(lang, '/'),
+    title: { absolute: d.title },
+    description: d.description,
+    openGraph: { ...openGraphBase(lang), url: localePath(lang, '/'), title: d.ogTitle, description: d.ogDescription },
+    twitter: { card: 'summary_large_image', title: d.ogTitle, description: d.ogDescription, creator: '@ipomilega' },
+    alternates: alternatesFor(lang, '/'),
   };
 }
 

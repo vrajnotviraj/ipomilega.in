@@ -29,7 +29,10 @@ const QUICK: Record<QuickKey, (row: Row) => boolean> = {
   oversubscribed: (row) => (subscribedTimesOf(row) ?? 0) >= 1,
   strongScore: (row) => scoreBand(scoreOf(row)) === "good",
   allotmentDue: (row) => (daysToStep(row, "Allot") ?? -1) >= 0,
-  listsThisWeek: (row) => { const days = daysToStep(row, "List"); return days !== null && days >= 0 && days <= 7; },
+  listsThisWeek: (row) => {
+    const days = daysToStep(row, "List");
+    return days !== null && days >= 0 && days <= 7;
+  },
   heldUp: (row) => (heldGainOf(row) ?? 0) > 0,
   heldDown: (row) => (heldGainOf(row) ?? 0) < 0,
   held25: (row) => (heldGainOf(row) ?? 0) >= 25,
@@ -70,7 +73,7 @@ export function compareBy({ by, dir }: Sort) {
   const sign = dir === "asc" ? 1 : -1;
   return (a: Row, b: Row) => {
     const [x, y] = [of(a), of(b)];
-    if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+    if (x === null || y === null) return Number(x === null) - Number(y === null);
     const order = kind === "text" ? String(x).localeCompare(String(y)) : Number(x) - Number(y);
     return sign * order || scoreOf(b) - scoreOf(a);
   };

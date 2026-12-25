@@ -76,7 +76,7 @@ export interface Ipo {
   prospectus_points?: number;
 }
 
-/** The engine's answers to its fixed questions on the prospectus, read by lib/ipo/prospectus-facts.ts. */
+/** The engine's answers to its fixed questions on the prospectus, read by lib/ipo/company/prospectus-facts.ts. */
 export interface ProspectusFacts {
   /** Pages in the prospectus PDF. */
   pages: number;

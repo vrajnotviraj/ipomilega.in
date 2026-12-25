@@ -1,6 +1,13 @@
 import { getRiskTextColor } from "@/lib/ipo/score";
 import { cn } from "@/lib/utils";
 
+/** A large bordered card, one per block of the overview, and its title. */
+export const PANEL = "rounded-[18px] border border-border bg-card p-5 sm:p-8";
+export const PANEL_TITLE = "font-display text-2xl font-bold tracking-[-0.02em] text-balance sm:text-3xl";
+
+/** The h2 of a smaller card. */
+export const CARD_TITLE = "font-display text-lg font-bold leading-tight tracking-[-0.015em] text-balance sm:text-xl";
+
 /** A 0-10 score as a large display figure with a mono "/10", in the current text colour. */
 export function ScoreFigure({ score }: { score: number }) {
   return (

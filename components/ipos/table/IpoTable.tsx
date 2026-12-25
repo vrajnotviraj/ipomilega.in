@@ -14,6 +14,7 @@ import { Figure, Stage } from "@/components/ipos/table/Figures";
 import { SortHeader } from "@/components/ipos/table/SortHeader";
 
 const TH = "px-4 py-3 text-xs font-medium uppercase tracking-[0.04em] text-muted-foreground";
+const FIGURE_TD = "px-4 py-4 font-mono text-sm tabular-nums text-foreground";
 
 /** IPO list: a table on wide screens (with the score where it has room, from xl), stacked rows on phones. Rows with an analysis open it on click, column titles sort. */
 export function IpoTable({ rows, filters, onSort }: { rows: Row[]; filters: Filters; onSort: (by: SortBy) => void }) {
@@ -61,9 +62,9 @@ export function IpoTable({ rows, filters, onSort }: { rows: Row[]; filters: Filt
               className={cn("border-b border-border last:border-b-0", hasAnalysis(row) && "cursor-pointer transition-colors duration-150 hover:bg-secondary/60")}
             >
               <td className="px-4 py-4"><Company row={row} /></td>
-              {showBidding && <td className="px-4 py-4 font-mono text-sm tabular-nums text-foreground">{isPastBidding(row) ? null : (priceBandOf(row) ?? d.common.na)}</td>}
-              <td className="px-4 py-4 font-mono text-sm tabular-nums text-foreground">{issueSizeOf(row) ?? d.common.sizeTba}</td>
-              {showListed && <td className="px-4 py-4 font-mono text-sm tabular-nums text-foreground">{isListed(row) ? (listingDateOf(row) ?? d.common.tba) : null}</td>}
+              {showBidding && <td className={FIGURE_TD}>{isPastBidding(row) ? null : (priceBandOf(row) ?? d.common.na)}</td>}
+              <td className={FIGURE_TD}>{issueSizeOf(row) ?? d.common.sizeTba}</td>
+              {showListed && <td className={FIGURE_TD}>{isListed(row) ? (listingDateOf(row) ?? d.common.tba) : null}</td>}
               <td className="px-4 py-4 text-right font-mono text-sm tabular-nums text-foreground">{subscribedOf(row)}</td>
               {!onlyListed && <td className="px-4 py-4">{callOf(row) && <BidCallPill ipo={row.ipo} />}</td>}
               {showBidding && <td className="hidden px-4 py-4 xl:table-cell">{!isPastBidding(row) && <ScorePill value={scoreOf(row)} />}</td>}

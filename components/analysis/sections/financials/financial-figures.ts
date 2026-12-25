@@ -12,9 +12,6 @@ export interface FinancialHighlight {
   isLoss: boolean;
 }
 
-/** A report figure in crores; the feed writes them as strings, sometimes with commas. */
-export const croresOf = (raw: string | undefined) => parseGainValue(raw) ?? 0;
-
 /** A short chart label: "FY25" for a year ending in March, "Sep 24" for any other period end, else the period as written. */
 export function periodLabel(period: string): string {
   const time = periodTime(period);
@@ -80,10 +77,11 @@ function percentChange(current: number, previous: number | null) {
 
 type Figure = "revenue" | "profit_after_tax" | "assets";
 
+/** Profit as a percent of revenue, or null without both. */
 const marginOf = (report: FinancialReport) => {
-  const revenue = croresOf(report.revenue);
+  const revenue = parseGainValue(report.revenue);
   const profit = parseGainValue(report.profit_after_tax);
-  return revenue > 0 && profit !== null ? (profit / revenue) * 100 : null;
+  return revenue !== null && revenue > 0 && profit !== null ? (profit / revenue) * 100 : null;
 };
 
 /** Revenue, profit, net margin and assets for the latest year, each with its change on the year before. */

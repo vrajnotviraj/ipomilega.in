@@ -1,6 +1,6 @@
 import type { HomePageIpoProps } from '@/types/ipo-with-analysis';
 import type { IpoComprehensiveAnalysis } from '@/types/ipo-comprehensive-analysis';
-import { getDaysUntilClosing, getIpoType, parseGainValue } from '@/lib/ipo/format';
+import { getDaysUntilClosing, isSme, parseGainValue } from '@/lib/ipo/format';
 import { fill } from '@/lib/i18n/locales';
 
 // ---------- Scores ----------
@@ -73,7 +73,7 @@ export const getQibSignal = (
 ): QibSignal | null => {
   const qib = parseGainValue(ipo?.qib_sr);
   if (qib === null || qib < 0) return null;
-  if (qib === 0 && /sme/i.test(getIpoType(ipo))) return null;
+  if (qib === 0 && isSme(ipo)) return null;
 
   const daysToClose = getDaysUntilClosing(ipo);
   if (daysToClose === null || daysToClose > 0) return null;

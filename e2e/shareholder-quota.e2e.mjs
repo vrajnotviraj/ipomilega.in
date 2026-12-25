@@ -3,9 +3,8 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { launch } from "./browser.mjs";
+import { launch, SITE } from "./browser.mjs";
 
-const SITE = process.env.E2E_URL ?? "http://localhost:3000";
 const LANGS = { en: "", hi: "/hi", gu: "/gu" };
 const words = (lang) => JSON.parse(readFileSync(new URL(`../messages/${lang}/quota.json`, import.meta.url)));
 

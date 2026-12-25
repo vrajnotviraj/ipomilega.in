@@ -19,7 +19,8 @@ export async function ShareholderQuotaCard({ name, ipo }: { name: string; ipo: I
   if (!quotaIpo.lastBuyDate && !quota.ipos.includes(quotaIpo)) return null;
   const d = t().analysis.tools;
   const parent = shortName(quotaIpo.parents[0]);
-  const dated = isPastLastBuyIst(quotaIpo.lastBuyDate) ? d.quotaPast : quotaIpo.recordDate ? d.quotaDatedRecord : d.quotaDated;
+  const datedIfAhead = quotaIpo.recordDate ? d.quotaDatedRecord : d.quotaDated;
+  const dated = isPastLastBuyIst(quotaIpo.lastBuyDate) ? d.quotaPast : datedIfAhead;
 
   return (
     <section id="shareholder-quota" aria-labelledby="shareholder-quota-title" className="scroll-mt-24 rounded-xl border border-border bg-card p-4 sm:p-5">
@@ -29,7 +30,9 @@ export async function ShareholderQuotaCard({ name, ipo }: { name: string; ipo: I
       <p className="mt-2 max-w-[65ch] text-pretty text-foreground">
         {quotaIpo.lastBuyDate
           ? fill(dated, {
-              parent, date: formatIpoDate(quotaIpo.lastBuyDate, true) ?? "", record: formatIpoDate(quotaIpo.recordDate, true) ?? "",
+              parent,
+              date: formatIpoDate(quotaIpo.lastBuyDate, true) ?? "",
+              record: formatIpoDate(quotaIpo.recordDate, true) ?? "",
             })
           : fill(d.quotaNoDate, { parent })}
       </p>

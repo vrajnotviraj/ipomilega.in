@@ -7,9 +7,7 @@ import { LiveLabel } from "@/components/ui/LiveLabel";
 import { UpdatedAt } from "@/components/ui/UpdatedAt";
 import { TOOL_PATH } from "@/components/layout/nav-links";
 import { Filled } from "@/components/tools/Filled";
-import {
-  formatIpoDate, formatRupees, formatTimes, getAllotmentProbability, getProbabilityColor,
-} from "@/lib/ipo/format";
+import { formatIpoDate, formatRupees, formatTimes, getAllotmentProbability, getProbabilityColor } from "@/lib/ipo/format";
 import { t } from "@/lib/i18n/server";
 import { fill, plural } from "@/lib/i18n/locales";
 import { cn } from "@/lib/utils";

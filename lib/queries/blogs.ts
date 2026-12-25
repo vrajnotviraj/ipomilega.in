@@ -10,7 +10,7 @@ import { mergedPaths, RETIRED_KIND, SECTION_KINDS } from '@/lib/blog/merge';
 import { blogWithoutGmp } from '@/lib/without-gmp/documents';
 
 /** Posts readers may see: published or scheduled with a published_at in the past, plus older published posts without one. */
-export function liveFilter() {
+function liveFilter() {
   const now = new Date().toISOString();
   return { $or: [{ status: 'published', published_at: null }, { status: { $in: ['published', 'scheduled'] }, published_at: { $lte: now } }] };
 }

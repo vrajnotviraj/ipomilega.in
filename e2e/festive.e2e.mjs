@@ -2,10 +2,9 @@
 // Run: npm run test:e2e (E2E_URL=http://localhost:3000 by default)
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { launch } from "./browser.mjs";
+import { launch, SITE } from "./browser.mjs";
 
 const { seasonNow } = await import("../components/festive/season/season.ts");
-const SITE = process.env.E2E_URL ?? "http://localhost:3000";
 
 let browser;
 before(async () => (browser = await launch()));

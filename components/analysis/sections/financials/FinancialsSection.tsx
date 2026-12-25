@@ -1,9 +1,9 @@
 import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysis";
 import type { FinancialReport, Ipo } from "@/types/ipo";
-import { formatRupees } from "@/lib/ipo/format";
 import { withoutMisprints } from "@/lib/ipo/company/financial-years";
 import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
+import { croreText } from "@/components/analysis/analysis-facts";
 import { Prose, SectionHeading } from "@/components/analysis/primitives";
 import { FinancialTrendChart } from "@/components/analysis/sections/financials/FinancialTrendChart";
 import { getFinancialHighlights, partYear, sortReports } from "@/components/analysis/sections/financials/financial-figures";
@@ -22,8 +22,8 @@ export function FinancialsSection({ analysis, ipo }: { analysis: IpoComprehensiv
   const ofsCr = ipo.issue?.offer_for_sale_cr;
   const offer = fundamentals.offer_structure && {
     ...fundamentals.offer_structure,
-    ...(typeof freshCr === "number" && { fresh_issue: `${formatRupees(freshCr)} Cr` }),
-    ...(typeof ofsCr === "number" && { offer_for_sale: `${formatRupees(ofsCr)} Cr` }),
+    ...(typeof freshCr === "number" && { fresh_issue: croreText(freshCr) }),
+    ...(typeof ofsCr === "number" && { offer_for_sale: croreText(ofsCr) }),
   };
   const { reports, dated } = sortReports(withoutMisprints(analysis.financialReport ?? []));
   const hasCards = fundamentals.debt || offer;

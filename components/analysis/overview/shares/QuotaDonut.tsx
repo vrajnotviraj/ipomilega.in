@@ -1,7 +1,7 @@
 import { Eyebrow } from "@/components/analysis/primitives";
 import { t } from "@/lib/i18n/server";
 
-type Slice = { name: string; value: number; color: string };
+export type Slice = { name: string; value: number; color: string };
 
 const SIZE = 130;
 const CENTER = SIZE / 2;

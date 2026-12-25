@@ -1,6 +1,6 @@
 import type { Ipo } from "@/types/ipo";
 import { APPLY_FROM, BID_CALL_RECORD, getBoardRecord, type BidCallResult } from "@/lib/ipo/listing-call/bid-call";
-import { formatIpoDate, getIpoType } from "@/lib/ipo/format";
+import { formatIpoDate, isSme } from "@/lib/ipo/format";
 import { locale, t } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/messages";
@@ -39,7 +39,7 @@ export function BidCallVerdict({ result, ipo }: { result: BidCallResult; ipo: Ip
                 ipos, from: APPLY_FROM, applyUp: apply.listedUp, applyGain: apply.averageGain, avoidUp: avoid.listedUp, avoidGain: avoid.averageGain,
               })}
         </p>
-        {/sme/i.test(getIpoType(ipo)) && <p>{d.sme}</p>}
+        {isSme(ipo) && <p>{d.sme}</p>}
       </div>
     </section>
   );
@@ -63,6 +63,6 @@ function BoardRecord({ call, ipo }: { call: "apply" | "avoid"; ipo: Ipo }) {
 
 /** The sentence for the call's reason, worded as so far or in all for the figures that can still move. */
 export function whyOf({ reason, final, total }: BidCallResult, why: Dictionary["analysis"]["bidCall"]["why"]) {
-  const template = final && reason === "strong" ? why.strongFinal : final && reason === "thin" ? why.thinFinal : why[reason];
-  return fill(template, { total: total ?? "", from: APPLY_FROM });
+  const finalWhy = { ...why, strong: why.strongFinal, thin: why.thinFinal };
+  return fill((final ? finalWhy : why)[reason], { total: total ?? "", from: APPLY_FROM });
 }

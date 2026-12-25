@@ -1,9 +1,9 @@
 // Self-check: the timeline caption picked from lifecycle steps. Run with: node components/ipo-shared/lifecycle/lifecycle.check.mjs
 import assert from "node:assert/strict";
-import "../../../lib/at-paths.mjs";
+import "#lib/at-paths.mjs";
 
 const { ipoLifecycleSteps, lifecycleCaption } = await import("./lifecycle.ts");
-const { isPastFivePmIst } = await import("../../../lib/ipo/format.ts");
+const { isPastFivePmIst } = await import("#lib/ipo/format.ts");
 
 const step = (name, days, state, date = "12 Oct") => ({ name, date, days, state });
 

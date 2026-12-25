@@ -1,6 +1,6 @@
 // Self-check: how the GMP question is answered in every IPO state. Run with: node components/analysis/questions/gmp-answer.check.mjs
 import assert from "node:assert/strict";
-import "../../../lib/at-paths.mjs";
+import "#lib/at-paths.mjs";
 
 const { canStillBid, gmpAnswerOf } = await import("./gmp-answer.ts");
 

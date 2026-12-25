@@ -34,17 +34,20 @@ const entityTitleOf = (ipo: Ipo) => {
   return hasListed(ipo) ? listedTitle : entityTitle
 }
 
+/** True when the IPO is on the shareholder quota list. */
+async function hasShareholderQuota(slug: string) {
+  const { buyBefore, ipos, closed } = await getShareholderQuotaIpos()
+  return [...buyBefore, ...ipos, ...closed].some((row) => row.slug === slug)
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang: langParam, id } = await params
   const lang = setLocale(langParam)
   const data = await getAnalysisBySlug(id, lang)
-  const analysis = data?.ipos_analysis
-  const ipo = data?.ipo
   const d = t().analysis
 
-  if (!analysis) {
-    const name = await getIpoNameBySlug(id)
-    if (name === null) await missingIpo(id, lang)
+  if (!data) {
+    const name = await pendingIpoName(id, lang)
     return {
       title: name ? fill(d.meta.pendingTitle, { name }) : d.meta.pendingTitleNoName,
       description: d.meta.pendingDescription,
@@ -52,14 +55,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     }
   }
 
+  const { ipos_analysis: analysis, ipo } = data
+  const path = `/analysis/${id}`
   // The title drops "Limited", as searchers do; a quota IPO leads with the quota, which is what people search it for.
-  const quota = await getShareholderQuotaIpos()
-  const hasQuota = [...quota.buyBefore, ...quota.ipos, ...quota.closed].some((row) => row.slug === (ipo?.slug ?? id))
-  const facts = getShareFacts(analysis, ipo!)
   const name = shortName(analysis.company_name)
-  const title = fill(hasQuota ? d.meta.quotaTitle : entityTitleOf(ipo!), { name })
-
-  const description = buildShareDescription({ ...facts, companyName: name, score: adjustedScoreOf({ analysis, ipo: ipo! }) }, d.share, lang)
+  const title = fill((await hasShareholderQuota(ipo.slug ?? id)) ? d.meta.quotaTitle : entityTitleOf(ipo), { name })
+  const shareFacts = { ...getShareFacts(analysis, ipo), companyName: name, score: adjustedScoreOf({ analysis, ipo }) }
+  const description = buildShareDescription(shareFacts, d.share, lang)
 
   return {
     title: titleFor(title),
@@ -67,25 +69,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     // Names the per-IPO card explicitly, since openGraphBase's site card would otherwise win.
     openGraph: {
       ...openGraphBase(lang),
-      images: [{ url: `/analysis/${id}/opengraph-image`, width: 1200, height: 630, alt: fill(d.meta.imageAlt, { name: analysis.company_name, site: SITE_NAME }) }],
+      images: [{ url: `${path}/opengraph-image`, width: 1200, height: 630, alt: fill(d.meta.imageAlt, { name: analysis.company_name, site: SITE_NAME }) }],
       type: 'article',
       title,
       description,
-      url: localePath(lang, `/analysis/${id}`),
+      url: localePath(lang, path),
       publishedTime: analysis.created_at ? String(analysis.created_at) : undefined,
       modifiedTime: analysis.updated_at ? String(analysis.updated_at) : undefined,
       section: d.meta.section,
     },
-
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      creator: '@ipomilega',
-    },
-
-    ...(await indexingFor('analysis', analysis._id, lang, `/analysis/${id}`)),
-
+    twitter: { card: 'summary_large_image', title, description, creator: '@ipomilega' },
+    ...(await indexingFor('analysis', analysis._id, lang, path)),
     category: 'Finance',
   }
 }
@@ -125,9 +119,11 @@ function AnalysisInProgress() {
   )
 }
 
-/** A slug no IPO has: redirects to the IPO a duplicate was merged into, else 404. */
-async function missingIpo(id: string, lang: Locale): Promise<never> {
-  const merged = await getMergedIpoSlug(id)
+/** The name of an IPO whose analysis is pending. A slug no IPO has redirects to the IPO a duplicate was merged into, else 404s. */
+async function pendingIpoName(slug: string, lang: Locale): Promise<string> {
+  const name = await getIpoNameBySlug(slug)
+  if (name !== null) return name
+  const merged = await getMergedIpoSlug(slug)
   if (merged) permanentRedirect(localePath(lang, `/analysis/${merged}`))
   notFound()
 }
@@ -138,8 +134,8 @@ export default async function AnalysisPage({ params }: Params) {
   const data = await getAnalysisBySlug(id, lang)
 
   if (!data) {
-    // A slug no IPO has is a real 404; an IPO whose analysis is pending gets the noindexed placeholder.
-    if ((await getIpoNameBySlug(id)) === null) await missingIpo(id, lang)
+    // Redirects or 404s when no IPO has the slug.
+    await pendingIpoName(id, lang)
     return <AnalysisInProgress />
   }
 

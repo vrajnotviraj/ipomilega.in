@@ -1,5 +1,5 @@
 import type { Ipo } from '@/types/ipo';
-import { getDaysUntilClosing, getIpoType, hasListed, isPastFivePmIst, parseGainValue } from '@/lib/ipo/format';
+import { getDaysUntilClosing, getIpoType, hasListed, isSme, isPastFivePmIst, parseGainValue } from '@/lib/ipo/format';
 import record from './bid-record.json' with { type: 'json' };
 
 export type BidCall = 'apply' | 'avoid' | 'wait';
@@ -20,7 +20,12 @@ export interface BidCallResult {
 export const APPLY_FROM = 5;
 
 const { apply, avoid } = record.year_2026.overall;
-const inPercent = ({ ipos, winners, win_share, mean_return }: typeof apply) => ({ ipos, winners, listedUp: Math.round(win_share * 100), averageGain: Math.round(mean_return * 1000) / 10 });
+const inPercent = ({ ipos, winners, win_share, mean_return }: typeof apply) => ({
+  ipos,
+  winners,
+  listedUp: Math.round(win_share * 100),
+  averageGain: Math.round(mean_return * 1000) / 10,
+});
 
 /**
  * How the rule did on the IPOs that opened in 2026 and listed, by final subscription: the percent that closed above the issue price on
@@ -31,11 +36,12 @@ export const BID_CALL_RECORD = { ipos: apply.ipos + avoid.ipos, apply: inPercent
 type BoardFields = Partial<Pick<Ipo, 'ipo_type' | 'subscription_date_range' | 'ipo_details' | 'early_read_inputs'>>;
 
 function recordBoardOf(ipo: BoardFields): 'mainboard' | 'nse_sme' | 'bse_sme' | 'overall' {
-  const type = getIpoType(ipo);
-  if (type === 'Mainboard') return 'mainboard';
+  if (getIpoType(ipo) === 'Mainboard') return 'mainboard';
   if (ipo.early_read_inputs) return ipo.early_read_inputs.board;
-  const exchange = /sme/i.test(type) ? (ipo.ipo_details?.ipo_listing ?? '') : '';
-  return /nse/i.test(exchange) ? 'nse_sme' : /bse/i.test(exchange) ? 'bse_sme' : 'overall';
+  const exchange = ipo.ipo_details?.ipo_listing ?? '';
+  if (!isSme(ipo)) return 'overall';
+  if (/nse/i.test(exchange)) return 'nse_sme';
+  return /bse/i.test(exchange) ? 'bse_sme' : 'overall';
 }
 
 /** How IPOs with this call did on the IPO's own board, in 2026 and in all years, or on all boards when its board is unknown. */

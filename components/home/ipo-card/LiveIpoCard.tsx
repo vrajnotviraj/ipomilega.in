@@ -14,13 +14,14 @@ import { CardHeader, IpoCardProps, Stat } from './CardParts';
 /** Card for an IPO open for bidding. Shows demand and odds once bids are in, else issue size and a link to the analysis. */
 export function LiveIpoCard({ ipo, analysis }: IpoCardProps) {
   const hasBids = parseGainValue(ipo?.qib_sr) !== null || parseGainValue(ipo?.total_sr) !== null;
+  const hasAnalysis = scoreOf({ analysis }) > 0;
 
   return (
     <article className="card-lift flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-5">
       <CardHeader ipo={ipo} analysis={analysis} />
       <EarlyReadTags ipo={ipo} />
-      <ProspectusPoints ipo={ipo} hasAnalysis={scoreOf({ analysis }) > 0} />
-      {hasBids ? <BidStats ipo={ipo} /> : <PreBidStats ipo={ipo} hasAnalysis={scoreOf({ analysis }) > 0} />}
+      <ProspectusPoints ipo={ipo} hasAnalysis={hasAnalysis} />
+      {hasBids ? <BidStats ipo={ipo} /> : <PreBidStats ipo={ipo} hasAnalysis={hasAnalysis} />}
     </article>
   );
 }

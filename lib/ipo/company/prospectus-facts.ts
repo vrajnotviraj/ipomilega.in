@@ -80,10 +80,12 @@ export function readProspectus(stored: Pick<ProspectusFacts, 'answers'> | null |
     const tone = row && tones[row.answer];
     return tone ? [{ name, answer: row.answer, group, tone, page: row.page ?? null }] : [];
   });
+  const points = facts.filter((fact) => fact.tone === 'look');
+  const rest = facts.filter((fact) => fact.tone !== 'look');
   const count = (tone: FactTone) => facts.filter((fact) => fact.tone === tone).length;
   return {
-    points: facts.filter((fact) => fact.tone === 'look'),
-    topics: GROUPS.map((group) => ({ group, facts: facts.filter((fact) => fact.group === group && fact.tone !== 'look') })).filter(({ facts }) => facts.length > 0),
-    counts: { look: count('look'), clear: count('clear'), note: count('note'), missing: Object.keys(QUESTIONS).length - facts.length },
+    points,
+    topics: GROUPS.map((group) => ({ group, facts: rest.filter((fact) => fact.group === group) })).filter((topic) => topic.facts.length > 0),
+    counts: { look: points.length, clear: count('clear'), note: count('note'), missing: Object.keys(QUESTIONS).length - facts.length },
   };
 }

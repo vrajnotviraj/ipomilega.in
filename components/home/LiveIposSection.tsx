@@ -19,8 +19,12 @@ import { cn } from '@/lib/utils';
 import { whenOf } from '@/components/ipo-shared/lifecycle/lifecycle';
 import { whenText } from '@/components/ipo-shared/lifecycle/LifecycleTrack';
 
-const closingGroupLabel = (days: number, d: Dictionary) =>
-  days === Infinity ? d.home.live.closeDateTba : days === 0 ? d.ipo.lifecycle.close.today : fill(d.ipo.lifecycle.close.next, { when: whenText(whenOf(days), d) });
+/** The heading over a group of cards: closes today, closes in some days, or close date not announced. */
+function closingGroupLabel(days: number, d: Dictionary) {
+  if (days === Infinity) return d.home.live.closeDateTba;
+  if (days === 0) return d.ipo.lifecycle.close.today;
+  return fill(d.ipo.lifecycle.close.next, { when: whenText(whenOf(days), d) });
+}
 
 /** Groups IPOs by days left to bid, soonest first and unknown close dates last; most subscribed first within a group. */
 function groupByClosingDay(ipos: HomePageIpoProps[]) {

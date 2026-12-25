@@ -27,6 +27,9 @@ export const getIpoType = (ipo: {
   return 'N/A';
 };
 
+/** True for an IPO on NSE SME or BSE SME. */
+export const isSme = (ipo: Parameters<typeof getIpoType>[0]) => /sme/i.test(getIpoType(ipo));
+
 /** The board in the reader's language: "Mainboard" and "SME" translated, anything else as is. */
 export const boardLabel = <T extends string | null | undefined>(words: { mainboard: string; sme: string }, board: T): string | T =>
   board === 'Mainboard' ? words.mainboard : board === 'SME' ? words.sme : board;

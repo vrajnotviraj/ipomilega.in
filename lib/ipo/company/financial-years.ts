@@ -34,8 +34,14 @@ export const withoutMisprints = (reports: (FinancialReport & { reserves_and_surp
   reports.map((report) => {
     const isUnsignedLoss = (parseGainValue(report.profit_after_tax) ?? 0) > 0 && isAbove(report.expense, report.revenue);
     const isNetWorthTooLow = isAbove(report.reserves_and_surplus, report.net_worth, 1.1);
-    const isRevenueAssets = parseGainValue(report.revenue) !== null && parseGainValue(report.revenue) === parseGainValue(report.assets);
-    return { ...report, ...(isRevenueAssets && { revenue: '' }), ...(isUnsignedLoss && { profit_after_tax: '' }), ...(isNetWorthTooLow && { net_worth: undefined }) };
+    const revenue = parseGainValue(report.revenue);
+    const isRevenueAssets = revenue !== null && revenue === parseGainValue(report.assets);
+    return {
+      ...report,
+      ...(isRevenueAssets && { revenue: '' }),
+      ...(isUnsignedLoss && { profit_after_tax: '' }),
+      ...(isNetWorthTooLow && { net_worth: undefined }),
+    };
   });
 
 /** Whether both figures are known and the first is above the second times `margin`. */

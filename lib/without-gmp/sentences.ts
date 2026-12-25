@@ -20,24 +20,30 @@ export const isAboutGmp = (text: string) => mentionsGmp(text) || DERIVED.test(te
 
 const AND = "(?:and|&|और|तथा|एवं|અને|તેમજ)";
 const ADJECTIVES = String.raw`(?:(?:an?|latest|live|current|unofficial|zero|अनौपचारिक|अनऑफिशियल|लाइव|અનૌપચારિક|બિનસત્તાવાર|અનઓફિશિયલ|લાઇવ)\s+)*`;
-/** GMP as one item of a list: "GMP", "unofficial GMP", "the grey market premium (GMP)". */
-const ITEM = String.raw`${ADJECTIVES}(?:${GREY_MARKET}(?:\s+(?:premium|प्रीमियम|પ્રીમિયમ))?(?:\s*\(GMP\))?|${SHORT_NAME})`;
-const LIST_END = String.raw`(?=\s*(?:[.।!?:|\]]|$)|\s+(?:की|का|के|को|देखें|दिए))`;
+/** GMP as one item of a list: "GMP", "unofficial GMP quote", "grey market premium (GMP)". */
+const ITEM = String.raw`${ADJECTIVES}(?:${GREY_MARKET}(?:\s+(?:premium|प्रीमियम|પ્રીમિયમ))?(?:\s*\(GMP\))?|${SHORT_NAME})(?:\s+(?:quote|कोट|ક્વોટ|કોટ)(?![\p{L}\p{M}]))?`;
+// "GMP की समीक्षा" (a review of price and GMP) ends a list. "GMP के आधार पर" and "GMP का डेटा" (based on GMP, GMP data) do not.
+const LIST_END = String.raw`(?=\s*(?:[.।!?:|\]]|$)|\s+(?:की|को|देखें|दिए)(?![\p{L}\p{M}]))`;
+// The comma in "However, GMP ..." does not separate list items.
+const LIST_COMMA = "(?<!however|हालांकि|જોકે),";
+const DETERMINER = "(?:the|its|their)";
 const pattern = (source: string) => new RegExp(source, "giu");
 
 const LIST_RULES: [RegExp, string][] = [
   // "a price band of ₹59 to ₹62 and an unofficial GMP of ₹10 as of 2 am." loses its last clause.
-  [pattern(String.raw`(?:,|\s+(?:and|with))+\s+(?:${ITEM}\s+(?:quote\s+)?(?:of|at|flat)\b|(?:and\s+)?zero\s+${SHORT_NAME}).*?(?=[.!]?$)`), ""],
+  [pattern(String.raw`(?:,|\s+(?:and|with))+\s+(?:${ITEM}\s+(?:of|at|flat)\b|(?:and\s+)?zero\s+${SHORT_NAME}).*?(?=[.!]?$)`), ""],
   // The same clause in Hindi and Gujarati: "... है और GMP 10 है।"
   [pattern(String.raw`\s(है|છે)\s+${AND}\s[^।]*(?:${GREY_MARKET}|${SHORT_NAME})[^।]*(?=[.।]$)`), " $1"],
-  // "GMP, financials and risks"
-  [pattern(String.raw`(^|[:|[]\s*|\b(?:the|its|their)\s+)${ITEM}(?:\s*,|\s+${AND})\s+`), "$1"],
-  // "price, GMP, dates" and "price, GMP and dates"
-  [pattern(String.raw`,\s*${ITEM}(?=\s*,|\s+${AND}\s)`), ""],
-  // "dates, price and GMP"
-  [pattern(String.raw`,\s*([^,:|[\]]+?)\s+(${AND})\s+${ITEM}${LIST_END}`), " $2 $1"],
+  // "price, GMP, dates" and "price, the latest GMP and dates"
+  [pattern(String.raw`${LIST_COMMA}\s*(?:the\s+)?${ITEM}(?=\s*,|\s+${AND}\s)`), ""],
+  // "the GMP and the company's growth"
+  [pattern(String.raw`\b${DETERMINER}\s+${ITEM}\s+${AND}\s+(?=${DETERMINER}\s)`), ""],
+  // "GMP, financials and risks", but not "the GMP, which was 0" or "the GMP and want to follow it"
+  [pattern(String.raw`(^|[:|[]\s*|\b${DETERMINER}\s+)${ITEM}(?:\s*,|\s+${AND})\s+(?!(?:${DETERMINER}|which|want)\s)`), "$1"],
+  // "dates, price and GMP" and "dates, price, and GMP"
+  [pattern(String.raw`${LIST_COMMA}\s*([^,:|[\]]+?),?\s+(${AND})\s+${ITEM}${LIST_END}`), " $2 $1"],
   // "price and GMP", "price, GMP"
-  [pattern(String.raw`(?:,|\s+${AND})\s*${ITEM}${LIST_END}`), ""],
+  [pattern(String.raw`(?:${LIST_COMMA}|\s+${AND})\s*${ITEM}${LIST_END}`), ""],
 ];
 
 /** The text without GMP where it is one item of a list or a closing clause. */

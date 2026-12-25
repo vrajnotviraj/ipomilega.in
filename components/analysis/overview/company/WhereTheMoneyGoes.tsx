@@ -1,9 +1,8 @@
-import { formatRupees, type UseOfProceeds } from "@/lib/ipo/format";
+import type { UseOfProceeds } from "@/lib/ipo/format";
 import { cn } from "@/lib/utils";
-import { Eyebrow } from "@/components/analysis/primitives";
+import { croreText, round2 } from "@/components/analysis/analysis-facts";
+import { Eyebrow, PANEL, PANEL_TITLE } from "@/components/analysis/primitives";
 import { t } from "@/lib/i18n/server";
-
-const crore = (value: number) => `${formatRupees(value)} Cr`;
 
 // Purpose colours: ink at falling strengths. The offer for sale uses muted grey.
 const PURPOSE_SHADES = ["100%", "78%", "58%", "42%", "30%", "20%"];
@@ -38,7 +37,7 @@ export function WhereTheMoneyGoes({ proceeds }: { proceeds: UseOfProceeds }) {
       <MoneyPanel>
         <p className="max-w-[65ch] text-pretty text-base">
           {d.money.ofsOnly}
-          {ofsCr ? <> {d.money.allOfIt} <span className="font-mono tabular-nums">{crore(ofsCr)}</span> {d.money.goesToSellers}</> : d.money.itAllGoesToSellers}
+          {ofsCr ? <> {d.money.allOfIt} <span className="font-mono tabular-nums">{croreText(ofsCr)}</span> {d.money.goesToSellers}</> : d.money.itAllGoesToSellers}
         </p>
       </MoneyPanel>
     );
@@ -49,8 +48,8 @@ export function WhereTheMoneyGoes({ proceeds }: { proceeds: UseOfProceeds }) {
     <MoneyPanel>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-10">
         <dl className="grid grid-cols-2 content-start gap-4 lg:grid-cols-1">
-          {freshCr !== null && <Split label={d.money.toCompany} value={crore(freshCr)} note={d.freshIssue} />}
-          {ofsCr !== null && <Split label={d.money.toSellers} value={crore(ofsCr)} note={ofsCr ? d.money.offerForSale : d.money.noOfferForSale} muted />}
+          {freshCr !== null && <Split label={d.money.toCompany} value={croreText(freshCr)} note={d.freshIssue} />}
+          {ofsCr !== null && <Split label={d.money.toSellers} value={croreText(ofsCr)} note={ofsCr ? d.money.offerForSale : d.money.noOfferForSale} muted />}
         </dl>
         <div className="min-w-0">
           <SegmentBar segments={segments} />
@@ -63,8 +62,8 @@ export function WhereTheMoneyGoes({ proceeds }: { proceeds: UseOfProceeds }) {
 
 function MoneyPanel({ children }: { children: React.ReactNode }) {
   return (
-    <section aria-labelledby="money-heading" className="rounded-[18px] border border-border bg-card p-5 sm:p-8">
-      <h2 id="money-heading" className="mb-5 font-display text-2xl font-bold tracking-[-0.02em] text-balance sm:text-3xl">
+    <section aria-labelledby="money-heading" className={PANEL}>
+      <h2 id="money-heading" className={cn("mb-5", PANEL_TITLE)}>
         {t().analysis.money.title}
       </h2>
       {children}
@@ -107,7 +106,7 @@ function PurposeList({ segments }: { segments: Segment[] }) {
           <span className="mt-1 size-2.5 shrink-0 rounded-full" style={{ backgroundColor: segment.color }} aria-hidden="true" />
           <span className="min-w-0 flex-1 text-pretty">{segment.label}</span>
           <span className="shrink-0 text-right font-mono tabular-nums">
-            {segment.amountCr === null ? <span className="text-muted-foreground">{notStated}</span> : crore(Math.round(segment.amountCr * 100) / 100)}
+            {segment.amountCr === null ? <span className="text-muted-foreground">{notStated}</span> : croreText(round2(segment.amountCr))}
             {segment.share !== null && <span className="block text-xs text-muted-foreground">{Math.round(segment.share)}%</span>}
           </span>
         </li>

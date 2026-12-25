@@ -70,13 +70,16 @@ function fullYearRoce(valuation: Record<string, string> | undefined, returnOnNet
  */
 export function RatioList({ fundamentals, reports, valuation }: { fundamentals: Fundamentals; reports: FinancialReport[]; valuation?: Record<string, string> }) {
   const d = t().analysis.financials;
+  const { financial_ratios: stated, revenue_details: statedRevenue } = fundamentals;
   const returns = returnsOnNetWorth(reports);
   const debt = debtToEquity(reports, valuation?.debt_to_equity_ratio, fundamentals.assets_and_liabilities?.debt_to_equity_ratio);
+  const growth = revenueCagr(reports);
+  const statedGrowth = reports.length < 2 ? ratioText(statedRevenue?.revenue_cagr || null, "%") : null;
   const ratios = [
-    { label: d.returnOnEquity, value: percentText(returns.onAverage) ?? ratioText(valuation?.roe, "%") ?? ratioText(fundamentals.financial_ratios?.return_on_equity, "%") },
+    { label: d.returnOnEquity, value: percentText(returns.onAverage) ?? ratioText(valuation?.roe, "%") ?? ratioText(stated?.return_on_equity, "%") },
     { label: d.debtToEquity, value: ratioText(debt?.toFixed(2)) },
-    { label: d.currentRatio, value: ratioText(fundamentals.financial_ratios?.current_ratio) },
-    { label: d.revenueCagr, value: percentText(revenueCagr(reports)) ?? (reports.length < 2 ? ratioText(fundamentals.revenue_details?.revenue_cagr || null, "%") : null) },
+    { label: d.currentRatio, value: ratioText(stated?.current_ratio) },
+    { label: d.revenueCagr, value: percentText(growth) ?? statedGrowth },
     { label: "ROCE", value: fullYearRoce(valuation, returns.onClosing) },
     { label: d.returnOnNetWorth, value: percentText(returns.onClosing) ?? ratioText(valuation?.return_on_net_worth_ronw, "%") },
     { label: d.navPerShare, value: ratioText(valuation?.net_asset_value_nav) },
