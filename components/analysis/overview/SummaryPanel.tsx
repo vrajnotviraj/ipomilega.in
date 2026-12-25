@@ -3,6 +3,7 @@ import type { Ipo } from "@/types/ipo";
 import { ArrowUpRight } from "lucide-react";
 import { boardLabel, getAllotmentCheckUrl, getIpoType, getIssueStage, type IssueStage } from "@/lib/ipo/format";
 import { getBidCall } from "@/lib/ipo/bid-call";
+import { BELOW_ISSUE_RECORD, closedBelowIssue } from "@/lib/ipo/after-listing";
 import { applyQibAdjustment, describeQibAdjustment, getQibSignal, getRiskTextColor, scoreBand, scoreOf } from "@/lib/ipo/score";
 import { shortName } from "@/lib/ipo/tools/shareholder-quota-eligibility";
 import { RESEARCH_AUTHOR } from "@/lib/seo/json-ld";
@@ -20,6 +21,7 @@ import { getHeadlineFigures, type HeadlineFigure } from "@/components/analysis/o
 import { IssueTimeline } from "@/components/analysis/overview/IssueTimeline";
 import { AddToCalendar } from "@/components/analysis/overview/add-to-calendar/AddToCalendar";
 import { Eyebrow } from "@/components/analysis/primitives";
+import { Filled } from "@/components/tools/Filled";
 
 /**
  * The top of the page: company, what it does and its status, the bid call beside the overall score, the three numbers
@@ -60,6 +62,13 @@ export function SummaryPanel({ analysis, ipo }: { analysis: IpoComprehensiveAnal
         <HeadlineFigures figures={figures} />
         <KeyFacts analysis={analysis} ipo={ipo} alreadyShown={figures.map((figure) => figure.label)} />
       </div>
+
+      {/* The call is gone once an IPO lists, so this record sits under the listing figures. */}
+      {/sme/i.test(getIpoType(ipo)) && closedBelowIssue(ipo) && (
+        <p className="mt-6 max-w-[65ch] text-pretty text-sm text-muted-foreground">
+          <Filled template={d.analysis.bidCall.belowIssue} values={BELOW_ISSUE_RECORD} />
+        </p>
+      )}
 
       {/* Phones show the calendar button under the dates; from sm it sits in the header row. */}
       <div className="mt-8 grid gap-4 rounded-xl bg-secondary p-4 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6">

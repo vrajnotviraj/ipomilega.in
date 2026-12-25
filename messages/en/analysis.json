@@ -94,6 +94,7 @@
     "scope": "The score rates the company. This call rates the bid for the listing, so a high score can sit beside Avoid.",
     "record": "How the rule did on {ipos} IPOs that opened in 2026: at {from}x or more, {applyUp}% closed above the issue price on listing day and the group averaged +{applyGain}%. Under {from}x, {avoidUp}% did too and the group averaged {avoidGain}%. Past listings do not promise the next one.",
     "sme": "SME listings swing harder: in 2026, 10 of 96 strongly subscribed ones still fell over 5%.",
+    "belowIssue": "Closed below its issue price on listing day. Of {below} SME IPOs that did so from 2022 to 2025, {belowBeat} beat the market index over the next year. Of {others} that closed at or above it, {othersBeat} did. This is a past record, not a forecast.",
     "boardRecord": {
       "apply": "{winners} of {ipos} {board} IPOs subscribed {from}x or more closed above their issue price in 2026, and {allWinners} of {allIpos} since {since}.",
       "avoid": "{winners} of {ipos} {board} IPOs subscribed under {from}x closed above their issue price in 2026, and {allWinners} of {allIpos} since {since}.",

@@ -42,6 +42,8 @@ export interface Ipo {
   ipo_name: string;
   ipo_price: string;
   listing_price: string;
+  /** The listing-day close, from the engine's prices job. */
+  listing_close?: string;
   listing_gain: string;
   last_price?: string; // latest close, absent until the prices job reaches the IPO
   ipo_market_lot: IpoMarketLot[];
