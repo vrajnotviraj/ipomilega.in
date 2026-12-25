@@ -556,6 +556,7 @@
     "priceToBook": "Price to book",
     "trendTitle": "Financial performance trend",
     "amountInCrores": "Amount ₹ in crores",
+    "partYear": "{period} covers {months} months, not a full year.",
     "debt": "Debt on the company",
     "whoIsSelling": "Who is selling, and why",
     "promotersSelling": "Promoters selling",

@@ -2,10 +2,11 @@ import type { IpoComprehensiveAnalysis } from "@/types/ipo-comprehensive-analysi
 import type { FinancialReport, Ipo } from "@/types/ipo";
 import { formatRupees } from "@/lib/ipo/format";
 import { withoutMisprints } from "@/lib/ipo/financial-years";
+import { fill } from "@/lib/i18n/locales";
 import { t } from "@/lib/i18n/server";
 import { Prose, SectionHeading } from "@/components/analysis/primitives";
 import { FinancialTrendChart } from "@/components/analysis/sections/financials/FinancialTrendChart";
-import { getFinancialHighlights, sortReports } from "@/components/analysis/sections/financials/financial-figures";
+import { getFinancialHighlights, partYear, sortReports } from "@/components/analysis/sections/financials/financial-figures";
 import { DebtCard, OfferStructureCard } from "@/components/analysis/sections/financials/FundamentalsCards";
 import { Highlights, RatioList } from "@/components/analysis/sections/financials/Highlights";
 
@@ -60,6 +61,7 @@ function TrendAndSummary({ reports, summary }: { reports: FinancialReport[]; sum
 
 function TrendPanel({ reports }: { reports: FinancialReport[] }) {
   const d = t().analysis.financials;
+  const part = partYear(reports);
   return (
     <div className="min-w-0 rounded-[18px] bg-secondary p-4 sm:p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
@@ -67,6 +69,7 @@ function TrendPanel({ reports }: { reports: FinancialReport[] }) {
         <span className="font-mono text-xs text-muted-foreground">{d.amountInCrores}</span>
       </div>
       <FinancialTrendChart reports={reports} />
+      {part && <p className="mt-3 text-xs text-muted-foreground">{fill(d.partYear, part)}</p>}
     </div>
   );
 }

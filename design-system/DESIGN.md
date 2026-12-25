@@ -191,6 +191,7 @@ Every design change has to keep these numbers:
 
 - Homepage Lighthouse (mobile) performance must not drop below master's. Accessibility 100, best practices 100, SEO 100. CLS 0.
 - CSS is inlined into the HTML (`experimental.inlineCss`), so every KB is paid on every page. Keep utilities compact and don't let Tailwind scan docs folders (see the `@source not` lines in `app/globals.css`).
+- The financial trend is two bar charts: revenue (with expense only when the source states it), then profit after tax on its own scale. Every bar carries its figure, so there is no value axis or tooltip. A part-year period gets a note under the charts.
 - Charts (recharts) load through `next/dynamic` and stay out of the first-load bundle. Analytics load on idle.
 - Four font files at most on English pages, five on Hindi and Gujarati pages. Only the LCP font is preloaded.
 - Animations are CSS only and move only `transform` and `opacity`. Don't add a JS animation library. Infinite animations (`pulse-ring`, `glint`) stay small and composited.

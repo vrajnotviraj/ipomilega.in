@@ -556,6 +556,7 @@
     "priceToBook": "પ્રાઇસ ટુ બુક",
     "trendTitle": "નાણાકીય પરફોર્મન્સનો ટ્રેન્ડ",
     "amountInCrores": "રકમ ₹ કરોડમાં",
+    "partYear": "{period} માં ફક્ત {months} મહિનાના આંકડા છે, આખા વર્ષના નહીં.",
     "debt": "કંપની પરનું દેવું",
     "whoIsSelling": "કોણ વેચે છે, અને કેમ",
     "promotersSelling": "પ્રમોટર્સ વેચે છે",

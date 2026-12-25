@@ -556,6 +556,7 @@
     "priceToBook": "प्राइस टू बुक",
     "trendTitle": "फाइनेंशियल परफॉर्मेंस ट्रेंड",
     "amountInCrores": "रकम ₹ करोड़ में",
+    "partYear": "{period} में सिर्फ {months} महीने के आंकड़े हैं, पूरे साल के नहीं।",
     "debt": "कंपनी पर कर्ज",
     "whoIsSelling": "कौन बेच रहा है, और क्यों",
     "promotersSelling": "प्रमोटर बेच रहे हैं",

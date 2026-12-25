@@ -22,7 +22,15 @@ export function periodLabel(period: string): string {
   const date = new Date(time);
   const shortYear = String(date.getFullYear()).slice(2);
   if (date.getMonth() === 2) return `FY${shortYear}`;
-  return `${date.toLocaleDateString("en-GB", { month: "short" })} ${shortYear}`;
+  return `${date.toLocaleDateString("en-US", { month: "short" })} ${shortYear}`;
+}
+
+/** The latest period when it covers part of a year, with its months since 31 March. Null when no report shows the year ends in March. */
+export function partYear(reports: FinancialReport[]): { period: string; months: number } | null {
+  const endMonths = reports.map((report) => periodTime(report.period_ended || "")).map((time) => (time === null ? null : new Date(time).getMonth()));
+  const latest = endMonths.at(-1);
+  if (latest == null || latest === 2 || !endMonths.includes(2)) return null;
+  return { period: periodLabel(reports.at(-1)!.period_ended), months: (latest + 10) % 12 };
 }
 
 /** A period's end as "31 Mar 2026", else the period as written. */
