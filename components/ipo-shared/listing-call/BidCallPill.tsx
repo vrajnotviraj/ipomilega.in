@@ -1,16 +1,18 @@
 "use client";
 
-import { getBidCall } from "@/lib/ipo/listing-call/bid-call";
+import { getBidCall, type BidCall } from "@/lib/ipo/listing-call/bid-call";
 import { useT } from "@/lib/i18n/client";
 import { cn } from "@/lib/utils";
 import { BID_CALL_LOOK } from "@/components/ipo-shared/listing-call/bid-call-look";
 
 type BidCallPillProps = { ipo: Parameters<typeof getBidCall>[0]; className?: string };
 
-/** Apply, Avoid or Wait as an icon and a word. Nothing once the IPO lists or while its closing date is unknown. */
-export function BidCallPill({ ipo, className }: BidCallPillProps) {
+/** An IPO's call. Nothing once it lists or while its closing date is unknown. */
+export const BidCallPill = ({ ipo, className }: BidCallPillProps) => <CallPill call={getBidCall(ipo)?.call ?? null} className={className} />;
+
+/** Apply, Avoid or Wait as an icon and a word. */
+export function CallPill({ call, className }: { call: BidCall | null; className?: string }) {
   const words = useT().ipo.bidCall;
-  const call = getBidCall(ipo)?.call;
   if (!call) return null;
 
   const { Icon, text, tint } = BID_CALL_LOOK[call];

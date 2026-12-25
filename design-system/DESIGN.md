@@ -149,9 +149,10 @@ These are the site's existing patterns, restyled with the tokens above.
 - **Company checks ("Before you hold it"):** white 18px panel, two columns from md, rows split by hairlines, flags first. A flag is an amber triangle and "Watch", a pass a green check and "Clear". A check without data is left out.
 - **Prospectus facts ("What the prospectus says"):** white 18px panel after the company checks. First one line of counts, the points to look at in display type and the rest at 14px, each with the icon its rows use: amber triangle for look, green check for clear, muted info circle for good to know, muted question mark for not found. Then the page strip: the prospectus as one line from first page to last, a tall amber mark for each point to look at and a short ink mark for every other fact. Then two columns from lg: at most 5 points with the rest behind a `Disclosure`, and the other facts folded by topic. A row is one sentence and its mono page number, and opens to why it matters. Never a score, a total grade or red.
 - **Prospectus line (home cards):** one muted 12px text link with a document icon, "4 points to look at in the prospectus", at least 44px tall. Hidden at zero.
-- **Status tiles (/ipos):** buttons with `aria-pressed`. The active tile is ink with chalk text. 2 columns on phones, 5 from sm.
-- **Open now strip (/ipos):** surface panel, radius 18px, at most 6 cards closing soonest first, plus an "N more in the table below" line.
-- **IPO table (/ipos):** a table from lg, stacked rows below. Columns: company, price band, issue size, our call / listing, timeline, score.
+- **IPO list header (/ipos):** title 34 → 44px (smaller than other pages, so the first IPO shows on the first screen), the date with today's line, then search and board beside it. The title reads "Listed IPOs" on the Listed tab.
+- **Stage tabs (/ipos):** Open, Upcoming, Closed, Listed with counts, one shown at a time. The ink underline marks the chosen tab. The first stage with IPOs opens. Search covers every stage and opens the one with the match.
+- **IPO rows (/ipos):** grouped under the next date ("Closes today" on marigold), each group a white panel. A row shows two figures and our call (score while upcoming); the arrow unfolds dates and the rest. Columns from lg, two lines below.
+- **Results panel (/ipos, Listed):** ink panel with how many listed above the issue price, the same split at our call's subscription, and a chart of gains whose bars filter the list. Under the other tabs a small strip of it leads to Listed.
 - **Lifecycle track:** Open, Close, Allot and List as four dots on a line. Done is ink, today marigold, future hollow.
 - **Analysis summary panel:** white 18px panel with the h1, then the call panel beside a bordered score panel of the same height (score, verdict, key facts at its foot), then the headline figures as three full-width tiles and the timeline. Once listed there is no call, so the score panel takes the full row with the key facts beside the score.
 - **About page:** from lg each heading sits left and its text right, on the same two columns as the "What we do" cards.
@@ -168,7 +169,7 @@ Motion follows the same rules Apple's interfaces do: things move like physical o
 | Utility | Feeling | Natural reference | Used on |
 |---|---|---|---|
 | `card-lift` | "It responds to me" | A cork bobbing up on water and settling | Cards: float up on hover, dip on press |
-| `press` | Something gave way under my finger | A pressed spring pushing back | Pills, segmented control, status tiles, pager, "View all" |
+| `press` | Something gave way under my finger | A pressed spring pushing back | Pills, segmented control, pager, "View all" |
 | `reveal`, `reveal-stagger` | Calm, things arriving in order | Leaves landing and settling, one after another | Sections below the fold, card grids, table rows and the lists on the details page, in waves of three |
 | `grow-in` | A value filling up to where it belongs; progress toward today | Water filling a channel, a stem growing toward light | Subscription, money and risk-mix bars, the issue timeline's progress line, the reached part of a lifecycle track, the planner's money timeline, the shareholder quota How to apply rail |
 | `bloom` | The verdict opening up | A flower opening from its centre | The score radar |

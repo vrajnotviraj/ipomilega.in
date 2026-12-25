@@ -3,78 +3,65 @@
 import { Suspense, useState } from "react";
 import { Building2 } from "lucide-react";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Disclaimer } from "@/components/ui/Disclaimer";
 import { QuotaTeaser } from "@/components/shareholder-quota/QuotaTeaser";
 import { useT } from "@/lib/i18n/client";
-import { FilterUrlSync } from "@/components/ipos/filters/FilterUrlSync";
-import { IpoFilters } from "@/components/ipos/filters/IpoFilters";
-import { StatusTiles } from "@/components/ipos/filters/StatusTiles";
-import { OpenNowStrip } from "@/components/ipos/open-now/OpenNowStrip";
-import { IpoTable } from "@/components/ipos/table/IpoTable";
-import { Pager } from "@/components/ipos/table/Pager";
-import { PAGE_SIZE, applyFilters, countByBoard, matchBoardAndSearch } from "@/components/ipos/model/query";
-import { clickSort, defaultSortOf } from "@/components/ipos/model/views";
-import type { Filters, Row, SortBy } from "@/components/ipos/model/types";
+import { ListHeader } from "@/components/ipos/header/ListHeader";
+import { StageTabs, panelId, tabId } from "@/components/ipos/header/StageTabs";
+import { FilterUrlSync } from "@/components/ipos/model/FilterUrlSync";
+import { firstStageOf, matchBoardAndSearch, searchFor } from "@/components/ipos/model/query";
+import { STAGES, type Filters, type Row, type Stage } from "@/components/ipos/model/types";
+import { defaultFilters, filtersFromQuery, pathFromFilters } from "@/components/ipos/model/url";
+import { ListedResults } from "@/components/ipos/results/ListedResults";
+import { ResultsTeaser } from "@/components/ipos/results/ResultsTeaser";
+import { StageGroups } from "@/components/ipos/stages/StageGroups";
 
-/** The /ipos page: status tiles, the IPOs open now, then every IPO with search, filters, sorting and pages. */
-export default function IposClient({ rows, initialPage, quotaCount }: { rows: Row[]; initialPage: number; quotaCount: number }) {
-  const w = useT().ipos.page;
-  const [filters, setFilters] = useState<Filters>({ status: "all", board: "all", query: "", sort: defaultSortOf("all"), quick: null });
+type Props = { rows: Row[]; today: string; initialPage: number; quotaCount: number };
+
+/** The list: a tab per stage, each showing the figures that matter at that stage. Search covers every stage. */
+export default function IposClient({ rows, today, initialPage, quotaCount }: Props) {
+  const w = useT().ipos;
+  const firstStage = firstStageOf(rows);
+  const [filters, setFilters] = useState<Filters>(defaultFilters(initialPage > 1 ? "Listed" : firstStage));
   const [page, setPage] = useState(initialPage);
 
-  const searchedRows = matchBoardAndSearch(rows, filters);
-  const matchingRows = applyFilters(rows, filters);
-  const pageRows = matchingRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const showOpenNow = (filters.status === "all" || filters.status === "Open") && !filters.query.trim();
+  const isSearching = filters.query.trim() !== "";
+  const matching = matchBoardAndSearch(rows, filters);
+  const rowsAt = (stage: Stage) => matching.filter((row) => row.stage === stage);
 
-  const setFiltersAndRestart = (next: Filters) => {
+  const showFilters = (next: Filters) => {
     setFilters(next);
     setPage(1);
   };
-  const updateFilters = (next: Partial<Filters>) => setFiltersAndRestart({ ...filters, ...next });
-  const showStatus = (status: Filters["status"]) => updateFilters({ status, sort: defaultSortOf(status), quick: null });
-  const sortBy = (by: SortBy) => updateFilters({ sort: clickSort(filters.sort, by) });
+  const change = (next: Partial<Filters>) => showFilters({ ...filters, ...next });
+  const search = (query: string) => showFilters(searchFor(query, rows, filters));
+  const openLink = (params: URLSearchParams) => {
+    const linked = filtersFromQuery(params, firstStage);
+    showFilters(linked.query ? searchFor(linked.query, rows, linked) : linked);
+  };
 
   return (
-    <div className="app-container min-h-screen pt-24 pb-16">
+    <div className="mt-4">
       <Suspense fallback={null}>
-        <FilterUrlSync filters={filters} page={page} onFilters={setFiltersAndRestart} />
+        <FilterUrlSync path={pathFromFilters(filters, page, firstStage)} onLink={openLink} />
       </Suspense>
 
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <h1 className="type-hero text-[44px] text-balance text-foreground sm:text-[60px]">{w.heading}</h1>
-        <p className="text-sm text-muted-foreground">
-          <span className="font-mono tabular-nums text-foreground">{matchingRows.length}</span> {w.of}{" "}
-          <span className="font-mono tabular-nums">{rows.length}</span> {w.ipos}
-        </p>
-      </header>
+      <ListHeader rows={rows} today={today} filters={filters} onSearch={search} onBoard={(board) => change({ board })} />
+      <StageTabs value={filters.stage} countOf={(stage) => rowsAt(stage).length} onChange={(stage) => change({ stage })} />
 
-      <StatusTiles rows={searchedRows} value={filters.status} onChange={showStatus} />
-
-      <div className="mt-4">
-        <QuotaTeaser count={quotaCount} />
-      </div>
-
-      {showOpenNow && (
-        <div className="mt-6">
-          <OpenNowStrip rows={searchedRows.filter((row) => row.status === "Open")} />
+      {STAGES.map((stage) => (
+        <div key={stage} role="tabpanel" id={panelId(stage)} aria-labelledby={tabId(stage)} hidden={stage !== filters.stage}>
+          {rowsAt(stage).length === 0 ? (
+            <EmptyState icon={Building2} title={isSearching ? w.page.noneFound : w.stages.none} hint={isSearching ? w.page.tryAnother : w.stages.seeOthers} />
+          ) : stage === "Listed" ? (
+            <ListedResults rows={rowsAt(stage)} filters={filters} page={page} onChange={change} onPage={setPage} />
+          ) : (
+            <StageGroups stage={stage} rows={rowsAt(stage)} />
+          )}
+          {stage === "Upcoming" && <div className="mt-6"><QuotaTeaser count={quotaCount} /></div>}
         </div>
-      )}
+      ))}
 
-      <div className="mt-8 mb-4">
-        <IpoFilters filters={filters} boardCounts={countByBoard(rows, filters)} onChange={updateFilters} />
-      </div>
-
-      {matchingRows.length === 0 ? (
-        <EmptyState icon={Building2} title={w.noneFound} hint={w.tryAnother} />
-      ) : (
-        <div className="overflow-hidden rounded-xl border border-border bg-card">
-          <IpoTable rows={pageRows} filters={filters} onSort={sortBy} />
-          <Pager page={page} total={matchingRows.length} onPage={setPage} />
-        </div>
-      )}
-
-      <Disclaimer className="mt-6 max-w-[65ch]" />
+      {filters.stage !== "Listed" && !isSearching && <ResultsTeaser rows={rowsAt("Listed")} onOpen={() => change({ stage: "Listed" })} />}
     </div>
   );
 }

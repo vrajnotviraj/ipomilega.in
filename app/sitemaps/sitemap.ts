@@ -42,11 +42,14 @@ export async function generateSitemaps() {
 export default async function sitemap({ id }: { id: Promise<string> }): Promise<MetadataRoute.Sitemap> {
   switch (await id) {
     case 'pages': {
-      const quota = await getShareholderQuotaIpos();
+      const [quota, analyses] = await Promise.all([getShareholderQuotaIpos(), getAnalysisSlugs()]);
+      // The list changes when an IPO on it does.
+      const listChangedAt = analyses.map(({ updated_at }) => updated_at ?? '').sort().at(-1);
       // The quota list and the planner are tools too, but live under /ipos.
       const tools = TOOL_LINKS.map((tool) => tool.href).filter((href) => href.startsWith('/tools/'));
       return [
-        ...['/', '/ipos', '/ipos/planner', '/tools', ...tools, '/blogs', '/about'].flatMap((path) => entries(path)),
+        ...['/', '/ipos/planner', '/tools', ...tools, '/blogs', '/about'].flatMap((path) => entries(path)),
+        ...entries('/ipos', listChangedAt || undefined),
         ...entries('/ipos/shareholder-quota', quota.checkedAt ?? undefined),
       ];
     }

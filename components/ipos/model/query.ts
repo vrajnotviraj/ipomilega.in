@@ -1,42 +1,29 @@
-import { getIpoType } from "@/lib/ipo/format";
-import { ipoLifecycleSteps } from "@/components/ipo-shared/lifecycle/lifecycle";
-import type { HomePageIpoProps } from "@/types/ipo-with-analysis";
-import { nameOf } from "@/components/ipos/model/cells";
-import { compareBy, matchesQuick } from "@/components/ipos/model/views";
-import type { BoardCounts, Filters, Row, Status } from "@/components/ipos/model/types";
+import type { StepName } from "@/components/ipo-shared/lifecycle/lifecycle";
+import { STAGES, type Filters, type Row, type Stage } from "@/components/ipos/model/types";
 
 export const PAGE_SIZE = 10;
 
-/** /ipos for page 1, /ipos/<n> after. */
-export const ipoPagePath = (page: number) => (page === 1 ? "/ipos" : `/ipos/${page}`);
+/** The dated step of that name. */
+export const stepOf = (row: Row, name: StepName) => row.steps.find((step) => step.name === name && step.days !== null);
 
-/** Merges the four buckets into one list, tagging each IPO with its status and lifecycle. Call on the server. */
-export function toRows(buckets: { live: HomePageIpoProps[]; upcoming: HomePageIpoProps[]; closed: HomePageIpoProps[]; past: HomePageIpoProps[] }): Row[] {
-  const tag = (items: HomePageIpoProps[], status: Status): Row[] =>
-    items.map((item) => ({ ...item, status, steps: ipoLifecycleSteps(item) }));
-  return [...tag(buckets.live, "Open"), ...tag(buckets.upcoming, "Upcoming"), ...tag(buckets.closed, "Closed"), ...tag(buckets.past, "Listed")];
-}
-
-export const matchesStatus = (row: Row, status: Filters["status"]) => status === "all" || row.status === status;
+/** The first stage that has IPOs. */
+export const firstStageOf = (rows: Row[]): Stage => STAGES.find((stage) => rows.some((row) => row.stage === stage)) ?? "Open";
 
 /** Rows on the chosen board whose name matches the search. */
 export function matchBoardAndSearch(rows: Row[], { board, query }: Pick<Filters, "board" | "query">): Row[] {
   const search = query.trim().toLowerCase();
-  return rows
-    .filter((row) => board === "all" || getIpoType(row.ipo) === board)
-    .filter((row) => !search || nameOf(row).toLowerCase().includes(search));
+  return rows.filter((row) => (board === "all" || row.board === board) && row.name.toLowerCase().includes(search));
 }
 
-/** Rows matching the status, board, search and quick filter, in the chosen order. */
-export function applyFilters(rows: Row[], filters: Filters): Row[] {
-  return matchBoardAndSearch(rows, filters)
-    .filter((row) => matchesStatus(row, filters.status) && matchesQuick(row, filters.quick))
-    .sort(compareBy(filters.sort));
-}
+/** The filters after typing a search: stays on the current stage if it has a match, else moves to the first stage, or board, that does. */
+export function searchFor(query: string, rows: Row[], filters: Filters): Filters {
+  const next: Filters = { ...filters, query, show: null };
+  if (!query.trim()) return next;
 
-/** Rows per board tab for the current search, status and quick filter. */
-export function countByBoard(rows: Row[], { query, status, quick }: Filters): BoardCounts {
-  const matching = matchBoardAndSearch(rows, { board: "all", query }).filter((row) => matchesStatus(row, status) && matchesQuick(row, quick));
-  const countOf = (board: string) => matching.filter((row) => getIpoType(row.ipo) === board).length;
-  return { all: matching.length, Mainboard: countOf("Mainboard"), SME: countOf("SME") };
+  const board = matchBoardAndSearch(rows, next).length > 0 ? next.board : "all";
+  const found = matchBoardAndSearch(rows, { board, query });
+  if (found.length === 0) return next;
+
+  const isOnStage = found.some((row) => row.stage === next.stage);
+  return { ...next, board, stage: isOnStage ? next.stage : firstStageOf(found) };
 }

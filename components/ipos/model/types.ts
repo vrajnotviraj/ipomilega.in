@@ -1,17 +1,47 @@
-import type { HomePageIpoProps } from "@/types/ipo-with-analysis";
-import type { Board } from "@/lib/ipo/format";
 import type { Step } from "@/components/ipo-shared/lifecycle/lifecycle";
+import type { Board } from "@/lib/ipo/format";
+import type { BidCall } from "@/lib/ipo/listing-call/bid-call";
 
-export type Status = "Upcoming" | "Open" | "Closed" | "Listed";
+export const STAGES = ["Open", "Upcoming", "Closed", "Listed"] as const;
+export type Stage = (typeof STAGES)[number];
 
-/** An IPO with its status and lifecycle steps. Built on the server, so "today" matches between server and browser. */
-export type Row = HomePageIpoProps & { status: Status; steps: Step[] };
+/** What the page shows about one IPO. Unknown figures are null. */
+export type Row = {
+  id: string;
+  name: string;
+  /** Slug of its analysis page, null without a scored analysis. */
+  slug: string | null;
+  logo?: string;
+  /** "Mainboard" or "SME", or the feed's own word. */
+  board: string;
+  stage: Stage;
+  /** Open, close, allotment and listing dates. */
+  steps: Step[];
+  /** The dates its stage waits for. */
+  nextSteps: Step[];
+  /** 0 without an analysis. */
+  score: number;
+  bidCall: BidCall | null;
+  priceBand: string | null;
+  issueSize: string | null;
+  issuePrice: number | null;
+  /** Rupees for the smallest retail bid. */
+  minBid: number | null;
+  /** Times subscribed in all. */
+  subscribed: number | null;
+  /** The N in a retail "1 in N" chance. */
+  retailOdds: string | null;
+  /** The exchange's allotment check, once results are out. */
+  allotmentUrl: string | null;
+  /** Gain % on listing day, and at the latest close. */
+  listingGain: number | null;
+  heldGain: number | null;
+};
 
-export type SortBy = "stage" | "opening" | "closing" | "listing" | "name" | "size" | "subscribed" | "score" | "listingGain" | "heldGain";
-export type Sort = { by: SortBy; dir: "asc" | "desc" };
+/** When a listed IPO's gain is measured: on listing day, or at the last close. */
+export type GainAt = "listingDay" | "tillToday";
+export type ListedSort = "newest" | "gainHigh" | "gainLow";
+/** A listed filter: a chip, or a bar of the gains chart by its position. */
+export type Show = "above" | "up25" | "below" | "faded" | "subscribed" | `bar${number}`;
 
-export type QuickKey = "applyCalls" | "oversubscribed" | "strongScore" | "allotmentDue" | "listsThisWeek" | "heldUp" | "heldDown" | "held25" | "held50" | "listing25";
-
-export type BoardCounts = Record<Filters["board"], number>;
-
-export type Filters = { status: Status | "all"; board: Board | "all"; query: string; sort: Sort; quick: QuickKey | null };
+export type Filters = { stage: Stage; board: Board | "all"; query: string; gainAt: GainAt; show: Show | null; sort: ListedSort };

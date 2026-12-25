@@ -1,82 +1,96 @@
 {
   "meta": {
-    "title": "Upcoming IPO List: Mainboard & SME IPO Dates, Price & Subscription",
-    "pagedTitle": "{title}, page {page}",
-    "description": "Every upcoming, open and listed mainboard and SME IPO in India, with price band, issue size, dates, subscription, our Apply or Avoid call and our prospectus score."
+    "title": "Upcoming IPO List {month}: Open Mainboard & SME IPOs",
+    "description": "Open IPOs: {open}. Upcoming IPOs: {upcoming}. Dates, price band, minimum bid and live subscription for every mainboard and SME IPO.",
+    "listedTitle": "Listed IPOs: Listing Gain, Issue Price & Subscription, page {page}",
+    "listedDescription": "How mainboard and SME IPOs listed: issue price, total subscription, listing-day gain and the gain held till today. Page {page} of the list, newest first.",
+    "none": "none right now",
+    "more": "{count} more",
+    "pagedTitle": "{title}, page {page}"
   },
   "page": {
-    "heading": "IPO list",
-    "of": "of",
-    "ipos": "IPOs",
+    "heading": "Upcoming IPO list",
+    "listedHeading": "Listed IPOs",
+    "search": "Search",
+    "searchLabel": "Search every IPO by company name",
+    "board": "Board",
     "noneFound": "No IPOs found",
     "tryAnother": "Try a different search or filter."
   },
-  "status": {
-    "open": "Open"
+  "today": {
+    "open": {
+      "one": "{count} IPO open to bid.",
+      "other": "{count} IPOs open to bid."
+    },
+    "closeToday": {
+      "one": "{count} closes today.",
+      "other": "{count} close today."
+    },
+    "noneOpen": "No IPO is open to bid right now.",
+    "nextOpens": "The next one opens {when}."
   },
-  "tiles": {
-    "group": "IPO status",
-    "boards": "{mainboard} mainboard, {sme} SME",
-    "noneNow": "None right now",
-    "closeDatesTba": "Close dates to be announced",
-    "closingSoonest": "Closing soonest {when}",
-    "nextOpens": "Next opens {when}",
-    "allotmentsToday": {
-      "one": "{count} allotment today",
-      "other": "{count} allotments today"
-    },
-    "nextAllotment": "Next allotment {when}",
-    "nextLists": "Next lists {when}",
-    "listingDatesTba": "Listing dates to be announced",
-    "listedAbove": "{up} of {total} listed above issue price",
-    "latestListed": "Latest listed {date}",
-    "listingDatesUnknown": "Listing dates unknown"
-  },
-  "filters": {
-    "search": "Search company name",
-    "board": "Board",
-    "bothBoards": "Both",
-    "sort": "Sort IPOs",
-    "sortOption": "{column}, {direction}",
-    "sortBy": {
-      "stage": "Stage",
-      "opening": "Open date",
-      "closing": "Close date",
-      "listing": "Listing date",
-      "name": "Name",
-      "size": "Issue size",
-      "subscribed": "Subscribed",
-      "score": "Score",
-      "listingGain": "Listing day gain",
-      "heldGain": "Held till today"
-    },
-    "direction": {
-      "text": { "asc": "A to Z", "desc": "Z to A" },
-      "number": { "asc": "low to high", "desc": "high to low" },
-      "date": { "asc": "earliest first", "desc": "latest first" }
-    },
-    "quickFilters": "Quick filters",
-    "quick": {
-      "applyCalls": "Apply calls",
-      "oversubscribed": "Oversubscribed",
-      "strongScore": "Strong score",
-      "allotmentDue": "Allotment not yet done",
-      "listsThisWeek": "Lists this week",
-      "heldUp": "Above issue price",
-      "heldDown": "Below issue price",
-      "held25": "Up 25%+ till today",
-      "held50": "Up 50%+ till today",
-      "listing25": "Up 25%+ on listing day"
-    }
+  "stages": {
+    "label": "IPO stage",
+    "open": "Open",
+    "none": "None right now",
+    "seeOthers": "See the other tabs."
   },
   "table": {
-    "listedOn": "Listed on",
-    "listingDay": "Listing day",
-    "heldTillToday": "Held till today",
-    "timeline": "Timeline",
-    "timelineGains": "Timeline / gains",
+    "minBid": "Minimum bid",
+    "subscribedBar": "Subscribed (full bar: {times}x)",
     "ourCall": "Our call",
-    "sortByColumn": "Sort by {column}"
+    "ourScore": "Our score",
+    "allotment": "Allotment",
+    "outAfterFive": "Out after 5 PM",
+    "issuePrice": "Issue price",
+    "listingDay": "Listing day",
+    "tillToday": "Held till today",
+    "listedOn": "listed {date}",
+    "details": "Dates and details of {name}",
+    "retailOdds": "Retail chance",
+    "minBidGain": "Minimum bid, listing day",
+    "readAnalysis": "Read the analysis"
+  },
+  "results": {
+    "measuredAt": "Gain measured at",
+    "headline": {
+      "listingDay": "{up} of {total} IPOs listed above their issue price",
+      "tillToday": "{up} of {total} IPOs are now above their issue price"
+    },
+    "strongDemand": "Subscribed {times}x or more",
+    "thinDemand": "Subscribed under {times}x",
+    "upOfTotal": "{up} of {total}",
+    "chartHint": "IPOs by gain. Select a bar to list them.",
+    "bars": [
+      "Down 25% or more",
+      "Down 10% to 25%",
+      "Flat or down up to 10%",
+      "Up to 10% gain",
+      "Up 10% to 25%",
+      "Up 25% to 50%",
+      "Up more than 50%"
+    ],
+    "issuePrice": "Issue price",
+    "teaserTitle": "How past IPOs listed",
+    "teaserStrong": "Subscribed {times}x or more: {up} of {total} listed above issue price.",
+    "teaserThin": "Subscribed under {times}x: {up} of {total}.",
+    "seeAll": "See all listing results"
+  },
+  "listedFilters": {
+    "label": "Filter listed IPOs",
+    "chips": {
+      "above": "Above issue price",
+      "up25": "Up 25% or more",
+      "below": "Below issue price",
+      "faded": "Listed up, now below",
+      "subscribed": "Subscribed {times}x or more"
+    },
+    "sort": "Sort listed IPOs",
+    "sorts": {
+      "newest": "Newest listing first",
+      "gainHigh": "Biggest gain first",
+      "gainLow": "Biggest loss first"
+    }
   },
   "pager": {
     "label": "Pagination",
@@ -86,13 +100,37 @@
     "previous": "Previous",
     "next": "Next"
   },
-  "openNow": {
-    "title": "Open now",
-    "moreBelow": "more in the table below",
-    "closes": "Closes",
-    "days": {
-      "one": "{count} day",
-      "other": "{count} days"
+  "questions": {
+    "title": "Questions",
+    "closes": "closes {date}",
+    "opens": "opens {date}",
+    "open": {
+      "q": "Which IPOs are open today?",
+      "none": "No IPO is open to bid right now."
+    },
+    "next": {
+      "q": "Which IPOs open next?",
+      "none": "No opening dates are announced yet."
+    },
+    "call": {
+      "q": "What do Apply, Avoid and Wait mean?",
+      "a": "They are our call on bidding for the listing, from total subscription. At {times}x or more it says Apply. Below that it says Wait until the closing day, when most bids come in, and Avoid from then on. Past listings do not promise the next one."
+    },
+    "score": {
+      "q": "What is the score out of 10?",
+      "a": "It rates the company from its prospectus: its business, financials, risks and valuation. It says nothing about how the shares will list, so a high score can sit beside Avoid."
+    },
+    "money": {
+      "q": "How much money do I need to apply?",
+      "a": "A mainboard IPO needs one lot, usually just under ₹15,000. An SME IPO needs two lots, which comes to over ₹2 lakh. The Minimum bid column shows the exact amount for each. Work out yours:"
+    },
+    "allotment": {
+      "q": "When do I know if I got shares?",
+      "a": "Allotment usually comes out one working day after bidding closes, and the shares list two working days after that. The Closed tab shows the date for each IPO. To check yours:"
+    },
+    "updated": {
+      "q": "How often does this list change?",
+      "a": "Subscription is read every 30 minutes on bidding days for IPOs on NSE and every hour for the rest. New IPOs, dates and prices are added twice a day."
     }
   }
 }

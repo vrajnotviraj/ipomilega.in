@@ -7,7 +7,8 @@ How ipomilega.in is laid out for search, and the rules new pages follow. `SEO_AU
 | Page | URL | Owns |
 | --- | --- | --- |
 | Home | `/` | IPO Milega, live IPOs |
-| IPO list | `/ipos` | upcoming, open, closed and listed IPOs |
+| IPO list | `/ipos` | "upcoming IPO list", open and closed IPOs |
+| Listed IPOs | `/ipos/<n>` from 2 | listed IPOs and their gains, 10 a page |
 | IPO entity page | `/analysis/<ipo slug>` | "<Company> IPO", "apply or avoid", and its facts: price, dates, lot size, subscription, allotment, listing |
 | Shareholder quota | `/ipos/shareholder-quota` | which parent shares qualify, and by when to buy |
 | Planner and tools | `/ipos/planner`, `/tools`, `/tools/<tool>` | one calculator or checker each |
@@ -60,6 +61,7 @@ There are no per-day or per-hour pages. A new subscription figure updates the en
 - Entity page titles drop "Limited". Once the IPO lists, the title is "<Company> IPO: Listing Price, Gain, Subscription & Analysis" (`meta.listedTitle`), since the page then drops the Apply or Avoid call. Hindi titles ask what the company does ("कंपनी क्या काम करती है") before the Apply or Avoid or listing part, the largest question those pages rank for. A shareholder quota IPO leads with the quota and record date until it moves to Recently listed.
 - Descriptions give the answer with the page's own figures or dates. The entity page's (`buildShareDescription` in `lib/seo/share.ts`, at most 160 characters in English and 260 in Hindi and Gujarati) leads with the IPO's figures in English, and with what the company does in Hindi and Gujarati, for "<company> kya kaam karti hai" searches. The allotment chances tool's leads with the retail odds of two open or closed IPOs. No topic lists, no keyword lists and no `keywords` meta.
 - Titles stay within 70 characters, the length Bing Webmaster's Site Scan warns above. `titleFor` in `lib/seo/share.ts` fits them: a longer title drops "Limited", then its last comma or colon part.
+- `/ipos` puts the current month in its title and names two open and two upcoming IPOs in its description, both from live data. `/ipos/<n>` has its own title, H1 and description about listed IPOs. A number past the last page redirects to the last page.
 - One H1 per page, matching the title's intent. The entity page H1 is "<Company> IPO".
 - OpenGraph and Twitter tags on every article and entity page.
 - One preview image per page, at `<bare path>/opengraph-image`, shared by all three languages, og:image, twitter:image and JSON-LD. `/twitter-image` and the `/hi` and `/gu` image URLs redirect to it. Never block or `noindex` it: Discover and image previews use it.
@@ -73,12 +75,16 @@ There are no per-day or per-hour pages. A new subscription figure updates the en
 - Anchor text is the page title or a plain description, never "click here".
 - Visible breadcrumbs: Home / IPOs / <Company> IPO, and Home / Blog / <title>.
 
+## Page weight
+
+`/ipos` sends the browser one small row per IPO (`components/ipos/model/to-rows.ts`). All four stages are in the HTML with the unchosen ones `hidden`, which Google indexes; never load a stage on click.
+
 ## Structured data rules
 
 - Root layout: one Organization and one WebSite node.
 - Entity page: Article about the Corporation, plus BreadcrumbList. No FAQPage.
 - Article page: BlogPosting with headline, description, image, datePublished, dateModified, author and publisher, plus BreadcrumbList.
-- Author page: ProfilePage. Blog list: a collection of its posts. Tool and quota pages: a CollectionPage and BreadcrumbList, with questions in visible text and no FAQPage.
+- Author page: ProfilePage. Blog list: a collection of its posts. The IPO list, tool and quota pages: a CollectionPage and BreadcrumbList, with questions in visible text and no FAQPage.
 - A list item gets a `url` only when it has a page of its own.
 - A post by "IPO Milega Research" names the Organization as author; any other post names its writer as a Person. The engine credits a writer from the team list (`CONTENT_RULES.md` there).
 - Structured data only repeats what the page shows. No schema is added for rich results Google no longer shows.
@@ -88,6 +94,7 @@ There are no per-day or per-hour pages. A new subscription figure updates the en
 - `/sitemap.xml` is a sitemap index. It lists one sitemap per page template at `/sitemaps/sitemap/<id>.xml`: `pages`, `analysis`, `blogs` and `authors`, so Search Console's Pages report can be filtered by template.
 - They list only canonical, indexable URLs, with `lastModified` from the real update time where there is one. No `priority` or `changefreq`, which Google ignores.
 - An entity page last changed at its analysis edit, its last subscription reading or its listing, whichever is latest (`lib/seo/entity-modified.ts`), never at a render or a price tick. The queries in `lib/queries/ipos.ts` apply it, so the byline, `dateModified`, `article:modified_time` and the sitemap give the same date. The sitemap alone uses `IPO_PAGES_CHANGED_AT` (`app/sitemaps/sitemap.ts`) when that is later: the day a release changed the title and content of every entity page. Set it to the day that release goes live, and never for a smaller change. A new logo or a re-link in the engine does not count as an edit.
+- `/ipos` last changed when the newest entity page did.
 - `/news-sitemap.xml` lists engine articles other than analysis first published in the last 48 hours, as Google News requires, in English and in every language they are translated into.
 - Drafts, 404s, redirects (merged articles included) and filter URLs are never listed.
 - The engine's `indexnow` job sends the sitemap URLs whose `lastModified` falls in the last day to IndexNow each night at 00:05 IST.

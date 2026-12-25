@@ -1,33 +1,42 @@
-import { defaultSortOf, VIEWS } from "@/components/ipos/model/views";
-import type { Filters, QuickKey, SortBy } from "@/components/ipos/model/types";
+import { LISTED_SORTS, isShow } from "@/components/ipos/model/listed";
+import { STAGES, type Filters, type ListedSort, type Stage } from "@/components/ipos/model/types";
 
-const STATUS_PARAM: Record<Filters["status"], string | null> = { all: null, Open: "live", Upcoming: "upcoming", Closed: "closed", Listed: "past" };
+const STAGE_PARAM: Record<Stage, string> = { Open: "live", Upcoming: "upcoming", Closed: "closed", Listed: "past" };
 
-/** The filters a shared link describes: ?filter=closed&board=SME&q=tata&show=held25&sort=heldGain:desc. Unknown values fall back to the defaults. */
-export function filtersFromQuery(params: URLSearchParams): Filters {
-  const statuses = Object.keys(STATUS_PARAM) as Filters["status"][];
-  const status = statuses.find((s) => STATUS_PARAM[s] === params.get("filter")) ?? "all";
-  const { sortBy, quick } = VIEWS[status];
-  const [by, dir] = (params.get("sort") ?? "").split(":");
+/** /ipos for page 1, /ipos/<n> for a later page of the listed IPOs. */
+export const ipoPagePath = (page: number) => (page === 1 ? "/ipos" : `/ipos/${page}`);
+
+/** The address of a page of the listed IPOs. */
+export const listedPagePath = (page: number) => (page === 1 ? `/ipos?filter=${STAGE_PARAM.Listed}` : ipoPagePath(page));
+
+export const defaultFilters = (stage: Stage): Filters => ({ stage, board: "all", query: "", gainAt: "listingDay", show: null, sort: "newest" });
+
+/** The filters a link describes: ?filter=past&board=SME&gain=today&show=up25&sort=gainHigh, or ?q=tata. Unknown values fall back to the defaults. */
+export function filtersFromQuery(params: URLSearchParams, defaultStage: Stage): Filters {
   const board = params.get("board");
-  const show = params.get("show") as QuickKey;
+  const show = params.get("show");
+  const sort = params.get("sort") as ListedSort;
   return {
-    status,
+    stage: STAGES.find((stage) => STAGE_PARAM[stage] === params.get("filter")) ?? defaultStage,
     board: board === "Mainboard" || board === "SME" ? board : "all",
     query: params.get("q") ?? "",
-    sort: sortBy.includes(by as SortBy) && (dir === "asc" || dir === "desc") ? { by: by as SortBy, dir } : defaultSortOf(status),
-    quick: quick.includes(show) ? show : null,
+    gainAt: params.get("gain") === "today" ? "tillToday" : "listingDay",
+    show: isShow(show) ? show : null,
+    sort: LISTED_SORTS.includes(sort) ? sort : "newest",
   };
 }
 
-/** The query string for the filters, leaving out anything at its default. */
-export function queryFromFilters({ status, board, query, sort, quick }: Filters): string {
+/** The address for the filters and page, leaving out anything at its default. */
+export function pathFromFilters({ stage, board, query, gainAt, show, sort }: Filters, page: number, defaultStage: Stage): string {
   const params = new URLSearchParams();
-  const fallback = defaultSortOf(status);
-  if (STATUS_PARAM[status]) params.set("filter", STATUS_PARAM[status]);
   if (board !== "all") params.set("board", board);
   if (query.trim()) params.set("q", query.trim());
-  if (quick) params.set("show", quick);
-  if (sort.by !== fallback.by || sort.dir !== fallback.dir) params.set("sort", `${sort.by}:${sort.dir}`);
-  return params.toString();
+  if (stage === "Listed") {
+    if (gainAt === "tillToday") params.set("gain", "today");
+    if (show) params.set("show", show);
+    if (sort !== "newest") params.set("sort", sort);
+    if (params.size === 0 && page > 1) return ipoPagePath(page);
+  }
+  if (stage !== defaultStage) params.set("filter", STAGE_PARAM[stage]);
+  return params.size > 0 ? `/ipos?${params}` : "/ipos";
 }
