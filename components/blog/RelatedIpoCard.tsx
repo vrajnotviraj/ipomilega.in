@@ -2,13 +2,19 @@ import type { IpoLink } from "@/lib/queries/ipos";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { IpoLogo } from "@/components/ipo-shared/IpoLogo";
 import { fill } from "@/lib/i18n/locales";
-import { boardLabel } from "@/lib/ipo/format";
+import { boardLabel, formatIpoDate, formatPriceBand } from "@/lib/ipo/format";
 import { t } from "@/lib/i18n/server";
 
-/** The IPO a post is about: logo, board and issue size, with a link to its analysis once it has one. */
+/** The IPO a post is about: logo, board, issue size, price band and bidding dates, with a link to its analysis once it has one. */
 export function RelatedIpoCard({ ipo }: { ipo: IpoLink }) {
   const { common, blog } = t();
   const board = boardLabel(common.board, ipo.board);
+  const opens = formatIpoDate(ipo.opens);
+  const closes = formatIpoDate(ipo.closes, true);
+  const facts = [
+    { label: common.priceBand, value: ipo.priceBand && formatPriceBand(ipo.priceBand) },
+    { label: blog.ipoCard.bidding, value: opens && closes && `${opens} – ${closes}` },
+  ].filter((fact) => fact.value);
   return (
     // Sized by container query because the card sits in the article column on phones and in the narrow sidebar from lg.
     <aside aria-label={fill(blog.ipoCard.about, { name: ipo.name })} className="@container rounded-xl border border-border bg-card p-5">
@@ -29,6 +35,16 @@ export function RelatedIpoCard({ ipo }: { ipo: IpoLink }) {
           {ipo.slug ? blog.ipoCard.viewAnalysis : common.seeAllIpos}
         </ArrowLink>
       </div>
+      {facts.length > 0 && (
+        <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
+          {facts.map((fact) => (
+            <div key={fact.label} className="flex items-baseline justify-between gap-4">
+              <dt className="text-muted-foreground">{fact.label}</dt>
+              <dd className="text-right font-mono tabular-nums">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </aside>
   );
 }

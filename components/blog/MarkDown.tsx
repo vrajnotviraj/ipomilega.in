@@ -11,6 +11,10 @@ import { movedHref } from "@/lib/blog/merge";
 const textOf = (node: Element | ElementContent): string =>
   node.type === "text" ? node.value : "children" in node ? node.children.map(textOf).join("") : "";
 
+/** A table's column names, which name its scroll area for screen readers. */
+const columnNames = (node: Element | ElementContent): string[] =>
+  node.type !== "element" ? [] : node.tagName === "th" ? [textOf(node)] : node.children.flatMap(columnNames);
+
 /** "/blogs/x" is a site path; "//cdn.com/x" and "https://..." are not. */
 const isSitePath = (href: string) => /^\/(?!\/)/.test(href);
 
@@ -74,8 +78,13 @@ export default function MarkdownRenderer({ content, moved = {} }: { content: str
               {children}
             </pre>
           ),
-          table: ({ children }) => (
-            <div className="my-6 overflow-x-auto rounded-lg border border-border">
+          table: ({ children, node }) => (
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label={node && columnNames(node).join(", ")}
+              className="my-6 overflow-x-auto rounded-lg border border-border outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+            >
               <table className="w-full border-collapse text-sm">{children}</table>
             </div>
           ),

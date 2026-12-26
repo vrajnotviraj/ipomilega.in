@@ -6,6 +6,7 @@ import { Blog } from '@/types/ipo';
 import { localize, type Locale, type TranslatedFields } from '@/lib/i18n/locales';
 import { getTranslation, getTranslationMap } from '@/lib/queries/translations';
 import { getAnalysisSlugByIpo } from '@/lib/queries/ipos';
+import { closestReviews } from '@/lib/blog/reviews';
 import { mergedPaths, RETIRED_KIND, SECTION_KINDS } from '@/lib/blog/merge';
 import { blogWithoutGmp } from '@/lib/without-gmp/documents';
 
@@ -62,6 +63,9 @@ export async function getIpoArticles(ipoId: string, lang: Locale): Promise<Blog[
   const blogs = await getPublishedBlogs(lang);
   return blogs.filter((blog) => blog.ipo_id === ipoId).reverse();
 }
+
+/** Analysis articles of the IPOs published around this post. */
+export const getOtherReviews = async (blog: Blog, lang: Locale): Promise<Blog[]> => closestReviews(await getPublishedBlogs(lang), blog);
 
 /** Slug to new bare path for every live post that redirects (lib/blog/merge.ts). */
 export const getMergedBlogPaths = cache(cached(async (): Promise<Record<string, string>> => {

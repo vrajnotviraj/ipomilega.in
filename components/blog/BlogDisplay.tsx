@@ -142,8 +142,8 @@ function entityLinks(ipo: IpoLink, moved: Record<string, string>) {
   return [{ href: page, label: fill(t().blog.post.entityLink, { name: ipo.name }) }, ...sections];
 }
 
-/** A single blog post: the article with its byline, cover and body, a sidebar from lg, then more on the same IPO. */
-export default function BlogDisplay({ blog, ipo, articles, moved, translated }: { blog: Blog; ipo: IpoLink | null; articles: Blog[]; moved: Record<string, string>; translated: boolean }) {
+/** A single blog post: the article with its byline, cover and body, a sidebar from lg, then more on the same IPO and reviews of others. */
+export default function BlogDisplay({ blog, ipo, articles, otherReviews, moved, translated }: { blog: Blog; ipo: IpoLink | null; articles: Blog[]; otherReviews: Blog[]; moved: Record<string, string>; translated: boolean }) {
   const { common, blog: d } = t();
   const all = headingsOf(blog.content);
   const headings = all.length >= 3 ? all : [];
@@ -214,6 +214,7 @@ export default function BlogDisplay({ blog, ipo, articles, moved, translated }: 
 
           <div className="mt-12 space-y-6">
             {ipo && <IpoArticleLinks title={fill(d.post.moreOn, { name: ipo.name })} leads={entityLinks(ipo, moved)} blogs={articles} />}
+            <IpoArticleLinks title={d.post.otherReviews} blogs={otherReviews} />
 
             <section className="flex flex-col items-start gap-4 rounded-[18px] bg-secondary p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
               <p className="text-lg font-medium text-pretty text-foreground">{d.post.cta}</p>

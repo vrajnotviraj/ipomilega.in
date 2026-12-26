@@ -69,6 +69,8 @@ There are no per-day or per-hour pages. A new subscription figure updates the en
 ## Internal linking rules
 
 - Every article links to its IPO entity page (or `/ipos` until one exists) and to the other articles about the same IPO, under "More on <Company> IPO".
+- Every article also links to the analysis articles of 4 other IPOs published closest to it, under "Reviews of other IPOs" (`lib/blog/reviews.ts`). The newest and oldest articles get links this way too.
+- The IPO card beside an article shows the price band and bidding dates from the IPO's current record, so an older article sits next to up-to-date facts.
 - The entity page lists every published article for that IPO under "Latest on <Company> IPO".
 - A link to a merged article is rewritten to its section of the entity page, so no internal link goes through a redirect.
 - `/blogs` pages link to every other page of the list by number, so no article is more than a few clicks deep.
@@ -86,7 +88,7 @@ There are no per-day or per-hour pages. A new subscription figure updates the en
 - Article page: BlogPosting with headline, description, image, datePublished, dateModified, author and publisher, plus BreadcrumbList.
 - Author page: ProfilePage. Blog list: a collection of its posts. The IPO list, tool and quota pages: a CollectionPage and BreadcrumbList, with questions in visible text and no FAQPage.
 - A list item gets a `url` only when it has a page of its own.
-- A post by "IPO Milega Research" names the Organization as author; any other post names its writer as a Person. The engine credits a writer from the team list (`CONTENT_RULES.md` there).
+- A post by "IPO Milega Research" names the Organization as author; any other post names its writer as a Person. The engine credits new articles to the research desk; older ones keep their writer (`CONTENT_RULES.md` there).
 - Structured data only repeats what the page shows. No schema is added for rich results Google no longer shows.
 
 ## Sitemap rules

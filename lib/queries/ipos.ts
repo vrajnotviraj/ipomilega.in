@@ -233,7 +233,7 @@ export const getAnalysisSlugByIpo = async (): Promise<Record<string, string>> =>
   Object.fromEntries((await getAnalysisSlugs()).filter((row) => row.ipo_table_id).map((row) => [row.ipo_table_id, row.slug]));
 
 /** An IPO's name, its entity-page slug (null until the IPO has an analysis page) and the facts its summary card shows. */
-export type IpoLink = { name: string; slug: string | null; logo: string | null; board: string | null; issueSize: string | null };
+export type IpoLink = { name: string; slug: string | null; logo: string | null; board: string | null; issueSize: string | null; priceBand: string | null; opens: string | null; closes: string | null };
 
 export const getIpoLink = cache(cached(async (ipoId: string): Promise<IpoLink | null> => {
   const db = await getDb();
@@ -242,7 +242,7 @@ export const getIpoLink = cache(cached(async (ipoId: string): Promise<IpoLink | 
     ObjectId.isValid(ipoId)
       ? db.collection('ipos').findOne(
           { _id: new ObjectId(ipoId) },
-          { projection: { upcoming_ipo_2025: 1, slug: 1, image_url: 1, ipo_type: 1, subscription_date_range: 1, 'ipo_details.ipo_listing': 1, 'ipo_details.issue_size': 1, ipo_size: 1 } }
+          { projection: { upcoming_ipo_2025: 1, slug: 1, image_url: 1, ipo_type: 1, subscription_date_range: 1, 'ipo_details.ipo_listing': 1, 'ipo_details.issue_size': 1, ipo_size: 1, price_band: 1, 'ipo_details.ipo_price_band': 1, gmp_price_band: 1, ipo_dates: 1, open_date: 1, closing_date: 1 } }
         )
       : null,
   ]);
@@ -256,5 +256,8 @@ export const getIpoLink = cache(cached(async (ipoId: string): Promise<IpoLink | 
     logo: ipo?.image_url || null,
     board: ipo ? getIpoType(ipo as unknown as Ipo) : null,
     issueSize: ipoIssueSize(ipo as unknown as Ipo),
+    priceBand: ipo && getPriceBand(withPriceBand(ipo)),
+    opens: ipo && openDateOf(ipo as unknown as RawIpo),
+    closes: ipo && closeDateOf(ipo as unknown as RawIpo),
   };
 }, 'ipo-link'));

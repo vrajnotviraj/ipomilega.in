@@ -5,7 +5,7 @@ import { setLocale, t } from "@/lib/i18n/server";
 import { getTranslatedLocales, indexingFor } from "@/lib/queries/translations";
 import { notFound, permanentRedirect } from "next/navigation";
 import BlogDisplay from "@/components/blog/BlogDisplay";
-import { getBlogBySlug, getIpoArticles, getMergedBlogPaths, getRenamedBlogSlug } from "@/lib/queries/blogs";
+import { getBlogBySlug, getIpoArticles, getMergedBlogPaths, getOtherReviews, getRenamedBlogSlug } from "@/lib/queries/blogs";
 import { getIpoLink } from "@/lib/queries/ipos";
 import { articleJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { modifiedAtOf, publishedAtOf } from "@/lib/seo/news-sitemap";
@@ -68,9 +68,10 @@ export default async function BlogPage({ params }: Params) {
     await redirectRenamed(id, lang);
     notFound();
   }
-  const [ipo, articles, locales, moved] = await Promise.all([
+  const [ipo, articles, otherReviews, locales, moved] = await Promise.all([
     blog.ipo_id ? getIpoLink(blog.ipo_id) : null,
     blog.ipo_id ? getIpoArticles(blog.ipo_id, lang) : [],
+    getOtherReviews(blog, lang),
     getTranslatedLocales("blog", blog._id),
     getMergedBlogPaths(),
   ]);
@@ -81,7 +82,7 @@ export default async function BlogPage({ params }: Params) {
   return (
     <>
       <JsonLd data={articleJsonLd(blog, translated ? lang : DEFAULT_LOCALE)} />
-      <BlogDisplay blog={blog} ipo={ipo} articles={articles.filter((article) => article.slug !== blog.slug)} moved={moved} translated={translated} />
+      <BlogDisplay blog={blog} ipo={ipo} articles={articles.filter((article) => article.slug !== blog.slug)} otherReviews={otherReviews} moved={moved} translated={translated} />
     </>
   );
 }

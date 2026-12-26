@@ -44,13 +44,15 @@
     "howContentIsMade": "How our content is made",
     "translatedNote": "Software translated this article from the English original. The English version is the reference.",
     "moreOn": "More on {name} IPO",
+    "otherReviews": "Reviews of other IPOs",
     "entityLink": "{name} IPO: price, dates, lot size and allotment",
     "allIposLink": "Upcoming IPO list: dates, price and subscription",
     "cta": "See every live, upcoming and listed IPO in one list."
   },
   "ipoCard": {
     "about": "About the {name} IPO",
-    "viewAnalysis": "View analysis"
+    "viewAnalysis": "View analysis",
+    "bidding": "Bidding"
   },
   "author": {
     "notFound": "Author not found",
