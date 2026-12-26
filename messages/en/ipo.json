@@ -39,7 +39,6 @@
       }
     }
   },
-  "prospectusPoints": {"one": "{count} point to look at in the prospectus", "other": "{count} points to look at in the prospectus"},
   "lifecycle": {
     "open": { "name": "Open", "next": "Opens {when}", "today": "Opens today", "past": "Opened {date}" },
     "close": { "name": "Close", "next": "Closes {when}", "today": "Closes today", "past": "Closed {date}" },

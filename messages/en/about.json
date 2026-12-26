@@ -56,5 +56,42 @@
   "notAdvice": {
     "heading": "A note on what this isn't",
     "body": "Nothing on IPO Milega is investment advice, and we aren't a registered investment adviser. A score sums up what the filing says, and the Apply, Avoid or Wait call follows one rule about demand. Neither can tell you what the stock will do. Read the prospectus, weigh your own position, and speak to a qualified adviser before you apply."
+  },
+  "methodology": {
+    "title": "How the score is built",
+    "lead": "Six automated modules read every RHP/DRHP by the same rules. Five of them score on their own, and the sixth combines those into one overall score. The score describes the company; our Apply or Avoid call covers the listing and comes from subscription.",
+    "qibNoteBefore": "From the closing day, institutional (QIB) demand nudges the score by up to",
+    "qibNoteAfter": "points: a strong QIB book adds to it, and once bidding has closed, an undersubscribed one takes away. Hover a score to see the adjustment.",
+    "bands": {
+      "good": "Above 6",
+      "mid": "Above 3, up to 6",
+      "bad": "3 or below"
+    },
+    "modules": [
+      {
+        "title": "Financial fundamentals",
+        "body": "Revenue, profit, margins, debt and key ratios across three fiscal years."
+      },
+      {
+        "title": "Risk factors",
+        "body": "Every named risk in the prospectus, sorted and weighed, plus any pending litigation."
+      },
+      {
+        "title": "Performance",
+        "body": "Growth history, management track record and standing against listed peers."
+      },
+      {
+        "title": "Flexibility",
+        "body": "How adaptable the business is to demand shocks, input costs and new markets."
+      },
+      {
+        "title": "Timing",
+        "body": "Issue size, market conditions and where this filing sits in the listing calendar."
+      },
+      {
+        "title": "Final synthesis",
+        "body": "Combines the 5 scores into one overall number, with a plain-English list of what looks good and what worries us."
+      }
+    ]
   }
 }

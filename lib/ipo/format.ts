@@ -63,12 +63,13 @@ export const getPriceBand = (ipo: {
   return band ? tidyPriceBand(band) : null;
 };
 
-/** "₹93 to 99 Per Share" as "93-99": no currency sign, no unit, a hyphen for the range. */
+/** "₹93 to 99 Per Share" as "93-99": no currency sign, no unit, no ".00", a hyphen for the range. */
 const tidyPriceBand = (band: string): string =>
   band
     .replace(/₹|rs\.?|inr/gi, '')
     .replace(/per\s+(equity\s+)?shares?/i, '')
     .replace(/\s*(?:to|-|\u2013|\u2014)\s*/i, '-')
+    .replace(/\.0+(?!\d)/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -80,7 +81,7 @@ export const formatPriceBand = (priceBand: string | undefined): string => {
 };
 
 /**
- * The issue size without clauses that are still "[●]" ("Approx [●] Crores, 1,43,00,000 Equity Shares"
+ * The issue size without clauses that are still "[●]" or zero ("Approx [●] Crores, 1,43,00,000 Equity Shares"
  * keeps the share count), and chittorgarh's "58,94,400 shares (agg. up to 55 Cr)" as "Approx 55 Crores".
  * Null when nothing real is left, so the card shows "TBA".
  */
@@ -95,7 +96,7 @@ export const formatIssueSize = (raw: string | undefined | null): string | null =
   const kept = text
     .split(/,\s+/)
     .map((clause) => clause.trim())
-    .filter((clause) => clause && !UNFIXED_VALUE_RE.test(clause));
+    .filter((clause) => clause && !UNFIXED_VALUE_RE.test(clause) && parseGainValue(clause) !== 0);
 
   return kept.length ? kept.join(', ') : null;
 };

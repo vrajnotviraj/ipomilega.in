@@ -9,8 +9,8 @@ const SCORE_BANDS = [
 
 /** Ink panel explaining the six analysis modules and what each score range means. */
 export function ScoreMethodology() {
-  const { common: c, home } = t();
-  const d = home.methodology;
+  const { common: c, about } = t();
+  const d = about.methodology;
   return (
     <section className="py-8 sm:py-12">
       <div className="grid gap-10 rounded-[18px] bg-primary p-6 text-primary-foreground sm:p-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">

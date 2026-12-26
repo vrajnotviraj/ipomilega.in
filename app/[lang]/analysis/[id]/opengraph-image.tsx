@@ -24,8 +24,8 @@ export function generateStaticParams() {
 const rupees = (value: string) => value.replace(/₹\s*/g, "").replace(/^(?=\d)/, "Rs ");
 
 // Satori cannot read CSS variables, so the C1 surface and score colours are spelled out here.
-const SURFACE = "#EEF1EA";
-const SCORE_HEX: Record<ScoreBand, string> = { bad: "#B8452F", mid: "#94620C", good: "#1C7A4E" };
+const SURFACE = "#F3F2EB";
+const SCORE_HEX: Record<ScoreBand, string> = { bad: "#B23A24", mid: "#94620C", good: "#157A3A" };
 
 export default async function AnalysisOgImage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

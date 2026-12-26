@@ -17,7 +17,7 @@ export function CallPill({ call, className }: { call: BidCall | null; className?
 
   const { Icon, text, tint } = BID_CALL_LOOK[call];
   return (
-    <span data-tour="bid-call" className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium", tint, text, className)}>
+    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium", tint, text, className)}>
       <Icon aria-hidden className="size-3.5" strokeWidth={2.5} />
       <span className="sr-only">{words.label}</span> {words[call]}
     </span>

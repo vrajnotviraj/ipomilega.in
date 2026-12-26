@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { useT } from '@/lib/i18n/client';
 import { fill } from '@/lib/i18n/locales';
+import { LOGO_BUCKET } from '@/lib/ipo/logo/bucket';
 import { cn } from '@/lib/utils';
 
 const getInitials = (name: string) =>
@@ -14,9 +15,6 @@ const SIZES = {
   md: 'w-9 h-9 text-xs',
   lg: 'w-11 h-11 text-sm',
 } as const;
-
-// Only the scraper's bucket is allowed in next.config; other hosts skip the optimizer.
-const OPTIMIZABLE = 'https://ipomilega-assests.s3.ap-south-1.amazonaws.com/';
 
 /** Company logo tile on white (most logos are JPEGs drawn on white), falling back to initials when there is no logo or it fails to load. */
 export function IpoLogo({
@@ -50,7 +48,8 @@ export function IpoLogo({
           alt={name ? fill(d.alt, { name }) : ""}
           width={44}
           height={44}
-          unoptimized={!url.startsWith(OPTIMIZABLE)}
+          // Other hosts are not allowed in next.config, so they skip the optimizer.
+          unoptimized={!url.startsWith(LOGO_BUCKET)}
           onError={() => setFailed(true)}
           className="h-full w-full object-contain p-0.5"
         />

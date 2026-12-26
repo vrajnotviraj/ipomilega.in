@@ -1,17 +1,15 @@
 import { BlogSection } from '@/components/home/BlogSection';
-import { LiveIposSection } from '@/components/home/LiveIposSection';
-import { ClosedIposSection } from '@/components/home/ClosedIposSection';
-import { IpoTicker } from '@/components/home/IpoTicker';
-import { PastIposSection } from '@/components/home/PastIposSection';
-import { UpcomingIposSection } from '@/components/home/UpcomingIposSection';
-import { ScoreMethodology } from '@/components/home/ScoreMethodology';
 import { getIpoBuckets } from '@/lib/queries/ipos';
 import { QuotaTeaser } from '@/components/shareholder-quota/QuotaTeaser';
 import { getShareholderQuotaIpos } from '@/lib/queries/shareholder-quota';
 import { getFeaturedBlogs } from '@/lib/queries/blogs';
 import { Metadata } from 'next';
 import { Hero } from '@/components/home/Hero';
-import { BoardProvider } from '@/components/home/BoardContext';
+import { BoardHeading } from '@/components/home/board/BoardHeading';
+import { BoardIpos } from '@/components/home/board/BoardIpos';
+import { BoardTabs } from '@/components/home/board/BoardTabs';
+import { CallRecord } from '@/components/home/CallRecord';
+import { homeBoardOf } from '@/components/home/model/home-board';
 import { alternatesFor, openGraphBase } from '@/lib/seo/share';
 import { setLocale, t } from '@/lib/i18n/server';
 import { localePath } from '@/lib/i18n/locales';
@@ -37,35 +35,26 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 // boundary would ship a spinner that delays LCP.
 export default async function HomePage({ params }: Params) {
   const lang = setLocale((await params).lang);
-  const [{ upcoming, live, closed, past }, blogs, { ipos: quota }] = await Promise.all([getIpoBuckets(), getFeaturedBlogs(lang), getShareholderQuotaIpos()]);
+  const [buckets, blogs, { ipos: quota }] = await Promise.all([getIpoBuckets(), getFeaturedBlogs(lang), getShareholderQuotaIpos()]);
+  const mainboard = homeBoardOf(buckets, 'Mainboard');
+  const sme = homeBoardOf(buckets, 'SME');
+  const hasCards = [mainboard, sme].every(({ open, soon }) => open.length + soon.length > 0);
 
   return (
-    <div className="min-h-screen">
-      <div className="app-container pt-16">
-        <Hero />
+    <div className="app-container min-h-screen pt-16">
+      <Hero />
+      <BoardTabs
+        views={{
+          Mainboard: { heading: <BoardHeading home={mainboard} other={sme} />, content: <BoardIpos {...mainboard} /> },
+          SME: { heading: <BoardHeading home={sme} other={mainboard} />, content: <BoardIpos {...sme} /> },
+        }}
+      />
+      <div className="space-y-3 pt-10 sm:pt-12">
+        <QuotaTeaser count={quota.length} />
+        <CallRecord />
       </div>
-      <IpoTicker live={live} upcoming={upcoming} />
-      <div className="app-container">
-        <BoardProvider>
-          <LiveIposSection ipos={live} upcoming={upcoming} closed={closed} />
-          <ClosedIposSection ipos={closed} />
-          <div className="py-2">
-            <QuotaTeaser count={quota.length} />
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-10">
-            <div className="reveal min-w-0">
-              <UpcomingIposSection ipos={upcoming} quota={quota} />
-            </div>
-            <div className="reveal min-w-0">
-              <PastIposSection ipos={past} />
-            </div>
-          </div>
-        </BoardProvider>
-        <div className="reveal">
-          <ScoreMethodology />
-        </div>
-        <BlogSection blogs={blogs} />
-      </div>
+      {/* A board without cards shows the signup in their place. */}
+      <BlogSection blogs={blogs} showSignup={hasCards} />
     </div>
   );
 }

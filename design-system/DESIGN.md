@@ -24,7 +24,7 @@ Direction **C1 "Market green"**. This file is the source of truth for how ipomil
 | File | Use |
 |---|---|
 | `logo/mark.svg` | Default, on chalk or white |
-| `logo/mark-reversed.svg` | On the ink green, for example the ticker and dark panels |
+| `logo/mark-reversed.svg` | On the ink green, for example dark panels |
 | `logo/app-icon.svg` | Favicon, apple-icon and social avatar. Ink tile with chalk candles. |
 | `logo/app-icon-marigold.svg` | Secondary icon, for promo tiles only |
 
@@ -43,17 +43,17 @@ One ink and one accent. Data colours are separate and only mean up, down or caut
 
 | Token | Hex | Role |
 |---|---|---|
-| `--foreground`, `--primary`, `--brand-mark` | `#0F3B2E` | **Market green.** Text, headings, logo, primary buttons, ticker background |
+| `--foreground`, `--primary`, `--brand-mark` | `#0F3B2E` | **Market green.** Text, headings, logo, primary buttons |
 | `--brand-accent` | `#F0A92E` | **Marigold.** Fills only: the breakout candle, "today" chips, the arrow circle in the main CTA, the underline on highlighted words |
 | `--background` | `#FAFAF6` | **Chalk.** The page |
 | `--card`, `--popover` | `#FFFFFF` | Cards and inputs |
-| `--secondary`, `--muted`, `--accent` | `#EEF1EA` | **Surface.** Quiet panels, hover fills, tab strips |
+| `--secondary`, `--muted`, `--accent` | `#F3F2EB` | **Surface.** Quiet panels, hover fills, tab strips |
 | `--muted-foreground` | `#5E6B63` | Secondary text, labels, captions |
-| `--border`, `--input` | `#DCE2D8` | Hairlines |
-| `--score-good` | `#1C7A4E` | Gains, scores above 6, odds 60% and up |
+| `--border`, `--input` | `#E3E0D6` | Hairlines |
+| `--score-good` | `#157A3A` | Gains, scores above 6, odds 60% and up |
 | `--score-mid` | `#94620C` | Scores above 3 up to 6, odds 25–59%. A text-safe amber, not marigold. |
-| `--score-bad`, `--destructive` | `#B8452F` | Losses, scores 3 and below, odds under 25%, closing today |
-| `--score-good-on-ink`, `--score-mid-on-ink`, `--score-bad-on-ink` | 45% of the data colour mixed into chalk | The same three data colours on the ink panel and ticker, where the plain ones are too dark to read |
+| `--score-bad`, `--destructive` | `#B23A24` | Losses, scores 3 and below, odds under 25%, closing today |
+| `--score-good-on-ink`, `--score-mid-on-ink`, `--score-bad-on-ink` | 45% of the data colour mixed into chalk | The same three data colours on ink panels, where the plain ones are too dark to read |
 | `--chart-1..5` | ink, gain, marigold, loss, muted | Chart series only. Revenue is chart-1, expense chart-5. Profit uses `--score-good` or `--score-bad`. |
 
 **Rules**
@@ -67,11 +67,11 @@ One ink and one accent. Data colours are separate and only mean up, down or caut
 
 | Pair | Ratio |
 |---|---|
-| Ink on chalk / white / surface | 11.9 / 12.5 / 10.9 |
-| Muted on chalk / white / surface | 5.3 / 5.6 / 4.9 |
+| Ink on chalk / white / surface | 11.9 / 12.5 / 11.1 |
+| Muted on chalk / white / surface | 5.3 / 5.6 / 5.0 |
 | Gain on chalk / white | 5.1 / 5.3 |
 | Amber (`--score-mid`) on chalk | 5.0 |
-| Loss on chalk / white | 5.1 / 5.3 |
+| Loss on chalk / white | 5.7 / 6.0 |
 | Chalk on ink, marigold on ink | 11.9 / 6.2 |
 
 ## 4. Typography
@@ -90,6 +90,7 @@ Load them with `next/font/google` in `app/[lang]/layout.tsx`. Preload only Figtr
 | Use | Size | Weight | Tracking | Leading |
 |---|---|---|---|---|
 | Hero (home band) | 32 → 40px | 900 | -0.035em | 0.95 |
+| Home section title (h2) | 24 → 30px | 700 | -0.025em | 1.15 |
 | Page title (h1) | 44 → 60px | 900 | -0.035em | 0.95 |
 | Section title (h2) | 32 → 44px | 700 | -0.03em | 1.05 |
 | Card title | 18 → 20px | 700 | -0.015em | 1.2 |
@@ -101,7 +102,7 @@ Load them with `next/font/google` in `app/[lang]/layout.tsx`. Preload only Figtr
 Exception, /ipos/shareholder-quota only: the page reads as a compact reference, so its title is 32 → 40px, the stage headings 18 → 20px and the How to apply and Questions titles 20 → 24px. The Buy before countdown is mono at 24 → 28px and the rules values 18 → 20px. Hindi and Gujarati set both in the display face, since DM Mono has no Devanagari or Gujarati glyphs.
 
 **Rules**
-- Every number (prices, subscription, odds, dates, counts) is `font-mono tabular-nums`.
+- Every number (prices, subscription, odds, dates, counts) is `font-mono tabular-nums`. Exception, the home page's own sections: large figures use the display face and small ones the body face, so a card reads as one voice.
 - Sentence case for headings and buttons. Uppercase only for short labels such as `MAINBOARD` and `LIVE`.
 - No serif and no italics for emphasis. Highlight a phrase with ink plus a marigold underline (`text-decoration-color: var(--brand-accent)`, thickness 0.14em, offset 0.1em).
 - Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`. Keep body text under about 65 characters per line.
@@ -122,18 +123,11 @@ These are the site's existing patterns, restyled with the tokens above.
 
 - **Hero:** compact band, not a full-screen opener. Tagline h1 with one highlighted phrase and a subline. No counts, no CTA, no side panel and no announcement banner. Exception: /ipos/shareholder-quota explains the idea on an ink panel beside the title (under it below lg), titled "Two shots at one IPO": the issue drawn to scale as a bar, nine parts chalk at 35% for retail, HNI and QIB and one part marigold for the quota at its 10% cap, a two-item key saying who bids in each, the line that the two bids are not multiple bids, then the three rules (1 share, ₹2 lakh, record date "set in the RHP") in a row split by hairlines. It is static: it sits above the fold. Rule values are mono only when they are figures (1, ₹2 lakh); words such as "Record date" use the display face. The last-checked line sits under the subline, and the section chips with counts under that, in the title column; the Buy before chip is filled ink, since it is the one stage to act on. Under the hero band, full width (never in the title column, where it would stretch the ink panel), a real table answers the search before any tile: every upcoming quota IPO with its parent share, stage, last day to buy and bidding dates (one muted "Dates not announced yet" across both when neither exists), and a trailing "Am I eligible?" link to the checker in its own column with a 44px target, dated rows first, scrolling inside its own box on phones. Below it, each non-empty stage (Buy before, SEBI approved, DRHP filed, Rumoured, Bidding closed, Recently listed) is a group: an h2 with its count, the hint in full (it says how sure the stage is, so it is never cut to one line), then white tiles. Buy before sits first on a row of its own as full-width cards: name, parent and countdown; the last-day row, stage track and buying note; the figures, three columns split by hairlines from lg, stacked below. Once the last day has passed while bidding is still open, a line under "Too late to buy" says earlier holders can still bid and until when. The other groups share one grid (1 column on phones, 2 on tablets, 3 from lg, 3 or 4 from xl, whichever leaves fewer empty slots); a group spans as many columns as it has tiles, so small groups share a row. Every tile has the same four parts on rows shared through CSS subgrid: name and "Hold 1 share of" the parent, with an "Am I eligible?" text link to the checker while bidding is still ahead; a hairline date row (label left, mono date right); the stage track; the figures (each parent's closing price on one line with its day, issue size, quota), pinned to the foot. The offer document (or, for a rumour, the announcement) is a round 44px icon link top right of the name, with its label as a tooltip and screen-reader text. A rumour whose draft or SEBI approval lapsed stops its stage track at that step with a hollow red ring holding an ×, labelled "Approval lapsed" or "Draft lapsed" in `--destructive`, and its text row says a fresh draft is needed. Tiles carry no stage note: the group heading and hint already say the stage. So tiles in a row are equal height and line up. The Buy before card has a 2px ink border, the marigold underline on the parent and the countdown under the parent. Bidding closed and Recently listed tiles are flat surface tiles. Under the grid, past a hairline, How to apply is a five-step timeline in time order (last day to buy, next trading day, RHP date, IPO opens, allotment), each with a small uppercase "when" label: a vertical ink rail on phones, one row from md whose hairline track fills with ink segment by segment (`grow-in`, each segment's range starting later) as it scrolls in. The RHP date dot is marigold, the one deadline that decides eligibility. Questions follow, all answers open, in two columns from lg.
 - **Header:** logo left and nav right. The active link uses `aria-current="page"` and the `underline-grow` utility.
-- **Ticker:** full-bleed band on ink green. Company names in chalk, scores in data colours, and the reversed mark if a logo is needed. Pauses on hover; respects reduced motion.
-- **Section heading:** display h2 on the left, "View all" link on the right as a pill or text link in `--primary`. The live badge is a rippling dot (`pulse-ring`) plus the `LIVE` label in `--score-bad`.
-- **IPO cards (home):** one surface per card. Groups inside a card are split by hairlines or a bordered segmented strip, never by white tiles on a tinted fill. The section heading names the stage.
-- **Live IPO card:** white card with a 1px border, radius 12px and `card-lift`. Contents:
-  - company logo and name
-  - QIB and Total subscription row in mono, with the `BidCallPill`
-  - allotment odds as one segmented strip (three cells split by hairlines), hidden until subscription numbers exist
-  - issue size in the footer
-  - SME only, while the call is Wait: the early read and its top reason as outlined 12px pills under the header
-  - no board badge, since the tabs already say Mainboard or SME
-- **Closed IPO card:** a flat `--surface` panel with no border or shadow: one tonal step down from the white open cards, in the same green hue as the page, so it reads as a quieter, settled card without blending in. Hairlines and the outlined button inside use ink at 10–25% so they show on the surface; no white tiles. On allotment day it turns into a white `card-lift` card with a solid ink border. The subscription figure sits top right; then the allotment, demat and listing track between two hairlines, and "Check allotment" as a full pill: solid `--primary` when allotment is today, outlined otherwise.
-- **Upcoming row:** list row with the `row-hover` tint, logo, name, open date, price band and score.
+- **Section heading (home):** display h2 with an optional 15px muted line on the left, an underlined "View all" on the right. The first heading holds the Mainboard and SME switch instead.
+- **Home IPO card:** white card with a 1px border and `card-lift`, 3 columns from 1160px, 2 from 768px. Row 1 is the trimmed logo (at most 180 by 56px, every logo about the same area) with our call at the right; the name and board go under both. Then one large figure at the left edge and two small ones at the right edge, then two facts over a hairline. The three parts share rows through subgrid. The whole card is the link. Open: retail odds, HNI odds, subscription. Opening soon: issue size, price range, our score.
+- **Home IPO row:** Bidding closed and Recently listed, five each, side by side from lg. A 44px logo tile, the name with what happens next under it, one figure at the right. "Allotment today" is the marigold chip.
+- **Call chip (home):** Apply and Avoid as a solid `--score-good` or `--score-bad` pill with white text, Wait as a white pill with a border. Always an icon and a word, all the same width.
+- **Home with nothing open:** the heading says what opens next, with those IPOs as cards when it is within 5 days. Beyond that the newsletter signup takes the cards' place.
 - **Buttons:**
   - Primary is a pill on `--primary` with chalk text, with the trailing arrow in a marigold circle.
   - Secondary is a pill with a 1px border.
@@ -145,10 +139,9 @@ These are the site's existing patterns, restyled with the tokens above.
 - **Call panel (analysis page):** the same icon, word and tint at display size, 48 → 72px (40 → 72px in Hindi and Gujarati), on a 12px panel. Under it, in this order: why (the subscription figure), what to do next, on Apply and Avoid how that call did on the IPO's board as counts ("74 of 82"), then in small muted text what the call covers and the limits (on Wait, the rule's record). No marigold and no promise of a return.
 - **Early read (SME, IPO page):** a white bordered 12px panel under the call, always quieter than it: label at 24 → 30px with its own icon (rising line in `--score-good`, dash in ink, falling line in `--score-mid`; red stays with Avoid), one count sentence, then at most 4 reasons. A reason is a check or amber triangle, a tag, "For" or "Against" and an unnumbered bar, and opens to one sentence. Two columns from lg. One closed `Disclosure` once the call is Apply or Avoid. Never a percentage for this IPO.
 - **Disclosure:** a full-width text button with `aria-expanded` and a chevron level with the first line of the label, at least 44px tall, closed at first.
-- **Call record strip (home):** one 14px sentence of counts on a surface panel under the "IPOs open now" heading, linking to `/about#how-we-call`.
+- **Call record strip (home):** one 15px sentence of counts on a surface panel under the quota link, linking to `/about#how-we-call`.
 - **Company checks ("Before you hold it"):** white 18px panel, two columns from md, rows split by hairlines, flags first. A flag is an amber triangle and "Watch", a pass a green check and "Clear". A check without data is left out.
 - **Prospectus facts ("What the prospectus says"):** white 18px panel after the company checks. First one line of counts, the points to look at in display type and the rest at 14px, each with the icon its rows use: amber triangle for look, green check for clear, muted info circle for good to know, muted question mark for not found. Then the page strip: the prospectus as one line from first page to last, a tall amber mark for each point to look at and a short ink mark for every other fact. Then two columns from lg: at most 5 points with the rest behind a `Disclosure`, and the other facts folded by topic. A row is one sentence and its mono page number, and opens to why it matters. Never a score, a total grade or red.
-- **Prospectus line (home cards):** one muted 12px text link with a document icon, "4 points to look at in the prospectus", at least 44px tall. Hidden at zero.
 - **IPO list header (/ipos):** title 34 → 44px (smaller than other pages, so the first IPO shows on the first screen), the date with today's line, then search and board beside it. The title reads "Listed IPOs" on the Listed tab.
 - **Stage tabs (/ipos):** Open, Upcoming, Closed, Listed with counts, one shown at a time. The ink underline marks the chosen tab. The first stage with IPOs opens. Search covers every stage and opens the one with the match.
 - **IPO rows (/ipos):** grouped under the next date ("Closes today" on marigold), each group a white panel. A row shows two figures and our call (score while upcoming); the arrow unfolds dates and the rest. Columns from lg, two lines below.

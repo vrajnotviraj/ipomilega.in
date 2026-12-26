@@ -19,7 +19,7 @@ export function SubscriptionSection({ ipo, name }: { ipo: Ipo; name: string }) {
       <h2 id="subscription-title" className={CARD_TITLE}>{fill(d.signals.subscriptionTitle, { name })}</h2>
       <SubscriptionLead ipo={ipo} name={name} />
       {hasOdds && (
-        <AllotmentOddsTiles ipo={ipo} companyName={name} format="ratio" variant="card" heading={fill(d.odds.heading, { name })} caption={d.odds.caption} />
+        <AllotmentOddsTiles ipo={ipo} companyName={name} heading={fill(d.odds.heading, { name })} caption={d.odds.caption} />
       )}
       {/* One column each for whichever of the two has data. */}
       <div className="grid grid-cols-1 items-start gap-4 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">

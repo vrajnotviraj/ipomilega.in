@@ -39,6 +39,11 @@
   fill: currentColor;
 }
 
+/* The tagline fills the width of a phone, so the greeting goes under it. */
+@media (width < 40rem) {
+  section > .festive-greeting { margin-top: 0; }
+}
+
 @keyframes greeting-in {
   from { opacity: 0; }
 }

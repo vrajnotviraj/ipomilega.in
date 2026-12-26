@@ -10,9 +10,9 @@
   --background: #FAFAF6;          /* Chalk: the page */
   --card: #FFFFFF;                /* Cards and inputs sit one step above the page */
   --popover: #FFFFFF;
-  --secondary: #EEF1EA;           /* Surface: quiet panels, hover fills, tab strips */
-  --muted: #EEF1EA;
-  --accent: #EEF1EA;
+  --secondary: #F3F2EB;           /* Surface: quiet panels, hover fills, tab strips */
+  --muted: #F3F2EB;
+  --accent: #F3F2EB;
 
   /* Ink */
   --foreground: #0F3B2E;          /* Market green: text, headings, logo */
@@ -23,29 +23,29 @@
   --muted-foreground: #5E6B63;    /* Secondary text, labels, captions */
 
   /* Brand */
-  --primary: #0F3B2E;             /* Buttons, active tabs, ticker background */
+  --primary: #0F3B2E;             /* Buttons, active tabs */
   --primary-foreground: #FAFAF6;
   --brand-mark: #0F3B2E;          /* Logo candles and wicks */
   --brand-accent: #F0A92E;        /* Marigold: fills only (breakout candle, "today" chips). Never text on chalk. */
   --ring: #0F3B2E;
 
   /* Lines */
-  --border: #DCE2D8;
-  --input: #DCE2D8;
+  --border: #E3E0D6;
+  --input: #E3E0D6;
 
   /* Data. Only for numbers and states, never for decoration. */
-  --score-good: #1C7A4E;          /* Gains, scores above 6, odds 60% and up */
+  --score-good: #157A3A;          /* Gains, scores above 6, odds 60% and up */
   --score-mid: #94620C;           /* Scores above 3 up to 6, odds 25-59%. Text-safe amber, not marigold. */
-  --score-bad: #B8452F;           /* Losses, scores 3 and below, odds under 25%, closing today */
-  --destructive: #B8452F;
-  /* The data colours lifted toward chalk, for text and dots on the ink panel and ticker */
+  --score-bad: #B23A24;           /* Losses, scores 3 and below, odds under 25%, closing today */
+  --destructive: #B23A24;
+  /* The data colours lifted toward chalk, for text and dots on ink panels */
   --score-good-on-ink: color-mix(in srgb, var(--score-good) 45%, var(--background));
   --score-mid-on-ink: color-mix(in srgb, var(--score-mid) 45%, var(--background));
   --score-bad-on-ink: color-mix(in srgb, var(--score-bad) 45%, var(--background));
   --chart-1: #0F3B2E;
-  --chart-2: #1C7A4E;
+  --chart-2: #157A3A;
   --chart-3: #F0A92E;
-  --chart-4: #B8452F;
+  --chart-4: #B23A24;
   --chart-5: #5E6B63;
 
   /* Shape */

@@ -35,9 +35,9 @@ export function NewsletterSignup() {
   };
 
   return (
-    <div className="mt-12 flex flex-col gap-5 rounded-[18px] bg-secondary p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-5 rounded-xl bg-secondary p-5 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
       <div>
-        <h2 className="font-display text-2xl font-bold tracking-[-0.015em]">{d.title}</h2>
+        <h3 className="text-xl font-bold leading-[1.3] tracking-[-0.02em]">{d.title}</h3>
         <p className="mt-1 text-muted-foreground">{d.lead}</p>
       </div>
       <form onSubmit={subscribe} className="flex w-full flex-col gap-2 sm:flex-row lg:max-w-md">
@@ -48,9 +48,9 @@ export function NewsletterSignup() {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder={d.placeholder}
-          className="bg-card"
+          className="h-12 rounded-full px-5"
         />
-        <Button type="submit" className="w-full sm:w-auto">
+        <Button type="submit" className="h-12 w-full px-6 sm:w-auto">
           {d.subscribe}
         </Button>
       </form>

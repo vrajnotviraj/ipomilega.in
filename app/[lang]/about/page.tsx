@@ -3,7 +3,7 @@ import { alternatesFor, openGraphBase } from "@/lib/seo/share";
 import { setLocale, t } from "@/lib/i18n/server";
 import { fill, localePath } from "@/lib/i18n/locales";
 import { APPLY_FROM, BID_CALL_RECORD } from "@/lib/ipo/listing-call/bid-call";
-import { ScoreMethodology } from "@/components/home/ScoreMethodology";
+import { ScoreMethodology } from "@/components/about/ScoreMethodology";
 
 const { ipos, apply, avoid } = BID_CALL_RECORD;
 const CALL_FIGURES = {

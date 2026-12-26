@@ -10,10 +10,10 @@ let browser;
 before(async () => (browser = await launch()));
 after(() => browser.close());
 
-/** What the theme shows, once its download has had time to finish. */
+/** What the theme shows, once its download has finished. The greeting is always part of it. */
 async function readTheme() {
   const count = (selector) => document.querySelectorAll(selector).length;
-  await new Promise((resolve) => setTimeout(resolve, 1500));
+  for (let tries = 0; tries < 40 && !count(".festive-greeting"); tries++) await new Promise((resolve) => setTimeout(resolve, 250));
   return {
     skies: count(".sky"),
     snow: count(".snow"),

@@ -71,9 +71,8 @@ export interface Ipo {
   // Valuation ratios by normalised label ("roe", "roce", "price_to_book_value"); keys vary by IPO.
   ipo_valuation?: Record<string, string>;
   early_read_inputs?: EarlyReadInputs;
-  // Absent until the prospectus has been read. Card and list reads carry only prospectus_points, the number of points to look at.
+  // Absent until the prospectus has been read, and on card and list reads.
   prospectus_facts?: ProspectusFacts;
-  prospectus_points?: number;
 }
 
 /** The engine's answers to its fixed questions on the prospectus, read by lib/ipo/company/prospectus-facts.ts. */
