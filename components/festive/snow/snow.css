@@ -8,36 +8,39 @@
 }
 
 /* A shade darker than the page, so the flakes show on it. */
-.snow i {
+.flake {
   position: absolute;
-  top: -12px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, #BCD0C7 50%, transparent);
+  top: -28px;
+  fill: none;
+  stroke: #A9C3B8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
   animation: snow-fall linear infinite, snow-sway ease-in-out infinite alternate;
 }
 
-/* New Year: every tenth flake is gold. */
-.snow[data-season="newYear"] i:nth-child(10n + 4) {
-  background: radial-gradient(closest-side, var(--brand-accent) 60%, transparent);
+/* New Year: every fifth flake is gold. */
+.snow[data-season="newYear"] .flake:nth-child(5n + 4) {
+  stroke: var(--brand-accent);
 }
 
 @keyframes snow-in {
   from { opacity: 0; }
 }
 
+/* The flake falls, then shrinks and fades over the last quarter. */
 @keyframes snow-fall {
-  80% { opacity: 1; }
-  to { opacity: 0; translate: 0 100vh; }
+  75% { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: 0.3; translate: 0 var(--fall); }
 }
 
 @keyframes snow-sway {
-  from { transform: translateX(calc(var(--sway) * -1)); }
-  to { transform: translateX(var(--sway)); }
+  from { transform: translateX(calc(var(--sway) * -1)) rotate(calc(var(--turn) * -1)); }
+  to { transform: translateX(var(--sway)) rotate(var(--turn)); }
 }
 
-/* Phones show 18 flakes. */
+/* Phones show 8 flakes. */
 @media (max-width: 767px) {
-  .snow i:nth-child(n + 19) { display: none; }
+  .flake:nth-child(n + 9) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
