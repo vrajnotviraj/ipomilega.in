@@ -22,6 +22,8 @@ export type Row = {
   /** 0 without an analysis. */
   score: number;
   bidCall: BidCall | null;
+  /** The percent set aside for QIBs when it is very small. */
+  thinQib: number | null;
   priceBand: string | null;
   issueSize: string | null;
   issuePrice: number | null;

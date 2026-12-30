@@ -1,5 +1,7 @@
 import type { Ipo } from "@/types/ipo";
 import { isSubscriptionMoving, parseGainValue } from "@/lib/ipo/format";
+import { thinQibPercent } from "@/lib/ipo/company/thin-qib";
+import { fill } from "@/lib/i18n/locales";
 import { UpdatedAt } from "@/components/ui/UpdatedAt";
 import { Eyebrow } from "@/components/analysis/primitives";
 import { t } from "@/lib/i18n/server";
@@ -21,6 +23,7 @@ export function SubscriptionByCategory({ ipo }: { ipo: Ipo }) {
   const total = parseGainValue(ipo.total_sr);
   if (rows.length === 0 || total === null) return null;
 
+  const thinQib = thinQibPercent(ipo);
   const most = Math.max(...rows.map((r) => r.times), 1);
   return (
     <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
@@ -41,6 +44,7 @@ export function SubscriptionByCategory({ ipo }: { ipo: Ipo }) {
           </div>
         ))}
       </dl>
+      {thinQib !== null && <p className="mt-4 text-pretty text-sm text-score-bad">{fill(t().ipo.thinQib.why, { percent: thinQib })}</p>}
       <UpdatedAt raw={ipo.subscription_captured_at} label={d.subscription.updated} className="mt-3" />
     </div>
   );

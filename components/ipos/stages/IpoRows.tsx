@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { IpoLogo } from "@/components/ipo-shared/IpoLogo";
+import { ThinQibFlag } from "@/components/ipo-shared/ThinQibFlag";
 import { CallPill } from "@/components/ipo-shared/listing-call/BidCallPill";
 import { ProgressLink } from "@/components/progress/ProgressLink";
 import { useT } from "@/lib/i18n/client";
@@ -10,16 +11,20 @@ import { cn } from "@/lib/utils";
 import { stepOf } from "@/components/ipos/model/query";
 import type { Row, Stage } from "@/components/ipos/model/types";
 import { COLUMNS } from "@/components/ipos/stages/columns";
+import { ColumnTitles } from "@/components/ipos/stages/ColumnTitles";
 import { STAGE_FIGURES } from "@/components/ipos/stages/figures";
 import { RowDetails } from "@/components/ipos/stages/RowDetails";
 import { ScorePill } from "@/components/ipos/stages/ScorePill";
 
-/** A white panel with one row per IPO. */
+/** A white panel with its column titles on top and one row per IPO. */
 export function IpoRows({ stage, rows }: { stage: Stage; rows: Row[] }) {
   return (
-    <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-      {rows.map((row) => <IpoRow key={row.id} stage={stage} row={row} />)}
-    </ul>
+    <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <ColumnTitles stage={stage} />
+      <ul className="divide-y divide-border">
+        {rows.map((row) => <IpoRow key={row.id} stage={stage} row={row} />)}
+      </ul>
+    </div>
   );
 }
 
@@ -71,10 +76,13 @@ function Company({ row }: { row: Row }) {
             row.name
           )}
         </h3>
-        <p className="mt-0.5 text-[13px] text-muted-foreground">
-          {boardLabel(d.common.board, row.board)}
-          {row.stage === "Listed" && listing && <>, {fill(d.ipos.table.listedOn, { date: listing.date })}</>}
-        </p>
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+          <p>
+            {boardLabel(d.common.board, row.board)}
+            {row.stage === "Listed" && listing && <>, {fill(d.ipos.table.listedOn, { date: listing.date })}</>}
+          </p>
+          <ThinQibFlag percent={row.thinQib} />
+        </div>
       </div>
     </div>
   );

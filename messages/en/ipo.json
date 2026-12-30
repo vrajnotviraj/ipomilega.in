@@ -1,4 +1,8 @@
 {
+  "thinQib": {
+    "label": "Only {percent}% for QIBs",
+    "why": "Only {percent}% of this IPO is set aside for institutions (QIBs). So small a part fills on little money, so a high QIB figure is not proof of strong demand. We leave it out of our score."
+  },
   "logo": {
     "alt": "{name} logo"
   },

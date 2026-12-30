@@ -2,6 +2,7 @@ import {
   ALLOTMENT_CATEGORIES, allotmentOddsN, getAllotmentCheckUrl, getAllotmentRatio, getIpoType, getMarketLotRows, getPriceBand, ipoIssueSize, issuePrice, lastListing,
   parseGainValue, parseListingGain,
 } from "@/lib/ipo/format";
+import { thinQibPercent } from "@/lib/ipo/company/thin-qib";
 import { getBidCall } from "@/lib/ipo/listing-call/bid-call";
 import { scoreOf } from "@/lib/ipo/score";
 import { afterCloseSteps, ipoLifecycleSteps } from "@/components/ipo-shared/lifecycle/lifecycle";
@@ -36,6 +37,7 @@ export function toRow(item: HomePageIpoProps, stage: Stage): Row {
     nextSteps: { Open: steps.slice(1, 2), Upcoming: steps.slice(0, 1), Closed: afterCloseSteps(ipo), Listed: [] }[stage],
     score,
     bidCall: getBidCall(ipo)?.call ?? null,
+    thinQib: thinQibPercent(ipo),
     priceBand: priceBand && `₹${priceBand}`,
     issueSize: issueSizeOf(ipo),
     issuePrice: issuePrice(ipo),

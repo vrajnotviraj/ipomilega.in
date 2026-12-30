@@ -123,13 +123,14 @@ function firstNumber(value: string): number {
   return match ? parseFloat(match[1]) : 0;
 }
 
-/** QIB, NII and retail quota in percent, from the analysis or else the scraped IPO details. */
+/** QIB, NII and retail quota in percent, from the reservation table, or else the analysis or the scraped IPO details, which fall back to the usual 50, 15 and 35. */
 export function getQuotaSplit(analysis: IpoComprehensiveAnalysis, ipo: Ipo, retail: string) {
   const allocation = analysis.ipo_details?.allocation_details;
+  const quota = ipo.issue?.quota_percent;
   return [
-    { name: "QIB", value: allocation?.qib || firstNumber(ipo.ipo_details?.qib_quota || "50"), color: "var(--chart-1)" },
-    { name: "NII", value: allocation?.nii || firstNumber(ipo.ipo_details?.nii_quota || "15"), color: "var(--chart-5)" },
-    { name: retail, value: allocation?.retail || firstNumber(ipo.ipo_details?.retail_quota || "35"), color: "var(--chart-3)" },
+    { name: "QIB", value: quota?.qib ?? (allocation?.qib || firstNumber(ipo.ipo_details?.qib_quota || "50")), color: "var(--chart-1)" },
+    { name: "NII", value: quota?.nii ?? (allocation?.nii || firstNumber(ipo.ipo_details?.nii_quota || "15")), color: "var(--chart-5)" },
+    { name: retail, value: quota?.retail ?? (allocation?.retail || firstNumber(ipo.ipo_details?.retail_quota || "35")), color: "var(--chart-3)" },
   ];
 }
 

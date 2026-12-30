@@ -34,7 +34,7 @@ const CARD_SKIPS = ['about', 'promoters', 'financial_report', 'issue', 'ipo_valu
 const projectionOf = (fields: readonly string[]) => Object.fromEntries(fields.map((field) => [field, 1]));
 // Older IPOs have their price band only in gmp_price_band; withPriceBand reads it and drops it.
 export const PUBLIC_IPO_PROJECTION = projectionOf([...PUBLIC_IPO_FIELDS, 'gmp_price_band']);
-const IPO_CARD_PROJECTION = projectionOf([...PUBLIC_IPO_FIELDS.filter((field) => !CARD_SKIPS.includes(field.split('.')[0])), 'gmp_price_band']);
+const IPO_CARD_PROJECTION = projectionOf([...PUBLIC_IPO_FIELDS.filter((field) => !CARD_SKIPS.includes(field.split('.')[0])), 'issue.quota_percent', 'gmp_price_band']);
 
 /** The IPO with `price_band` filled from the first stored field that has it, as "93-99". */
 function withPriceBand({ gmp_price_band, ...ipo }: Document): Document {
@@ -104,7 +104,7 @@ const readCardIpoDocs = cached(async () => {
     db.collection('ipos').find({}, { projection: IPO_CARD_PROJECTION }).toArray(),
     db.collection('ipo_comprehensive_analysis').find({}, { projection: ANALYSIS_CARD_PROJECTION }).toArray(),
   ]);
-  return toPlain({ ipos: ipos.map(withPriceBand), analyses });
+  return toPlain({ ipos: ipos.map(publicIpo), analyses });
 }, 'ipo-card-docs');
 
 /** Buckets the card documents and attaches each IPO's analysis. */

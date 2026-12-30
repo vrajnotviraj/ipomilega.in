@@ -1,5 +1,7 @@
 import type { HomePageIpoProps } from '@/types/ipo-with-analysis';
 import type { IpoComprehensiveAnalysis } from '@/types/ipo-comprehensive-analysis';
+import type { Ipo } from '@/types/ipo';
+import { thinQibPercent } from '@/lib/ipo/company/thin-qib';
 import { getDaysUntilClosing, isSme, parseGainValue } from '@/lib/ipo/format';
 import { fill } from '@/lib/i18n/locales';
 
@@ -40,6 +42,7 @@ export const scoreOf = (item: Pick<HomePageIpoProps, 'analysis'>): number =>
 // QIB demand nudges the score by up to 1.5 points. Institutions bid on the closing day, so before it
 // the figure is ignored; on the closing day only a bonus applies; after close it counts both ways.
 // The feed prints 0 for both "no QIB portion" and "no demand", so a 0x SME QIB is treated as absent.
+// A very small QIB part fills on little money, so its figure is ignored too.
 
 type QibTier = 'weak' | 'neutral' | 'good' | 'strong';
 
@@ -69,11 +72,13 @@ export const getQibSignal = (
     ipo_details?: { ipo_listing?: string };
     ipo_dates?: { ipo_close_date?: string };
     closing_date?: string;
+    issue?: Ipo['issue'];
   } | null | undefined
 ): QibSignal | null => {
   const qib = parseGainValue(ipo?.qib_sr);
   if (qib === null || qib < 0) return null;
   if (qib === 0 && isSme(ipo)) return null;
+  if (thinQibPercent(ipo) !== null) return null;
 
   const daysToClose = getDaysUntilClosing(ipo);
   if (daysToClose === null || daysToClose > 0) return null;

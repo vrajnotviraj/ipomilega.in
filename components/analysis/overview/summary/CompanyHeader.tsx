@@ -9,6 +9,8 @@ import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n/server";
 import { fill } from "@/lib/i18n/locales";
 import { ProgressLink } from "@/components/progress/ProgressLink";
+import { ThinQibFlag } from "@/components/ipo-shared/ThinQibFlag";
+import { thinQibPercent } from "@/lib/ipo/company/thin-qib";
 import { IpoLogo } from "@/components/ipo-shared/IpoLogo";
 import { LiveLabel } from "@/components/ui/LiveLabel";
 import { getAboutLine, getIssueDates } from "@/components/analysis/analysis-facts";
@@ -26,6 +28,7 @@ export function CompanyHeader({ analysis, ipo }: { analysis: IpoComprehensiveAna
           <IpoLogo src={ipo.image_url} name={analysis.company_name} size="lg" />
           <BoardChip board={getIpoType(ipo)} />
           <StageChip stage={getIssueStage(opening, closing)} />
+          <ThinQibFlag percent={thinQibPercent(ipo)} />
         </div>
         <h1 className="type-hero mt-4 text-balance break-words text-[44px] sm:text-[60px]">{name} IPO</h1>
         <AboutLine name={name} text={getAboutLine(analysis)} />

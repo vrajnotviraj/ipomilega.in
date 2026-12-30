@@ -107,6 +107,8 @@ export interface IpoIssue {
   objects?: UseOfProceedsItem[];
   fresh_issue_cr?: number;
   offer_for_sale_cr?: number;
+  /** Percent of the public offer per category, anchor investors inside QIB. */
+  quota_percent?: { qib: number; nii: number; retail: number };
 }
 
 export interface FinancialReport {

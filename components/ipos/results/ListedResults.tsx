@@ -7,7 +7,6 @@ import type { Filters, Row } from "@/components/ipos/model/types";
 import { ListedFilters } from "@/components/ipos/results/ListedFilters";
 import { Pager } from "@/components/ipos/results/Pager";
 import { ResultsPanel } from "@/components/ipos/results/ResultsPanel";
-import { ColumnTitles } from "@/components/ipos/stages/ColumnTitles";
 import { IpoRows } from "@/components/ipos/stages/IpoRows";
 
 type Props = { rows: Row[]; filters: Filters; page: number; onChange: (next: Partial<Filters>) => void; onPage: (page: number) => void };
@@ -29,8 +28,7 @@ export function ListedResults({ rows, filters, page, onChange, onPage }: Props) 
         <EmptyState icon={Building2} title={w.noneFound} hint={w.tryAnother} />
       ) : (
         <>
-          <ColumnTitles stage="Listed" />
-          <div className="mt-2.5"><IpoRows stage="Listed" rows={pageRows} /></div>
+          <div className="mt-5"><IpoRows stage="Listed" rows={pageRows} /></div>
           <Pager page={page} total={matching.length} onPage={onPage} />
         </>
       )}
