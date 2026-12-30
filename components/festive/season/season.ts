@@ -1,12 +1,19 @@
-export type Season = "christmas" | "newYear";
+export type Season = "christmas" | "newYear" | "fireworks" | "kites";
 
-const NEW_YEAR_STARTS = Date.parse("2026-12-28T00:00+05:30");
-const SEASON_ENDS = Date.parse("2027-01-02T00:00+05:30");
+/** What starts when, in IST. Null means no theme. */
+const STARTS: [string, Season | null][] = [
+  ["2026-12-01", "christmas"],
+  ["2026-12-28", "newYear"],
+  ["2027-01-01", "fireworks"],
+  ["2027-01-03", null],
+  ["2027-01-10", "kites"],
+  ["2027-01-19", null],
+];
 
-/** The season at a moment in time, in IST: Christmas through 27 December, New Year through 1 January, then none. */
+/** The season at a moment in time: the last one that has started. */
 export function seasonAt(time: number): Season | null {
-  if (time >= SEASON_ENDS) return null;
-  return time >= NEW_YEAR_STARTS ? "newYear" : "christmas";
+  const current = STARTS.findLast(([day]) => time >= Date.parse(`${day}T00:00+05:30`));
+  return current ? current[1] : null;
 }
 
 /** The season right now. */

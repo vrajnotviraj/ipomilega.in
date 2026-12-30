@@ -1,0 +1,44 @@
+.drifting-kites {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drifting-kite {
+  position: absolute;
+  left: -60px;
+  opacity: 0.75;
+  animation: kite-drift linear infinite;
+}
+
+.drifting-kite svg {
+  transform-origin: 50% 20%;
+  animation: kite-tumble 5s ease-in-out infinite alternate;
+}
+
+.loose-string {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 0.7;
+  opacity: 0.35;
+}
+
+@keyframes kite-drift {
+  to { transform: translateX(calc(100vw + 120px)); }
+}
+
+@keyframes kite-tumble {
+  from { transform: translateY(-12px) rotate(-14deg); }
+  to { transform: translateY(12px) rotate(18deg); }
+}
+
+/* Phones show 2 kites. */
+@media (max-width: 767px) {
+  .drifting-kite:nth-child(n + 3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drifting-kites { display: none; }
+}

@@ -1,0 +1,106 @@
+/* The strip the runner crosses, under the site header. */
+.kite-runner-lane {
+  position: absolute;
+  z-index: -1;
+  inset: 64px 0 auto;
+  height: 186px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* A 30 second lap: 15 seconds to cross, then an empty sky. */
+.kite-runner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 190px;
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+  animation: runner-cross 30s linear 1s infinite both;
+}
+
+.kite-runner circle {
+  fill: var(--primary);
+  stroke: none;
+}
+
+.towed-kite {
+  stroke: none;
+  transform-origin: -9px -64px;
+  animation: towed-kite-sway 2.4s ease-in-out infinite alternate;
+}
+
+.tow-string {
+  stroke: var(--primary);
+  stroke-width: 0.7;
+  opacity: 0.5;
+}
+
+/* One stride. The far leg runs half a stride behind the near one. */
+.runner-thigh {
+  transform-origin: 0 -29px;
+  animation: runner-thigh 640ms linear var(--stride-delay) infinite;
+}
+
+.runner-shin {
+  transform-origin: 0 -15px;
+  animation: runner-shin 640ms linear var(--stride-delay) infinite;
+}
+
+.runner-arm {
+  transform-origin: 4.5px -47px;
+  animation: runner-arm 640ms linear infinite;
+}
+
+.near-leg {
+  --stride-delay: 0ms;
+}
+
+.far-leg {
+  --stride-delay: -320ms;
+  opacity: 0.6;
+}
+
+@keyframes runner-cross {
+  from { transform: translateX(-100%); }
+  50%, to { transform: translateX(100vw); }
+}
+
+@keyframes towed-kite-sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes runner-thigh {
+  from, to { transform: rotate(-32deg); }
+  25% { transform: rotate(2deg); }
+  45% { transform: rotate(32deg); }
+  62% { transform: rotate(8deg); }
+  82% { transform: rotate(-52deg); }
+}
+
+@keyframes runner-shin {
+  from, to { transform: rotate(14deg); }
+  25% { transform: rotate(16deg); }
+  45% { transform: rotate(22deg); }
+  62% { transform: rotate(92deg); }
+  82% { transform: rotate(78deg); }
+}
+
+@keyframes runner-arm {
+  from, to { transform: rotate(40deg); }
+  50% { transform: rotate(-20deg); }
+}
+
+@media (max-width: 767px) {
+  .kite-runner-lane { height: 180px; }
+  .kite-runner { width: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kite-runner-lane { display: none; }
+}

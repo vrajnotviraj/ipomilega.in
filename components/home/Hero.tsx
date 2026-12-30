@@ -14,7 +14,7 @@ export function Hero() {
         {d.lead}
       </p>
       <Sky />
-      <Festive loopSleigh />
+      <Festive onHome />
     </section>
   );
 }
