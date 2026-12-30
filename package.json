@@ -10,7 +10,8 @@
     "build": "next build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/",
     "start": "node .next/standalone/server.js",
     "lint": "eslint .",
-    "test:e2e": "node --test e2e/*.e2e.mjs"
+    "test": "node --test --test-timeout=30000 \"{lib,components,messages}/**/*.check.mjs\"",
+    "test:e2e": "node --test --test-timeout=60000 e2e/*.e2e.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",

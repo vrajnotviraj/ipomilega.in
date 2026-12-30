@@ -52,6 +52,8 @@ The engine calls `POST /api/revalidate` with `Authorization: Bearer <REVALIDATE_
 | `npm run build` | Production build |
 | `npm run start` | Serves the production build |
 | `npm run lint` | ESLint |
+| `npm test` | Every `*.check.mjs` check |
+| `npm run test:e2e` | Browser tests against a running site (`E2E_URL`) |
 
 ## Project layout
 

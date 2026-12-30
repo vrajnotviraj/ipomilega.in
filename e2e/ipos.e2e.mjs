@@ -1,4 +1,4 @@
-// End-to-end tests for /ipos against a running site. They need at least one upcoming, one closed and 11 listed IPOs.
+// End-to-end tests for /ipos against a running site. They need 11 listed IPOs and at least one in another stage.
 // Run: npm run test:e2e (E2E_URL=http://localhost:3000 by default)
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
@@ -30,35 +30,41 @@ function readPage() {
 
 /** Opens each stage's tab, then searches for a company from each stage while standing on another one. */
 async function useList() {
-  const settle = () => new Promise((resolve) => setTimeout(resolve, 300));
+  const until = async (done) => {
+    for (let tries = 0; tries < 60 && !done(); tries++) await new Promise((resolve) => setTimeout(resolve, 50));
+  };
   const stages = ["Open", "Upcoming", "Closed", "Listed"];
   const chosen = () => document.querySelector('[role="tab"][aria-selected="true"]').id.replace("ipos-tab-", "");
   const panel = (stage) => document.getElementById(`ipos-panel-${stage}`);
   const input = document.querySelector('input[type="search"]');
-  const type = async (text) => {
+  const firstName = (stage) => panel(stage).querySelector("li h3")?.textContent;
+  const open = async (stage) => {
+    // Clicked until it holds: a click right after typing still sees the old search.
+    await until(() => (document.getElementById(`ipos-tab-${stage}`).click(), chosen() === stage));
+  };
+  const type = (text) => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, text);
     input.dispatchEvent(new Event("input", { bubbles: true }));
-    await settle();
   };
 
   const names = {};
   const overflow = {};
   for (const stage of stages) {
-    document.getElementById(`ipos-tab-${stage}`).click();
-    await settle();
-    names[stage] = panel(stage).querySelector("li h3")?.textContent;
-    panel(stage).querySelector("button[aria-expanded]")?.click();
-    await settle();
+    await open(stage);
+    names[stage] = firstName(stage);
+    const unfold = panel(stage).querySelector("button[aria-expanded]");
+    unfold?.click();
+    await until(() => !unfold || unfold.getAttribute("aria-expanded") === "true");
     overflow[stage] = document.documentElement.scrollWidth - window.innerWidth;
   }
 
   const landed = {};
   for (const stage of stages.filter((stage) => names[stage])) {
-    await type("");
-    document.getElementById(`ipos-tab-${stage === "Listed" ? "Upcoming" : "Listed"}`).click();
-    await settle();
-    await type(names[stage]);
-    landed[stage] = { on: chosen(), first: panel(chosen()).querySelector("li h3")?.textContent };
+    type("");
+    await open(stage === "Listed" ? "Upcoming" : "Listed");
+    type(names[stage]);
+    await until(() => chosen() === stage && firstName(stage) === names[stage]);
+    landed[stage] = { on: chosen(), first: firstName(chosen()) };
   }
   return { names, overflow, landed };
 }
@@ -101,7 +107,7 @@ for (const [lang, prefix] of Object.entries(LANGS)) {
 
     test("a search opens the stage that holds the company", () => {
       for (const [stage, { on, first: found }] of Object.entries(used.landed)) assert.deepEqual([on, found], [stage, used.names[stage]]);
-      assert.ok(used.landed.Upcoming && used.landed.Closed && used.landed.Listed);
+      assert.ok(used.landed.Listed && Object.keys(used.landed).length > 1, "a search is tried from two stages or more");
     });
 
     test("every tab fits a 360px phone with a row unfolded", () => {

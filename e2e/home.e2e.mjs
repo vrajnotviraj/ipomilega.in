@@ -12,12 +12,13 @@ after(() => browser.close());
 async function readBoards() {
   const isShown = (el) => el.offsetParent !== null;
   const shown = (selector) => [...document.querySelectorAll(selector)].filter(isShown);
+  const logosLoaded = () => shown("#main img").every((img) => img.complete);
   const right = (el) => Math.round(el.getBoundingClientRect().right);
   const boards = {};
   for (const button of document.querySelectorAll("#main [role=group] button")) {
     button.click();
     shown("#main img").forEach((img) => (img.loading = "eager"));
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    for (let tries = 0; tries < 60 && (tries < 2 || button.getAttribute("aria-pressed") !== "true" || !logosLoaded()); tries++) await new Promise((resolve) => setTimeout(resolve, 50));
     const board = button.textContent;
     const cards = shown("#main .grid-rows-subgrid");
     const rows = shown("#main li").filter((row) => row.querySelector("h3"));
