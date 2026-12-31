@@ -36,7 +36,7 @@ export function QuotaTable({ groups }: { groups: Group[] }) {
             return (
               <tr key={ipo.id}>
                 <th scope="row" className={`${cell} text-left font-medium`}>
-                  <a href={`#${group}`} className="text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary">{shortName(ipo.name)}</a>
+                  <a href={`#${group}`} className="link-line text-foreground">{shortName(ipo.name)}</a>
                 </th>
                 <td className={`${cell} text-foreground`}>{ipo.parents.map(shortName).join(" / ")}</td>
                 <td className={`${cell} text-muted-foreground`}>{d.stages[ipo.stage]}</td>
@@ -57,7 +57,7 @@ export function QuotaTable({ groups }: { groups: Group[] }) {
                   {ipo.parents[0] && (
                     <ProgressLink
                       href={`${TOOL_PATH.shareholderQuotaEligibility}#${parentSlug(ipo.parents[0])}`}
-                      className="inline-flex min-h-11 items-center whitespace-nowrap text-xs font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                      className="link-quiet inline-flex min-h-11 items-center whitespace-nowrap text-xs font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       {d.card.checkEligible}<span className="sr-only">: {shortName(ipo.parents[0])}</span>
                     </ProgressLink>

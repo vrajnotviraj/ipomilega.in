@@ -35,7 +35,7 @@ export function Receipt({ result, lots, longTerm, note }: { result: Result | nul
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
               <span className="text-sm text-foreground">
                 {d.charges}
-                <span className="ml-2 text-xs text-muted-foreground underline decoration-dotted underline-offset-4 group-open:no-underline">{d.itemise}</span>
+                <span className="link-line ml-2 text-xs text-muted-foreground group-open:no-underline">{d.itemise}</span>
               </span>
               <span className="font-mono tabular-nums text-foreground">-{unsignedRupees(charges.total)}</span>
             </summary>

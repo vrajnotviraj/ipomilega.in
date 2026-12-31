@@ -229,14 +229,36 @@
   text-decoration-skip-ink: none;
 }
 
-/* An underline that grows in from the left on hover, and stays for the current tab or page. */
+/* Text link: a faint hairline that turns solid on hover. The only underline for links in text, tables and rows. */
+@utility link-line {
+  text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.25em;
+  transition: color 200ms var(--ease-out), text-decoration-color 200ms var(--ease-out);
+  &:active {
+    text-decoration-color: currentColor;
+  }
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+/* The same line, hidden until hover: titles and links whose place already says they are links. */
+@utility link-quiet {
+  @apply link-line;
+  text-decoration-color: transparent;
+}
+
+/* Nav and tabs only: a line that grows in from the left on hover, and stays for the current tab or page. */
 @utility underline-grow {
   position: relative;
   &::after {
     content: "";
     position: absolute;
     inset: auto 0 -1px;
-    height: 2px;
+    height: 1.5px;
+    border-radius: 1px;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: left;

@@ -103,7 +103,7 @@ export function AllotmentPredictorModal({
           {ipo?.slug && !isPastFivePmIst(ipo.ipo_dates?.basis_of_allotment) && (
             <ProgressLink
               href={`${TOOL_PATH.allotmentChances}?ipo=${ipo.slug}`}
-              className="press inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+              className="link-line press inline-flex min-h-11 items-center gap-2 text-sm font-medium text-foreground"
             >
               {d.fullCalculator}
               <ArrowRight aria-hidden className="size-4 text-primary" strokeWidth={2} />

@@ -22,7 +22,7 @@ function LeadPost({ post }: { post: PostSummary }) {
     >
       <div className="flex flex-col gap-4">
         <KindLabel post={post} onInk />
-        <h2 className="font-display text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-balance group-hover:underline group-hover:underline-offset-4 sm:text-4xl">
+        <h2 className="link-quiet group-hover:decoration-current font-display text-[28px] font-bold leading-[1.1] tracking-[-0.03em] text-balance sm:text-4xl">
           {post.title}
         </h2>
         <p className="mb-2 max-w-[60ch] text-primary-foreground/75 text-pretty">{post.excerpt}</p>
@@ -48,7 +48,7 @@ function AlsoNew({ posts }: { posts: PostSummary[] }) {
           <li key={post._id} className="flex-1">
             <ProgressLink href={`/blogs/${post.slug}`} className="group flex h-full flex-col gap-2 py-4">
               <KindLabel post={post} />
-              <h3 className="font-display text-base font-bold leading-[1.25] tracking-[-0.015em] text-balance group-hover:underline group-hover:underline-offset-4">{post.title}</h3>
+              <h3 className="link-quiet group-hover:decoration-current font-display text-base font-bold leading-[1.25] tracking-[-0.015em] text-balance">{post.title}</h3>
               <p className="text-xs text-muted-foreground"><Byline post={post} /></p>
             </ProgressLink>
           </li>

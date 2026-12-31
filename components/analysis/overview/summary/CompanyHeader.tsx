@@ -66,7 +66,7 @@ function Byline({ published, updated }: { published?: Date | string; updated?: D
   return (
     <p className="mt-3 text-sm text-muted-foreground">
       {d.by}{" "}
-      <ProgressLink href="/about" className="underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">
+      <ProgressLink href="/about" className="link-line">
         {RESEARCH_AUTHOR}
       </ProgressLink>
       {publishedOn && (

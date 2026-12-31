@@ -14,7 +14,7 @@ export function IpoTitleLink({ ipo, hasAnalysis }: { ipo: Ipo | null; hasAnalysi
   return (
     <ProgressLink
       href={`/analysis/${ipo.slug}`}
-      className="underline decoration-dotted decoration-primary/50 underline-offset-4 hover:text-primary hover:decoration-solid active:text-primary transition-colors"
+      className="link-line hover:text-primary active:text-primary"
     >
       {name}
       <ArrowUpRight aria-hidden className="inline-block w-[0.8em] h-[0.8em] ml-0.5 -mt-0.5 align-middle text-primary/70" />

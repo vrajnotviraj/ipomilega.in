@@ -49,7 +49,7 @@ export function TileHead({ ipo, accent, link, check, children }: { ipo: QuotaIpo
       <div className="flex items-start justify-between gap-2">
         <h3 className="min-w-0 font-display text-[17px] font-bold leading-snug tracking-[-0.015em] text-balance break-words text-foreground">
           {ipo.slug ? (
-            <ProgressLink href={`/analysis/${ipo.slug}`} className="underline decoration-dotted decoration-primary/50 underline-offset-4 hover:decoration-solid">
+            <ProgressLink href={`/analysis/${ipo.slug}`} className="link-line">
               {ipo.name}
               <ArrowUpRight aria-hidden className="ml-0.5 -mt-0.5 inline-block size-[0.9em] align-middle text-primary/70" />
             </ProgressLink>
@@ -73,7 +73,7 @@ export function TileHead({ ipo, accent, link, check, children }: { ipo: QuotaIpo
         <ProgressLink
           href={`${TOOL_PATH.shareholderQuotaEligibility}#${parentSlug(ipo.parents[0])}`}
           aria-label={fill(d.checkEligibleFor, { name: ipo.name })}
-          className="-my-2 inline-flex min-h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline"
+          className="link-quiet -my-2 inline-flex min-h-11 items-center text-sm font-medium text-primary"
         >
           {d.checkEligible}
         </ProgressLink>

@@ -16,7 +16,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
               {index === last ? (
                 <span aria-current="page">{crumb.name}</span>
               ) : (
-                <ProgressLink href={crumb.href} className="underline-grow transition-colors hover:text-foreground">
+                <ProgressLink href={crumb.href} className="link-quiet hover:text-foreground">
                   {crumb.name}
                 </ProgressLink>
               )}

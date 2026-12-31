@@ -43,7 +43,7 @@ function Byline({ blog }: { blog: Blog }) {
           {href ? (
             <ProgressLink
               href={href}
-              className="underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+              className="link-line"
             >
               {blog.author}
             </ProgressLink>
@@ -75,7 +75,7 @@ function HeadingLinks({ headings }: { headings: Heading[] }) {
     <ol className="space-y-2 text-sm">
       {headings.map((heading) => (
         <li key={heading.id}>
-          <a href={`#${heading.id}`} className="text-muted-foreground transition-colors hover:text-foreground hover:underline hover:underline-offset-4">
+          <a href={`#${heading.id}`} className="link-quiet text-muted-foreground hover:text-foreground">
             {heading.text}
           </a>
         </li>
@@ -169,7 +169,7 @@ export default function BlogDisplay({ blog, ipo, articles, otherReviews, moved, 
               {blog.generated_by === "engine" && (
                 <p className="mt-3 max-w-[70ch] text-xs text-muted-foreground">
                   {d.post.aiNote}{" "}
-                  <ProgressLink href="/about#how-content-is-made" className="underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">
+                  <ProgressLink href="/about#how-content-is-made" className="link-line">
                     {d.post.howContentIsMade}
                   </ProgressLink>
                 </p>

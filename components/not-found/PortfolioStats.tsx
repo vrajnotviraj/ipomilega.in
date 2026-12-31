@@ -45,7 +45,7 @@ export function PortfolioStats({ stats, onReset }: { stats: Stats; onReset: () =
       <button
         type="button"
         onClick={onReset}
-        className="mt-3 rounded-full underline underline-offset-4 transition-colors hover:text-foreground active:scale-[0.98]"
+        className="link-line mt-3 rounded-full hover:text-foreground active:scale-[0.98]"
       >
         {d.resetPortfolio}
       </button>

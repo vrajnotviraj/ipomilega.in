@@ -34,7 +34,7 @@ export function IpoVerdict({ entry, parent, odds }: { entry: Entry; parent: stri
       <div className="flex items-start justify-between gap-2">
         <h3 className="min-w-0 font-display text-[17px] font-bold leading-snug text-balance break-words text-foreground">
           {entry.slug ? (
-            <ProgressLink href={`/analysis/${entry.slug}`} className="underline decoration-dotted decoration-primary/50 underline-offset-4 hover:decoration-solid">
+            <ProgressLink href={`/analysis/${entry.slug}`} className="link-line">
               {shortName(entry.name)} IPO
               <ArrowUpRight aria-hidden className="ml-0.5 -mt-0.5 inline-block size-[0.9em] align-middle text-primary/70" />
             </ProgressLink>

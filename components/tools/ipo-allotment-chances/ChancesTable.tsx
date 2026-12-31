@@ -39,7 +39,7 @@ export function ChancesTable({ ipos }: { ipos: ChanceIpo[] }) {
                   <tr key={ipo.slug} className="border-b border-border transition-colors duration-200 last:border-0 hover:bg-primary/[0.04]">
                     <th scope="row" className="px-4 py-3 font-normal">
                       <span className="font-display font-bold text-foreground">
-                        {ipo.hasAnalysis ? <ProgressLink href={`/analysis/${ipo.slug}`} className="underline-grow">{ipo.name}</ProgressLink> : ipo.name}
+                        {ipo.hasAnalysis ? <ProgressLink href={`/analysis/${ipo.slug}`} className="link-line">{ipo.name}</ProgressLink> : ipo.name}
                       </span>
                       <span className="mt-0.5 block text-xs text-muted-foreground">
                         {[date && fill(dateLine, { date }), board(ipo.board)].filter(Boolean).join(", ")}
@@ -61,7 +61,7 @@ export function ChancesTable({ ipos }: { ipos: ChanceIpo[] }) {
                       );
                     })}
                     <td className="px-4 py-3 text-right">
-                      <ProgressLink href={`${TOOL_PATH.allotmentChances}?ipo=${ipo.slug}#calculator`} className="underline-grow whitespace-nowrap font-medium text-primary">
+                      <ProgressLink href={`${TOOL_PATH.allotmentChances}?ipo=${ipo.slug}#calculator`} className="link-line whitespace-nowrap font-medium text-primary">
                         {d.table.check}<span className="sr-only">: {ipo.name}</span>
                       </ProgressLink>
                     </td>

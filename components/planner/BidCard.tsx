@@ -26,7 +26,7 @@ export function BidCard({ app }: { app: Application }) {
         <div className="min-w-0 flex-1">
           <div className="truncate font-display font-bold tracking-[-0.015em] text-foreground">
             {ipo.slug ? (
-              <ProgressLink href={`/analysis/${ipo.slug}`} className="underline decoration-primary/50 decoration-dotted underline-offset-4 hover:decoration-solid">
+              <ProgressLink href={`/analysis/${ipo.slug}`} className="link-line">
                 {ipo.name}
               </ProgressLink>
             ) : (

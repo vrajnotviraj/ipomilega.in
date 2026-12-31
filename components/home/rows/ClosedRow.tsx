@@ -34,9 +34,9 @@ export function ClosedRow({ ipo }: { ipo: HomeIpo }) {
   );
 }
 
-/** Sits above the row's own link. */
+/** Sits above the row's own link. Its line hides while the name shows one, so a row never has two. */
 const CheckAllotment = ({ className }: { className: string }) => (
-  <ProgressLink href={TOOL_PATH.allotmentStatus} className={cn("relative z-10 -my-2 py-2 text-sm font-medium whitespace-nowrap text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground", className)}>
+  <ProgressLink href={TOOL_PATH.allotmentStatus} className={cn("link-line relative z-10 -my-2 py-2 text-sm font-medium whitespace-nowrap text-foreground group-has-[h3_a:hover]:decoration-transparent", className)}>
     {t().common.checkAllotment}
   </ProgressLink>
 );

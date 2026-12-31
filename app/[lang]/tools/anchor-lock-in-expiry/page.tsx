@@ -85,7 +85,7 @@ export default async function AnchorLockInExpiryPage({ params }: Params) {
       {list.length === 0 ? (
         <div className="mt-8">
           <EmptyState icon={CalendarClock} title={d.empty.title} hint={d.empty.hint} />
-          <ProgressLink href="/ipos" className="underline-grow mt-3 inline-block text-sm font-medium text-primary">{d.links.ipos}</ProgressLink>
+          <ProgressLink href="/ipos" className="link-line mt-3 inline-block text-sm font-medium text-primary">{d.links.ipos}</ProgressLink>
         </div>
       ) : (
         <>

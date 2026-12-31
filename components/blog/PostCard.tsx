@@ -60,7 +60,7 @@ export function PostCard({ post }: { post: PostSummary }) {
   return (
     <ProgressLink href={`/blogs/${post.slug}`} className="card-lift group flex flex-col gap-3 rounded-xl border border-border bg-card p-5">
       <KindLabel post={post} />
-      <h3 className="line-clamp-3 font-display text-lg font-bold leading-[1.2] tracking-[-0.015em] text-balance group-hover:underline group-hover:underline-offset-4">
+      <h3 className="link-quiet group-hover:decoration-current line-clamp-3 font-display text-lg font-bold leading-[1.2] tracking-[-0.015em] text-balance">
         {post.title}
       </h3>
       <p className="mb-1 line-clamp-3 text-sm text-muted-foreground text-pretty">{post.excerpt}</p>

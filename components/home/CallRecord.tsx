@@ -12,7 +12,7 @@ export function CallRecord() {
   return (
     <p className="rounded-xl bg-secondary px-5 py-4 text-[15px] tabular-nums">
       {fill(d.text, FIGURES)}{' '}
-      <ProgressLink href="/about#how-we-call" className="whitespace-nowrap font-medium underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground">
+      <ProgressLink href="/about#how-we-call" className="link-line whitespace-nowrap font-medium">
         {d.link}
       </ProgressLink>
     </p>

@@ -105,7 +105,7 @@ export function MoreOptions({ q, open, onToggle, whatIf, liveTimes, hasLive, upd
             className="mt-3 h-11 w-full cursor-pointer accent-primary"
           />
           {q.whatIf !== null && hasLive && (
-            <button type="button" onClick={() => update({ whatIf: null })} className="underline-grow mt-1 min-h-11 text-sm font-medium text-primary">
+            <button type="button" onClick={() => update({ whatIf: null })} className="link-line mt-1 min-h-11 text-sm font-medium text-primary">
               {d.form.reset}
             </button>
           )}

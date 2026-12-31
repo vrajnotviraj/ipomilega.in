@@ -14,7 +14,7 @@ export function SectionHeading({ title, subtitle, href, linkLabel, linkText = t(
   return (
     <div className="mb-5 flex items-end justify-between gap-4">
       <HeadingText title={title} subtitle={subtitle} />
-      <ProgressLink href={href} aria-label={linkLabel} className="-my-2.5 shrink-0 py-2.5 text-[15px] font-medium underline decoration-border underline-offset-[5px] transition-colors hover:decoration-foreground">
+      <ProgressLink href={href} aria-label={linkLabel} className="link-line -my-2.5 shrink-0 py-2.5 text-[15px] font-medium">
         {linkText}
       </ProgressLink>
     </div>

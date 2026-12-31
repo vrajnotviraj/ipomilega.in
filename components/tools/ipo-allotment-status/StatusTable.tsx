@@ -90,7 +90,7 @@ export function StatusTableRow({ row, group, lang }: { row: StatusRow; group: Gr
       <td className="lg:py-4 lg:pr-4">
         <div className="font-display text-base font-bold tracking-[-0.01em] text-foreground">
           {row.slug ? (
-            <ProgressLink href={`/analysis/${row.slug}`} className="underline decoration-dotted decoration-primary/50 underline-offset-4 hover:decoration-solid">
+            <ProgressLink href={`/analysis/${row.slug}`} className="link-line">
               {row.name}
             </ProgressLink>
           ) : row.name}
@@ -146,7 +146,7 @@ export function StatusTableRow({ row, group, lang }: { row: StatusRow; group: Gr
         {due && (
           <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
             <li>
-              <ProgressLink href={TOOL_PATH.profitCalculator} className="underline-grow font-medium text-primary">{d.next.gotShares}</ProgressLink>
+              <ProgressLink href={TOOL_PATH.profitCalculator} className="link-line font-medium text-primary">{d.next.gotShares}</ProgressLink>
             </li>
             {refundDate && <li>{fill(d.next.notAllotted, { date: refundDate })}</li>}
           </ul>

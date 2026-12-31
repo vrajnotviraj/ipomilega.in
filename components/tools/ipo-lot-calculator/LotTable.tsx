@@ -41,7 +41,7 @@ export function LotTable({ ipos }: { ipos: LotIpo[] }) {
             {ipos.map((ipo, index) => (
               <tr key={ipo.slug ?? index}>
                 <th scope="row" className={ROW_TH}>
-                  {ipo.analysis && ipo.slug ? <ProgressLink href={`/analysis/${ipo.slug}`} className="underline-grow">{ipo.name}</ProgressLink> : ipo.name}
+                  {ipo.analysis && ipo.slug ? <ProgressLink href={`/analysis/${ipo.slug}`} className="link-line">{ipo.name}</ProgressLink> : ipo.name}
                   <div className="mt-0.5 flex flex-wrap gap-x-2 text-xs font-normal text-muted-foreground">
                     <span>{ipo.open ? d.table.open : fill(d.table.opens, { date: formatIpoDate(ipo.date) ?? "-" })}</span>
                     {ipo.plan.sme && <span className="font-medium uppercase tracking-[0.04em]">{d.table.sme}</span>}

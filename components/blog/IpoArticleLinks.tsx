@@ -15,7 +15,7 @@ export function IpoArticleLinks({ title, blogs, leads = [] }: { title: string; b
         {links.map((link) => (
           <li key={link.href}>
             <ProgressLink href={link.href} className="group flex items-center justify-between gap-4 py-3 text-sm font-medium">
-              <span className="group-hover:underline group-hover:underline-offset-4">{link.label}</span>
+              <span className="link-quiet group-hover:decoration-current">{link.label}</span>
               <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" strokeWidth={2} aria-hidden="true" />
             </ProgressLink>
           </li>

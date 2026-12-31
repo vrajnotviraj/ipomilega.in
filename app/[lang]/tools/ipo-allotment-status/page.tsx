@@ -91,7 +91,7 @@ export default async function AllotmentStatusPage({ params }: Params) {
         {shown.length === 0 ? (
           <>
             <EmptyState icon={CalendarClock} title={d.empty.title} hint={d.empty.hint} />
-            <ProgressLink href="/ipos" className="underline-grow mt-3 inline-block text-sm font-medium text-primary">{c.nav.ipos}</ProgressLink>
+            <ProgressLink href="/ipos" className="link-line mt-3 inline-block text-sm font-medium text-primary">{c.nav.ipos}</ProgressLink>
           </>
         ) : (
           <StatusSearch

@@ -64,7 +64,7 @@ export default function MarkdownRenderer({ content, moved = {} }: { content: str
               <a
                 href={siteHref(lang, href)}
                 {...(isInternal(href) ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                className="text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary"
+                className="link-line text-primary"
               >
                 {children}
               </a>

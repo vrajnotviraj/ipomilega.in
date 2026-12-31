@@ -30,7 +30,7 @@ export function DeadlineTable({ groups }: { groups: ParentGroup[] }) {
             group.entries.map((entry, index) => (
               <tr key={`${group.slug}-${entry.id}`}>
                 <th scope="row" className={`${cell} text-left font-medium`}>
-                  {index === 0 ? <a href={`#${group.slug}`} className="text-foreground underline decoration-primary/40 underline-offset-4 hover:decoration-primary">{group.name}</a> : <span className="sr-only">{group.name}</span>}
+                  {index === 0 ? <a href={`#${group.slug}`} className="link-line text-foreground">{group.name}</a> : <span className="sr-only">{group.name}</span>}
                 </th>
                 <td className={`${cell} text-foreground`}>{shortName(entry.name)}</td>
                 <td className={`${cell} text-muted-foreground`}>{stageLabel(entry)}</td>

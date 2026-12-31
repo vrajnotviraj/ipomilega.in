@@ -236,7 +236,7 @@ export default async function ToolsPage({ params }: Params) {
         <div>
           <h2 id="tools-method" className={H2}>{d.method.title}</h2>
           <p className="mt-4 text-pretty text-foreground">{d.method.body}</p>
-          <ProgressLink href="/about" className="underline-grow mt-3 inline-block text-sm font-medium text-primary">{d.method.about}</ProgressLink>
+          <ProgressLink href="/about" className="link-line mt-3 inline-block text-sm font-medium text-primary">{d.method.about}</ProgressLink>
         </div>
         <aside aria-labelledby="tools-sources" className="rounded-[18px] bg-secondary p-5 lg:self-start">
           <h3 id="tools-sources" className="font-display text-lg font-bold tracking-[-0.015em] text-foreground">{d.method.sources.title}</h3>

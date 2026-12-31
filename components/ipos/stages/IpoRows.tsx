@@ -71,7 +71,7 @@ function Company({ row }: { row: Row }) {
       <div className="min-w-0">
         <h3 className="font-bold leading-tight tracking-[-0.015em] text-foreground">
           {row.slug ? (
-            <ProgressLink href={`/analysis/${row.slug}`} className="underline-offset-4 after:absolute after:inset-0 hover:underline">{row.name}</ProgressLink>
+            <ProgressLink href={`/analysis/${row.slug}`} className="link-quiet after:absolute after:inset-0">{row.name}</ProgressLink>
           ) : (
             row.name
           )}

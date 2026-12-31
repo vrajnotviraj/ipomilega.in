@@ -166,7 +166,7 @@ export function BuyDatePicker({ id, labelId, describedBy, value, onChange, today
               {record.length > 0 && <span className="inline-flex items-center gap-1.5"><span aria-hidden className="size-1.5 rounded-full bg-primary" />{d.keyRecord}</span>}
             </span>
             {value && (
-              <button type="button" onClick={() => { onChange(""); close(); }} className="min-h-11 font-medium text-primary underline-offset-4 hover:underline">
+              <button type="button" onClick={() => { onChange(""); close(); }} className="link-quiet min-h-11 font-medium text-primary">
                 {d.clear}
               </button>
             )}

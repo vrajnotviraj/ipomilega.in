@@ -27,7 +27,7 @@ export function ProfitTable({ rows }: { rows: ProfitRow[] }) {
           return (
             <tr key={row.slug ?? row.name}>
               <th scope="row" className={`${TD} text-left font-medium text-foreground`}>
-                {row.hasAnalysis && row.slug ? <ProgressLink href={`/analysis/${row.slug}`} className="underline-grow">{row.name}</ProgressLink> : row.name}
+                {row.hasAnalysis && row.slug ? <ProgressLink href={`/analysis/${row.slug}`} className="link-line">{row.name}</ProgressLink> : row.name}
                 <span className="mt-0.5 block font-mono text-xs font-normal tabular-nums text-muted-foreground sm:hidden">
                   {formatRupees(row.issue)} × {shares}
                 </span>

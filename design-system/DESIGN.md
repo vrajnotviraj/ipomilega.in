@@ -172,7 +172,8 @@ Motion follows the same rules Apple's interfaces do: things move like physical o
 | `gain-rise` / `gain-sink` (via `gainMotion`) | Optimism or caution, without alarm | Bubbles rise, stones sink | Listing gain figures |
 | `pulse-ring` | "This is happening now" | A ripple where a drop just landed | Live badge, today's step on a lifecycle track or the issue timeline |
 | `glint` | Anticipation: results are out | Sunlight glinting off water | The solid "Check allotment" on allotment day |
-| `underline-grow`, `row-hover` | Where am I pointing | — | Nav, tabs, list rows |
+| `link-line`, `link-quiet` | This goes somewhere | A pencil line inked over | Every text link: a 1px line at 35% that turns solid on hover. Quiet hides it until hover (titles, footer, breadcrumbs). One line per row at a time |
+| `underline-grow`, `row-hover` | Where am I pointing | — | Nav and tabs, list rows |
 
 ## 8. Voice
 

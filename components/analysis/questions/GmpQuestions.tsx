@@ -44,7 +44,7 @@ function WithLink({ template, href, text }: { template: string; href: string; te
   return (
     <>
       {before}
-      <a href={href} className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground">{text}</a>
+      <a href={href} className="link-line text-foreground">{text}</a>
       {after}
     </>
   );

@@ -77,7 +77,7 @@ export default async function AboutPage({ params }: Params) {
               href="https://x.com/ipomilega"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+              className="link-line text-foreground"
             >
               @ipomilega
             </a>{" "}

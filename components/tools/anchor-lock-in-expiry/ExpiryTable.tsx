@@ -50,7 +50,7 @@ function ExpiryRow({ item, first, today, tag, pageUrl }: { item: Expiry; first: 
       </th>
       <td className={cell}>
         {item.slug ? (
-          <ProgressLink href={`/analysis/${item.slug}`} className="font-medium underline decoration-dotted decoration-primary/50 underline-offset-4 hover:decoration-solid">
+          <ProgressLink href={`/analysis/${item.slug}`} className="link-line font-medium">
             {item.name}
           </ProgressLink>
         ) : <span className="font-medium">{item.name}</span>}

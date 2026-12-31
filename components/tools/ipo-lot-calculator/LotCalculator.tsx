@@ -15,7 +15,7 @@ const STORE_KEY = "ipomilega.lot-amount";
 
 const LABEL = "text-xs font-medium uppercase tracking-[0.04em] text-muted-foreground";
 const FIELD = "h-12 w-full rounded-lg border border-input bg-card text-foreground outline-none transition-[border-color,box-shadow] focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30";
-const LINK = "inline-flex min-h-11 items-center font-medium text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground";
+const LINK = "link-line inline-flex min-h-11 items-center font-medium text-foreground";
 
 /** "1,00,000" to 100000, capped at ₹10 crore. */
 const rupeesFrom = (text: string) => Math.min(MAX_AMOUNT, Number(text.replace(/\D/g, "")) || 0);

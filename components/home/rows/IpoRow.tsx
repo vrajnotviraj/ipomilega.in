@@ -11,12 +11,12 @@ export function IpoRow({ ipo, note, value, label, children }: { ipo: HomeIpo; no
       <div className="min-w-0 flex-1">
         <h3 className="text-base font-bold leading-[22px] tracking-[-0.015em]">
           {ipo.slug ? (
-            <ProgressLink href={`/analysis/${ipo.slug}`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline">{ipo.name}</ProgressLink>
+            <ProgressLink href={`/analysis/${ipo.slug}`} className="link-quiet after:absolute after:inset-0">{ipo.name}</ProgressLink>
           ) : (
             ipo.name
           )}
         </h3>
-        <div className="flex flex-wrap items-center gap-x-2 text-sm leading-5 text-muted-foreground">{note}</div>
+        <div className="mt-1 flex flex-wrap items-center gap-x-2 text-sm leading-5 text-muted-foreground">{note}</div>
       </div>
       <div className="shrink-0 text-right">
         <p className="font-display text-[17px] font-bold leading-[22px] tracking-[-0.01em] [word-spacing:0.06em]">{value}</p>

@@ -55,7 +55,7 @@ export function Footer() {
                 <li key={link.href}>
                   <ProgressLink
                     href={link.href}
-                    className="underline-grow text-sm font-medium text-foreground/80 transition-colors hover:text-foreground active:text-foreground"
+                    className="link-quiet text-sm font-medium text-foreground/80 hover:text-foreground active:text-foreground"
                   >
                     {label[link.key]}
                   </ProgressLink>

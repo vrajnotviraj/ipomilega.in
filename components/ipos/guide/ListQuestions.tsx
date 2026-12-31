@@ -45,5 +45,5 @@ function DatedNames({ rows, step, dated, none }: { rows: Row[]; step: "Open" | "
 }
 
 const TextLink = ({ href, children }: { href: string; children: ReactNode }) => (
-  <ProgressLink href={href} className="font-medium text-foreground underline underline-offset-4 hover:decoration-2">{children}</ProgressLink>
+  <ProgressLink href={href} className="link-line font-medium text-foreground">{children}</ProgressLink>
 );
